@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="library.js"></script>
 <style>
 :root{color-scheme:light dark;
 --sun:light-dark(#ff5b2e,#f04e22);--acc:#ffcf33;--deep:light-dark(#0f2a33,#08161b);--deep2:light-dark(#163a45,#12303a);--edge:#2b5361;
@@ -73,6 +74,15 @@ textarea{resize:vertical;min-height:112px;display:block}
 .gr>span{padding-top:9px;font-size:14px;color:#9fb8be}
 .wr{margin-top:10px;color:#ffd9a0;font-size:15px}
 .ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+/* основа з бібліотеки */
+.hp{font-size:14px;color:#a9c1c7;margin-bottom:10px}.hp.ok{color:#8fe3b0}
+.own{display:grid;grid-template-columns:minmax(110px,9.5em) minmax(0,1fr);gap:14px;align-items:center}
+.own .th{border-radius:12px}.own b{font:600 16px/1.3 Unbounded,sans-serif;display:block;margin-bottom:8px}
+#sty{margin-top:12px;max-height:430px;overflow:auto;padding:2px}
+#lib .gr{margin-top:12px}#drop{margin-top:12px;background:none;box-shadow:inset 0 0 0 1.5px var(--edge)}
+.mini{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px;font-size:14px;color:#cfe0e3}.mini .th{border-radius:10px}
+.bs{display:block;border-left:4px solid var(--acc);padding-left:16px;margin-bottom:1.6em}
+#clash2{display:none;margin-top:14px}
 /* готовий промпт */
 .out{background:var(--deep2);color:#eef3f2}
 .hd{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end}
@@ -98,10 +108,10 @@ footer{background:var(--deep);color:#a9c1c7;font-size:14px}
 @media(max-width:900px){
 .two{grid-template-columns:minmax(0,1fr)}
 .st{top:0;z-index:5;background:var(--deep);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 10px;--mh:27vh}#seek{display:none}
-.cap,.nt{display:none}.bt{margin-top:6px}.bt button{flex:1 1 auto}.tp{flex-wrap:nowrap;margin-top:6px}.tp button{min-height:40px;padding:6px 8px;font-size:13px;flex:1 1 auto;white-space:nowrap}
+.cap,.nt,.mini,#clash{display:none}#clash2{display:block}.bt{margin-top:6px}.bt button{flex:1 1 auto}.tp{flex-wrap:nowrap;margin-top:6px}.tp button{min-height:40px;padding:6px 8px;font-size:13px;flex:1 1 auto;white-space:nowrap}
 .nx article{grid-template-columns:minmax(0,1fr)}.nx button{justify-self:start}}
 @media(max-width:480px){.gr{grid-template-columns:minmax(0,1fr);gap:4px}.gr>span{padding-top:8px}.wd{grid-template-columns:repeat(2,minmax(0,1fr))}.bt button{font-size:11px;padding:4px 2px;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.th *{animation:none!important}.th .dr{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
@@ -116,26 +126,30 @@ footer{background:var(--deep);color:#a9c1c7;font-size:14px}
 <input type="range" id="seek" min="0" max="1000" value="0">
 <div class="tp"><button id="play" class="go"></button><button id="bare" data-i="bare" aria-pressed="false"></button><button id="rnd" data-i="rnd"></button></div>
 <p class="cap" id="cap" aria-live="polite"></p>
+<div class="mini" id="mini" hidden></div>
+<p class="wr" id="clash" role="status"></p>
 <p class="nt" id="nt"></p>
 </div>
 <div class="ct">
 <div><label class="l" for="plot" data-i="plot"></label><textarea id="plot"></textarea>
 <div class="mic" id="mic"><button id="micB" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg><span></span></button><p id="micM" role="status"></p></div></div>
 <div><label class="l" for="ttl" data-i="title"></label><input type="text" id="ttl" maxlength="40" autocomplete="off"></div>
-<div><h2 data-i="world"></h2><div class="wd" id="wd"></div></div>
+<div id="lib"><h2 data-i="base"></h2><p class="hp" id="libP"></p><div class="own" id="own"></div><div class="wd" id="sty" hidden></div>
+<div class="gr"><span data-i="dep"></span><div class="ch" id="dep"></div><span data-i="mod"></span><div class="ch" id="mod"></div></div><button type="button" id="drop" data-i="drop"></button></div>
+<div><h2 id="wdH"></h2><div class="wd" id="wd"></div></div>
 <div><h2 data-i="fx"></h2><div class="gr" id="fx"></div><p class="wr" id="many" role="status"></p></div>
 <div><h2 data-i="cam"></h2><div class="ch" id="cam"></div></div>
 <div><h2 data-i="tr"></h2><div class="ch" id="tr"></div></div>
 <div><h2 data-i="tx"></h2><div class="ch" id="tx"></div></div>
-<div class="gr"><span data-i="fmt"></span><div class="ch" id="fmt"></div><span data-i="dur"></span><div class="ch" id="dur"></div><span data-i="snd"></span><div class="ch" id="snd"></div></div>
-<label class="ck"><input type="checkbox" id="ask"><span data-i="ask"></span></label>
+<div class="gr"><span data-i="src"></span><div class="ch" id="src2"></div><span data-i="fmt"></span><div class="ch" id="fmt"></div><span data-i="dur"></span><div class="ch" id="dur"></div><span data-i="snd"></span><div class="ch" id="snd"></div></div>
+<label class="ck" id="askL"><input type="checkbox" id="ask"><span data-i="ask"></span></label>
 </div>
 </div>
 </div></section>
 
 <section class="band out" id="out"><div class="w">
 <div class="hd"><div><h2 data-i="outH"></h2><p data-i="outP"></p></div><div class="ac"><button id="reset" data-i="reset"></button><button class="go" id="copy" data-i="copy"></button></div></div>
-<pre id="pr" tabindex="0"></pre><p class="cn" id="cn"></p>
+<p class="wr" id="clash2"></p><pre id="pr" tabindex="0"></pre><p class="cn" id="cn"></p>
 </div></section>
 
 <section class="band" id="films"><div class="w"><h2 data-i="fH"></h2><p class="sub" data-i="fP"></p><div class="fl" id="fl"></div></div></section>
@@ -605,6 +619,47 @@ const SR_=[
 [['Із 496 повних промптів у цій добірці слова «паралакс» немає в жодному, а глибина різкості є лише в одному. Тому тут вони стоять першими.','Из 496 полных промптов в этой подборке слова «параллакс» нет ни в одном, а глубина резкости есть только в одном. Поэтому здесь они стоят первыми.','Of the 496 full prompts in this collection, none uses the word "parallax" and only one mentions depth of field. That is why they come first here.'],'awesome-opus5-5-videos','https://github.com/yihui-dev/awesome-opus5-5-videos'],
 [['Професійні дизайнери впізнають роботу ШІ за однаковим виглядом і поганим темпом. Звідси список «Не роби» і промпт про ритм.','Профессиональные дизайнеры узнают работу ИИ по одинаковому виду и плохому темпу. Отсюда список «Не делай» и промпт про ритм.','Professional designers spot AI work by its sameness and poor pacing. Hence the "Do not" list and the rhythm prompt.'],'r/MotionDesign','https://www.reddit.com/r/MotionDesign/comments/1xnpsa0/']];
 
+/* ===== ОСНОВА З БІБЛІОТЕКИ (library.js) =====
+   Авторські тексти стоять першим блоком дослівно. Тут лише те, що додає «Промпт 2.0». */
+Object.assign(U,{
+base:['Стиль із бібліотеки','Стиль из библиотеки','Library style'],
+baseP:['Авторські стилі, глибина й модифікатори з першої сторінки. У промпт вони потрапляють дослівно, першим блоком.','Авторские стили, глубина и модификаторы с первой страницы. В промпт они попадают дословно, первым блоком.','The original styles, depth and modifiers from the first page. They go into the prompt word for word, as the first block.'],
+got:['Перенесено з бібліотеки. Нижче додано лише те, чого там не було.','Перенесено из библиотеки. Ниже добавлено только то, чего там не было.','Brought over from the library. Only what was missing there has been added below.'],
+pick:['Вибрати стиль (18)','Выбрать стиль (18)','Pick a style (18)'],swap:['Змінити стиль','Сменить стиль','Change style'],hide:['Сховати стилі','Скрыть стили','Hide styles'],
+nost:['Без стилю','Без стиля','No style'],dep:['Глибина','Глубина','Depth'],mod:['Додатково','Дополнительно','Modifiers'],mas:['Майстер-промпт','Мастер-промпт','Master prompt'],
+drop:['Прибрати все з бібліотеки','Убрать всё из библиотеки','Remove everything from the library'],
+color:['Кольори і світло','Цвета и свет','Colours and light'],ownc:['Кольори стилю','Цвета стиля','Style colours'],frombase:['Як у бібліотеці','Как в библиотеке','As in the library'],
+src:['З чого починаємо','С чего начинаем','Starting from'],
+ownN:['Твій стиль: ','Твой стиль: ','Your style: '],ownP:['. Сцена вище показує камеру, ефекти й переходи, а вигляд стилю дивись на цій мініатюрі.','. Сцена выше показывает камеру, эффекты и переходы, а вид стиля смотри на этой миниатюре.','. The stage above shows camera, effects and transitions; this thumbnail shows how the style looks.']});
+Object.assign(P,{
+add:['ДОПОВНЕННЯ «ПРОМПТ 2.0»','ДОПОЛНЕНИЕ «ПРОМПТ 2.0»','PROMPT 2.0 ADD-ON'],
+addT:['Усе вище виконуй дослівно, це основа ролика. Нижче лише те, чого в ній немає. Якщо щось не збігається, головна основа, хіба що нижче прямо сказано інакше.','Всё выше выполняй дословно, это основа ролика. Ниже только то, чего в ней нет. Если что-то не совпадает, главная основа, если ниже прямо не сказано иначе.','Follow everything above word for word: it is the basis of the video. Below is only what it does not cover. Where the two differ, the basis wins unless stated otherwise below.'],
+col:['КОЛЬОРИ І СВІТЛО','ЦВЕТА И СВЕТ','COLOURS AND LIGHT'],colT:['Ця палітра замінює лише кольори стилю. Його матеріал, лінії, форми й рух лишаються як в основі.','Эта палитра заменяет только цвета стиля. Его материал, линии, формы и движение остаются как в основе.','This palette replaces only the colours of the style. Its material, lines, shapes and motion stay as in the basis.'],
+specB:['{r}, {d} с, {n} планів різної довжини.','{r}, {d} с, {n} планов разной длины.','{r}, {d} s, {n} shots of varied length.'],oneB:['{r}, {d} с, один безперервний план без склейок.','{r}, {d} с, один непрерывный план без склеек.','{r}, {d} s, one unbroken shot with no cuts.'],
+heroB:['Якщо в сюжеті є герой, дай йому характер через рух: як він починає, зупиняється й реагує.','Если в сюжете есть герой, дай ему характер через движение: как он начинает, останавливается и реагирует.','If the plot has a hero, give them character through movement: how they start, stop and react.'],
+over:[' Цей розмір головний, навіть якщо в основі вказано інший.',' Этот размер главный, даже если в основе указан другой.',' This size takes priority even if the basis names another.'],
+src:['ВИХІДНИЙ МАТЕРІАЛ','ИСХОДНЫЙ МАТЕРИАЛ','SOURCE MATERIAL'],above:['дивись вище','смотри выше','see above']});
+/* лише кольори й світло шести світів: коли стиль узято з бібліотеки, матеріал задає він */
+const PL=[
+[['Неонова ніч','Неоновая ночь','Neon night'],['індиго #0b1030, фіолет #553a86, тепле світло вікон #ffd27a, неонові акценти #ff4f8b і #35d6ff. Герой найсвітліший у кадрі.','индиго #0b1030, фиолет #553a86, тёплый свет окон #ffd27a, неоновые акценты #ff4f8b и #35d6ff. Герой самый светлый в кадре.','indigo #0b1030, violet #553a86, warm window light #ffd27a, neon accents #ff4f8b and #35d6ff. The hero is the lightest thing in frame.']],
+[['Теплий захід','Тёплый закат','Warm sunset'],['крем #fbd9a3, корал #f47c50, малина #cf5459, слива #8c3d58, сосна #215058. Світло низьке й тепле.','крем #fbd9a3, коралл #f47c50, малина #cf5459, слива #8c3d58, сосна #215058. Свет низкий и тёплый.','cream #fbd9a3, coral #f47c50, raspberry #cf5459, plum #8c3d58, pine #215058. The light is low and warm.']],
+[['Тихий світанок','Тихий рассвет','Quiet dawn'],['до повороту сіро-блакитні #cdd7d9 і #6c838e; після нього #2d3568, #8a5a8f, #f08d6c, #ffdca6. Одна тепла точка світла веде погляд.','до поворота серо-голубые #cdd7d9 и #6c838e; после него #2d3568, #8a5a8f, #f08d6c, #ffdca6. Одна тёплая точка света ведёт взгляд.','grey-blues #cdd7d9 and #6c838e before the turn; #2d3568, #8a5a8f, #f08d6c, #ffdca6 after it. One warm point of light leads the eye.']],
+[['Ретрофарби','Ретрокраски','Retro inks'],['п\'ять кольорів без проміжних: #1d2052, #e8533f, #ffc766, #2aa3a3, #fff0c4. Тіні глибокі, світло сонячне.','пять цветов без промежуточных: #1d2052, #e8533f, #ffc766, #2aa3a3, #fff0c4. Тени глубокие, свет солнечный.','five colours with nothing in between: #1d2052, #e8533f, #ffc766, #2aa3a3, #fff0c4. Deep shadows, sunny light.']],
+[['Космічне сяйво','Космическое сияние','Cosmic glow'],['майже чорне тло #04050d, бірюза #2fb7c9, фіолет #7b3fc4, рожевий #e2558f не більше ніж на третині кадру. Світло з одного боку.','почти чёрный фон #04050d, бирюза #2fb7c9, фиолет #7b3fc4, розовый #e2558f не больше чем на трети кадра. Свет с одной стороны.','a near-black ground #04050d with teal #2fb7c9, violet #7b3fc4 and pink #e2558f on no more than a third of the frame. Light comes from one side.']],
+[['Морська глибина','Морская глубина','Sea depth'],['від світлої поверхні #7fe3d4 до синьої глибини #08264f. Акценти кораловий #ff6f7d і жовтий #ffd86b лише там, де є життя.','от светлой поверхности #7fe3d4 до синей глубины #08264f. Акценты коралловый #ff6f7d и жёлтый #ffd86b только там, где есть жизнь.','from a bright surface #7fe3d4 down to deep blue #08264f. Coral #ff6f7d and yellow #ffd86b accents appear only where there is life.']]];
+/* з чого починаємо: номер робочого сценарію в library.js */
+const SO=[['zero',['З нуля','С нуля','From scratch']],['ref',['Відеореференс','Видеореференс','Video reference'],0],['pics',['Серія картинок','Серия картинок','Image series'],2],['glb',['3D-модель','3D-модель','3D model'],3]];
+/* для кожного стилю бібліотеки: найближчий світ сцени, ефекти лише для перегляду, перехід, камера */
+const NEAR={line:[2,['paper','boil'],'ink','push'],paper:[1,['paper'],'tear','side'],flat:[0,[],'iris','side'],comic:[3,['half'],'whip','side'],pixel:[0,['pix'],'iris','side'],type:[3,[],'whip','push'],glow:[0,['glow'],'dive','push'],'3d':[4,['haze'],'dive','orbit'],ui:[0,[],'dive','push'],clay:[5,['step'],'iris','orbit'],iso:[5,[],'dive','orbit'],blue:[4,[],'dive','push'],water:[2,['paper'],'ink','push'],riso:[3,['half','step'],'tear','side'],poly:[4,['haze'],'dive','orbit'],data:[0,[],'dive','push'],map:[5,[],'dive','push'],board:[2,[],'whip','side']};
+/* підказки, коли вибір сперечається сам із собою: умова й текст */
+const CL=[
+[o=>o.d===0&&(o.fx.some(k=>['par','fg','dof','haze'].includes(k))||['orbit','vertigo','through'].includes(o.cam)),['У 2D рух лише в площині кадру. Ефекти глибини та обліт камери краще працюють із 2,5D або 3D.','В 2D движение только в плоскости кадра. Эффекты глубины и облёт камеры лучше работают с 2,5D или 3D.','2D moves only within the frame plane. Depth effects and orbiting cameras work better with 2.5D or 3D.']],
+[(o,k)=>k==='pixel'&&(o.fx.some(x=>['dof','mblur','haze'].includes(x))||o.e.includes(3)),['Піксель-арт має лишатися різким, а розмиття це зіпсує.','Пиксель-арт должен оставаться резким, а размытие это испортит.','Pixel art has to stay crisp, and blur will spoil it.']],
+[o=>o.cam==='still'&&o.e.includes(0),['Модифікатор «Жива камера» сперечається з нерухомою камерою. Залиш щось одне.','Модификатор «Живая камера» спорит с неподвижной камерой. Оставь что-то одно.','The "Moving camera" modifier contradicts a locked-off camera. Keep one of them.']],
+[o=>o.e.includes(1)&&o.e.includes(2),['Вибрано і музику, і «Без звуку». Залиш щось одне.','Выбраны и музыка, и «Без звука». Оставь что-то одно.','Both music and "No sound" are selected. Keep one of them.']],
+[o=>o.e.includes(2)&&!['base','mute'].includes(o.snd),['Модифікатор «Без звуку» сперечається зі звуком нижче. Залиш щось одне.','Модификатор «Без звука» спорит со звуком ниже. Оставь что-то одно.','The "No sound" modifier contradicts the sound chosen below. Keep one of them.']],
+[o=>o.e.includes(4)&&(o.fmt!=='9:16'||o.dur<30||o.dur>45),['Модифікатор Shorts просить 9:16 і 30–45 секунд, а нижче вибрано інше.','Модификатор Shorts просит 9:16 и 30–45 секунд, а ниже выбрано другое.','The Shorts modifier asks for 9:16 and 30–45 seconds, but something else is chosen below.']]];
+
 /* ===== ПУЛЬТ ===== */
 const $=i=>document.getElementById(i),LG=['uk','ru','en'];
 let lang='uk';try{lang=localStorage.getItem('mp-lang')||'uk'}catch(e){}
@@ -613,16 +668,48 @@ const l=a=>a[LG.indexOf(lang)],esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'
 $('back').href=location.protocol==='file:'?'motion-prompts.html':'index.html';
 const FXA=FX.flatMap(g=>g[1]),by=(a,k)=>a.find(x=>x[0]===k),RES={'16:9':'1920×1080','9:16':'1080×1920','1:1':'1080×1080'},DUR=[10,15,30,60],SHOTS={10:'3–4',15:'5–6',30:'8–10',60:'15–18'};
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const def=()=>({w:0,fx:[...FL[0].fx],cam:FL[0].cam,tr:FL[0].tr,tx:FL[0].tx,fmt:'16:9',dur:15,snd:'both',ask:true});
+const def=()=>({w:0,fx:[...FL[0].fx],cam:FL[0].cam,tr:FL[0].tr,tx:FL[0].tx,fmt:'16:9',dur:15,snd:'both',ask:true,s:-1,d:-1,e:[],m:false,src:'zero'});
 /* запам'ятовуємо лише вибір; сюжет щоразу новий */
 let st=def(),plot='',ttl='',film=-1,used=false,bare=false,capK=FXA[0];
-try{const v=JSON.parse(localStorage.getItem('mp-p2')||'null');if(v)for(const k in st)if(typeof v[k]===typeof st[k])st[k]=v[k];
-  if(!WD[st.w])st.w=0;st.fx=st.fx.filter(k=>by(FXA,k));for(const[k,a]of[['cam',CM],['tr',TR],['tx',TX],['snd',SN]])if(!by(a,st[k]))st[k]=a[0][0];if(!RES[st.fmt])st.fmt='16:9';if(!DUR.includes(st.dur))st.dur=15}catch(e){st=def()}
+try{const v=JSON.parse(localStorage.getItem('mp-p2')||'null');if(v)for(const k in st)if(typeof v[k]===typeof st[k]&&Array.isArray(v[k])===Array.isArray(st[k]))st[k]=v[k];
+  if(!Lib.S[st.s])st.s=-1;if(!Lib.D[st.d])st.d=-1;st.e=st.e.filter(i=>Lib.E[i]);if(!by(SO,st.src))st.src='zero';if(!WD[st.w]&&!(st.w===-1&&st.s>=0))st.w=0;st.fx=st.fx.filter(k=>by(FXA,k));for(const[k,a]of[['cam',CM],['tr',TR],['tx',TX],['snd',SN]])if(!by(a,st[k])&&!(st[k]==='base'&&(k==='tx'||k==='snd')))st[k]=a[0][0];if(!RES[st.fmt])st.fmt='16:9';if(!DUR.includes(st.dur))st.dur=15}catch(e){st=def()}
+
+/* ----- основа з бібліотеки ----- */
+const hasB=o=>o.s>=0||o.d>=0||o.m||o.e.length>0,sKey=o=>o.s>=0?Lib.S[o.s].k:'';
+const covS=o=>o.m||o.e.includes(1)||o.e.includes(2),covT=o=>o.e.includes(7); /* звук і текст уже описано в основі */
+function norm(){if(st.s<0&&st.w<0)st.w=0;if(st.snd==='base'&&!covS(st))st.snd='both';if(st.tx==='base'&&!covT(st))st.tx='rise'}
+/* заповнюємо лише те, чого в основі немає */
+function fill(){const n=NEAR[sKey(st)];st.w=st.s>=0?-1:Math.max(0,st.w);
+  st.fx=st.d===0?[]:st.d===2?['fg','haze']:['par','fg'];if(sKey(st)==='pixel')st.fx=st.fx.filter(k=>k!=='haze');
+  st.cam=n?n[3]:'push';if(st.d===0&&st.cam==='orbit')st.cam='side';st.tr=n?n[2]:'iris';
+  st.snd=covS(st)?'base':'both';st.tx=covT(st)?'base':sKey(st)==='type'?'stretch':'rise';
+  st.fmt=st.e.includes(4)?'9:16':'16:9';st.dur=st.e.includes(4)?30:15;st.ask=false}
+function buildPlus(o){const L=[],K4=o.e.includes(8),short=o.e.includes(4),mute=o.e.includes(2)||o.snd==='mute',one=o.cam==='through';
+  const sec=x=>{const v=Math.round(x*o.dur*2)/2;return(lang==='en'?String(v):String(v).replace('.',','))};
+  const r=K4?{'16:9':'3840×2160','9:16':'2160×3840','1:1':'2160×2160'}[o.fmt]:RES[o.fmt],said=[o.m&&'1920×1080',short&&'1080×1920',K4&&'3840×2160'].filter(Boolean);
+  L.push(l(P.add)+'\n'+l(P.addT));
+  const so=by(SO,o.src);if(so[2]!==undefined)L.push(l(P.src)+'\n'+Lib.text('f',so[2],lang).t.replace(/\[(story|сюжет)\]/g,l(P.above)));
+  L.push(l(P.heroB)+(o.tx==='none'?'':'\n'+l(P.ttl)+(o.ttl.trim()?'«'+o.ttl.trim()+'»':l(P.ttlG))));
+  L.push(l(P.spec)+'\n'+l(said.length?(one?P.oneB:P.specB):(one?P.one:P.specT)).replace('{r}',r).replace('{d}',o.dur).replace('{n}',SHOTS[o.dur]).replace('{a}',mute?'':l(P.aac))+(said.some(x=>x!==r)?l(P.over):''));
+  if(o.s<0)L.push(l(P.style)+'\n'+l(WD[o.w][1])+': '+l(WD[o.w][2])+' '+l(P.styleG));
+  else if(o.w>=0)L.push(l(P.col)+'\n'+l(PL[o.w][0])+': '+l(PL[o.w][1])+' '+l(P.colT));
+  L.push(l(P.beats)+'\n'+BN.map((n,i)=>sec(BT[i])+'–'+sec(BT[i+1])+l(U.sec)+' · '+l(n)+'. '+l(BG[i])).join('\n'));
+  if(o.fx.length)L.push(l(P.fx)+'\n'+FXA.filter(f=>o.fx.includes(f[0])).map(f=>'• '+l(f[1])+': '+l(f[2])).join('\n')+'\n'+l(P.fxG));
+  const c=by(CM,o.cam);L.push(l(P.cam)+'\n'+l(c[1])+': '+l(c[2])+' '+l(o.cam==='still'?P.camS:P.camG));
+  const t=by(TR,o.tr);L.push(l(P.tr)+'\n'+l(t[1])+': '+l(t[2])+' '+l(one?P.trO:P.trG));
+  if(o.tx!=='base'){const x=by(TX,o.tx);L.push(l(P.tx)+'\n'+l(x[1])+': '+l(x[2]))}
+  if(o.snd!=='base'){const x=by(SN,o.snd);L.push(l(P.snd)+'\n'+l(x[1])+': '+l(x[2]))}
+  L.push(l(P.ban)+'\n'+l(P.banT));
+  L.push(l(P.work)+'\n'+[!o.m&&!o.e.includes(5)&&l(P.w1),l(P.w2),l(P.w3),l(P.w4),!o.m&&!o.e.includes(6)&&l(P.w5)].filter(Boolean).map((s,i)=>(i+1)+'. '+s).join('\n'));
+  return L.join('\n\n')}
+/* перший блок дослівно такий самий, як на першій сторінці */
+const baseText=o=>Lib.compose({...o,story:o.plot},lang).join('\n\n');
 
 /* ----- збірка промпту ----- */
-function build(o){const L=[],dash=[];const snd=by(SN,o.snd),mute=o.snd==='mute',one=o.cam==='through',F=o.film>=0?FL[o.film]:null;
+function build(o){if(hasB(o))return baseText(o)+'\n\n'+buildPlus(o);const L=[],dash=[];const snd=by(SN,o.snd),mute=o.snd==='mute',one=o.cam==='through',F=o.film>=0?FL[o.film]:null;
   const sec=x=>{const v=Math.round(x*o.dur*2)/2;return(lang==='en'?String(v):String(v).replace('.',','))};
   L.push(l(P.skill),l(P.role));
+  {const so=by(SO,o.src);if(so&&so[2]!==undefined)L.push(l(P.src)+'\n'+Lib.text('f',so[2],lang).t.replace(/\[(story|сюжет)\]/g,l(P.above).replace(l(['вище','выше','above']),l(['нижче','ниже','below']))))}
   L.push(l(P.plot)+'\n'+(o.plot.trim()||l(P.noplot))+'\n'+(F?l(P.hero)+l(F.h):l(P.heroG))+(o.tx==='none'?'':'\n'+l(P.ttl)+(o.ttl.trim()?'«'+o.ttl.trim()+'»':l(P.ttlG))));
   L.push(l(P.spec)+'\n'+l(one?P.one:P.specT).replace('{r}',RES[o.fmt]).replace('{d}',o.dur).replace('{n}',SHOTS[o.dur]).replace('{a}',mute?'':l(P.aac)));
   L.push(l(P.style)+'\n'+l(WD[o.w][1])+': '+l(WD[o.w][2])+(F?'':' '+l(P.styleG)));
@@ -640,21 +727,42 @@ const filmOpt=i=>{const f=FL[i];return{...def(),...f,w:f.w,plot:l(f.p),ttl:l(f.n
 
 /* ----- сцена ----- */
 let gl2=false;
-function stage(){if(!gl2)return;Stage.set({look:WD[st.w][0],fx:new Set(st.fx),cam:st.cam,trans:st.tr,text:st.tx,title:ttl.trim()||l(FL[st.w].n),fmt:st.fmt,bare})}
+function stage(){if(!gl2)return;const n=NEAR[sKey(st)],w=st.w<0?n[0]:st.w,txt=st.tx==='base'?'depth':st.tx,fx=new Set(st.fx);if(n)n[1].forEach(k=>fx.add(k));if(st.e.includes(3))fx.add('dof').add('mblur');
+  Stage.set({look:WD[w][0],fx,cam:st.cam,trans:st.tr,text:txt,title:ttl.trim()||(n?Lib.text('s',st.s,lang).n:l(FL[w].n)),fmt:st.fmt,bare})}
 function caption(){const f=capK&&[...FXA,...CM,...TR,...TX].find(x=>x===capK);$('cap').innerHTML=f?`<b>${esc(l(f[1]))}.</b> ${esc(l(f[2])[0].toUpperCase()+l(f[2]).slice(1))}`:''}
 function chip(id,list,key,num){$(id).innerHTML=list.map(([k,n])=>`<button type="button" data-k="${k}">${esc(typeof n==='string'?n:l(n))}</button>`).join('');
-  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=num?+b.dataset.k:b.dataset.k;const x=[...CM,...TR,...TX].find(q=>q[0]===st[key]&&({cam:CM,tr:TR,tx:TX}[key]||[]).includes(q));if(x)capK=x;
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;got=false;st[key]=num?+b.dataset.k:b.dataset.k;const x=[...CM,...TR,...TX].find(q=>q[0]===st[key]&&({cam:CM,tr:TR,tx:TX}[key]||[]).includes(q));if(x)capK=x;
     /* показуємо саме той момент, де видно зміну */
     if(key==='tr')Stage.seek(.87);if(key==='tx')Stage.seek(.4);if(key==='cam')Stage.seek(.1);upd()}}
-function upd(save=true){
+let got=false;
+function upd(save=true){norm();const B=hasB(st);
   const on=(id,k)=>$(id).querySelectorAll('button').forEach(b=>{const v=b.dataset.k===String(k);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
-  on('wd',st.w);on('cam',st.cam);on('tr',st.tr);on('tx',st.tx);on('fmt',st.fmt);on('dur',st.dur);on('snd',st.snd);
+  on('wd',st.w);on('cam',st.cam);on('tr',st.tr);on('tx',st.tx);on('fmt',st.fmt);on('dur',st.dur);on('snd',st.snd);on('src2',st.src);on('dep',st.d);on('sty',st.s);
+  $('mod').querySelectorAll('button').forEach(b=>{const v=b.dataset.k==='m'?st.m:st.e.includes(+b.dataset.k);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+  $('wd').querySelector('[data-k="-1"]').hidden=st.s<0;$('wdH').textContent=l(st.s<0?U.world:U.color);$('wd').querySelectorAll('button[data-k]').forEach(b=>{const i=+b.dataset.k;if(i>=0)b.querySelector('span').textContent=l(st.s<0?WD[i][1]:PL[i][0])});
+  $('snd').querySelector('[data-k=base]').hidden=!covS(st);$('tx').querySelector('[data-k=base]').hidden=!covT(st);$('askL').hidden=B;$('drop').hidden=!B;
+  $('libP').textContent=l(got?U.got:U.baseP);$('libP').classList.toggle('ok',got);own();
+  const cl=B?CL.filter(c=>c[0](st,sKey(st))).map(c=>l(c[1])).join(' '):'';$('clash').textContent=$('clash2').textContent=cl;
   $('fx').querySelectorAll('button').forEach(b=>{const v=st.fx.includes(b.dataset.k);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
   $('many').textContent=st.fx.length>6?l(U.many):'';$('ask').checked=st.ask;
   const[a,b]=st.fmt.split(':');$('scr').style.setProperty('--r',a/b);
   $('bare').classList.toggle('on',bare);$('bare').setAttribute('aria-pressed',bare);
-  const t=build(cur());$('pr').textContent=t;$('cn').textContent=t.length+l(U.chars);
+  const t=build(cur());if(B){const b=baseText(cur()),s=document.createElement('span');s.className='bs';s.textContent=b;$('pr').replaceChildren(s,t.slice(b.length).trimStart())}else $('pr').textContent=t;full=t;$('cn').textContent=t.length+l(U.chars);
   caption();stage();if(save)try{localStorage.setItem('mp-p2',JSON.stringify(st))}catch(e){}}
+let full='',ownK='';
+function own(){const k=lang+st.s;if(k!==ownK){ownK=k;const s=Lib.S[st.s],T=s&&Lib.text('s',st.s,lang),th=u=>Lib.thumb(s.k,s.c,u,lang);
+  $('sty').querySelectorAll('.th').forEach(x=>x.classList.add('play'));
+  $('own').innerHTML=(s?th('own')+'<div><b>'+esc(T.n)+'</b>':'<div style="grid-column:1/-1">')+'<button type="button" id="styB"></button></div>';
+  $('mini').hidden=!s;$('mini').innerHTML=s?th('mini')+'<p>'+esc(l(U.ownN))+'<b>'+esc(T.n)+'</b>'+esc(l(U.ownP))+'</p>':'';
+  const c=$('wd').querySelector('[data-k="-1"]');c.querySelector('.th')?.remove();if(s)c.insertAdjacentHTML('afterbegin',th('tile'));
+  document.querySelectorAll('.desk .th').forEach(x=>x.classList.add('play'))}
+  $('styB').textContent=l($('sty').hidden?(st.s<0?U.pick:U.swap):U.hide);$('styB').setAttribute('aria-expanded',!$('sty').hidden)}
+$('own').onclick=e=>{if(e.target.id==='styB'){$('sty').hidden=!$('sty').hidden;own()}};
+$('sty').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=st.s;st.s=+b.dataset.k;if(was<0&&st.s>=0)st.w=-1;got=bare=false;film=-1;$('sty').hidden=true;upd();$('styB').focus()};
+$('dep').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.k;st.d=st.d===i?-1:i;film=-1;upd()};
+$('mod').onclick=e=>{const b=e.target.closest('button');if(!b)return;film=-1;if(b.dataset.k==='m'){st.m=!st.m;if(st.m&&st.snd==='both')st.snd='base'}
+  else{const i=+b.dataset.k,h=st.e.includes(i);st.e=h?st.e.filter(x=>x!==i):[...st.e,i];if(!h){if(i===1||i===2)st.snd='base';if(i===7)st.tx='base';if(i===4){st.fmt='9:16';st.dur=30}}}upd()};
+$('drop').onclick=()=>{st.s=st.d=-1;st.e=[];st.m=got=false;upd()};
 function setPlay(p){if(gl2)Stage.play(p);$('play').textContent=l(p?U.pause:U.play)}
 let held=false;
 function onTime(u){if(!held)$('seek').value=Math.round(u*1000);let k=0;while(k<4&&u>=BT[k+1])k++;[...$('bt').children].forEach((b,i)=>b.classList.toggle('on',i===k))}
@@ -663,10 +771,10 @@ $('bt').onclick=e=>{const b=e.target.closest('button');if(b){Stage.seek(BT[+b.da
 $('play').onclick=()=>setPlay(!Stage.playing);
 $('bare').onclick=()=>{bare=!bare;upd(false)};
 $('fx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,h=st.fx.includes(k);st.fx=h?st.fx.filter(x=>x!==k):[...st.fx,k];if(!h)capK=by(FXA,k);bare=false;upd()};
-$('wd').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.w=+b.dataset.k;upd()};
+$('wd').onclick=e=>{const b=e.target.closest('button');if(!b)return;got=false;st.w=+b.dataset.k;upd()};
 $('ask').onchange=e=>{st.ask=e.target.checked;upd()};
 const pk=a=>a[Math.floor(Math.random()*a.length)];
-$('rnd').onclick=()=>{st.w=(st.w+1+Math.floor(Math.random()*5))%6;const s=new Set(['par']);for(const g of FX)if(Math.random()<.85)s.add(pk(g[1])[0]);st.fx=[...s];st.cam=pk(CM)[0];st.tr=pk(TR)[0];st.tx=pk(TX.slice(0,5))[0];capK=by(CM,st.cam);bare=false;if(gl2)Stage.seek(.1);upd()};
+$('rnd').onclick=()=>{const B=hasB(st);if(st.s<0)st.w=(st.w+1+Math.floor(Math.random()*5))%6;const s=new Set(st.d===0?[]:['par']);for(const g of FX)if(!B||!(g===FX[3]||st.d===0&&g===FX[0]))if(Math.random()<.85)s.add(pk(g[1])[0]);st.fx=[...s];st.cam=pk(CM.filter(c=>!(st.e.includes(0)&&c[0]==='still')&&!(st.d===0&&['orbit','vertigo','through'].includes(c[0]))))[0];st.tr=pk(TR)[0];if(st.tx!=='base')st.tx=pk(TX.slice(0,5))[0];capK=by(CM,st.cam);bare=false;if(gl2)Stage.seek(.1);upd()};
 
 /* ----- сюжет: після копіювання новий текст замінює попередній ----- */
 let pick=false,stale='';const noTtl=()=>{ttl='';$('ttl').value=''};
@@ -679,10 +787,10 @@ $('ttl').oninput=e=>{ttl=e.target.value;if(gl2&&!Stage.playing)Stage.seek(.8);up
 function copy(t,b){const s=b.textContent,ok=()=>{b.textContent=l(U.copied);b.classList.add('ok');setTimeout(()=>{b.textContent=s;b.classList.remove('ok')},1500)};
   const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
-$('copy').onclick=e=>{used=true;copy($('pr').textContent,e.currentTarget)};
+$('copy').onclick=e=>{used=true;copy(full,e.currentTarget)};
 $('pr').addEventListener('copy',()=>{used=true});
-$('reset').onclick=()=>{st=def();plot=ttl='';film=-1;used=bare=false;capK=FXA[0];$('plot').value=$('ttl').value='';upd()};
-function openFilm(i){const f=filmOpt(i);for(const k in st)st[k]=Array.isArray(f[k])?[...f[k]]:f[k];plot=f.plot;ttl=f.ttl;film=i;used=true;bare=false;capK=FXA[0];$('plot').value=plot;$('ttl').value=ttl;if(gl2)Stage.seek(0);if(!rm)setPlay(true);upd()}
+$('reset').onclick=()=>{const b={s:st.s,d:st.d,e:st.e,m:st.m},B=hasB(st);st=def();got=false;if(B){Object.assign(st,b);fill()}/* стиль із бібліотеки лишається, його прибирає окрема кнопка */plot=ttl='';film=-1;used=bare=false;capK=FXA[0];$('plot').value=$('ttl').value='';upd()};
+function openFilm(i){const f=filmOpt(i);for(const k in st)st[k]=Array.isArray(f[k])?[...f[k]]:f[k];plot=f.plot;ttl=f.ttl;film=i;used=true;bare=got=false;capK=FXA[0];$('plot').value=plot;$('ttl').value=ttl;if(gl2)Stage.seek(0);if(!rm)setPlay(true);upd()}
 $('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.k;if(b.dataset.a==='c')return copy(build(filmOpt(i)),b);openFilm(i);$('desk').scrollIntoView({behavior:rm?'auto':'smooth'})};
 $('nx').onclick=e=>{const b=e.target.closest('button');if(b)copy(l(NX[+b.dataset.k][1]),b)};
 
@@ -704,9 +812,12 @@ function all(){document.documentElement.lang=lang;document.title=l(U.doc);
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=l(U[e.dataset.i])});
   $('plot').placeholder=l(U.plotPh);$('ttl').placeholder=l(U.titlePh);$('seek').setAttribute('aria-label',l(U.seek));$('cv').setAttribute('aria-label',l(U.note));$('nt').textContent=l(gl2?U.note:U.nogl);
   $('bt').innerHTML=BN.map((n,i)=>`<button type="button" data-k="${i}" style="--f:${BT[i+1]-BT[i]}">${esc(l(n))}</button>`).join('');
-  $('wd').innerHTML=WD.map((w,i)=>`<button type="button" data-k="${i}"><canvas data-p="${w[0]}" width="16" height="9"></canvas><span>${esc(l(w[1]))}</span></button>`).join('');
+  $('wd').innerHTML=`<button type="button" data-k="-1"><span>${esc(l(U.ownc))}</span></button>`+WD.map((w,i)=>`<button type="button" data-k="${i}"><canvas data-p="${w[0]}" width="16" height="9"></canvas><span>${esc(l(w[1]))}</span></button>`).join('');
   $('fx').innerHTML=FX.map(g=>`<span>${esc(l(g[0]))}</span><div class="ch">${g[1].map(f=>`<button type="button" data-k="${f[0]}">${esc(l(f[1]))}</button>`).join('')}</div>`).join('');
-  chip('cam',CM,'cam');chip('tr',TR,'tr');chip('tx',TX,'tx');chip('snd',SN,'snd');chip('fmt',Object.keys(RES).map(k=>[k,k]),'fmt');chip('dur',DUR.map(d=>[d,d+l(U.sec)]),'dur',true);
+  chip('cam',CM,'cam');chip('tr',TR,'tr');const FB=['base',U.frombase];chip('tx',[FB,...TX],'tx');chip('snd',[FB,...SN],'snd');chip('src2',SO,'src');ownK='';
+  $('dep').innerHTML=Lib.D.map((x,i)=>`<button type="button" data-k="${i}">${esc(Lib.text('d',i,lang).n)}</button>`).join('');
+  $('mod').innerHTML=`<button type="button" data-k="m">${esc(l(U.mas))}</button>`+Lib.E.map((x,i)=>`<button type="button" data-k="${i}">${esc(Lib.text('e',i,lang).n)}</button>`).join('');
+  $('sty').innerHTML=Lib.S.map((x,i)=>`<button type="button" data-k="${i}">${Lib.thumb(x.k,x.c,'st'+i,lang)}<span>${esc(Lib.text('s',i,lang).n)}</span></button>`).join('')+`<button type="button" data-k="-1"><span>${esc(l(U.nost))}</span></button>`;chip('fmt',Object.keys(RES).map(k=>[k,k]),'fmt');chip('dur',DUR.map(d=>[d,d+l(U.sec)]),'dur',true);
   $('fl').innerHTML=FL.map((f,i)=>`<article><button type="button" class="ps" data-k="${i}" data-a="o" aria-label="${esc(l(U.open)+': '+l(f.n))}"><canvas data-p="${WD[f.w][0]}" width="16" height="9"></canvas></button><h3>${esc(l(f.n))}</h3><p>${esc(l(f.p))}</p><div class="ac"><button type="button" class="go" data-k="${i}" data-a="o">${esc(l(U.open))}</button><button type="button" data-k="${i}" data-a="c">${esc(l(U.cp))}</button></div></article>`).join('');
   $('nx').innerHTML=NX.map((n,i)=>`<article><h3>${esc(l(n[0]))}</h3><p>${esc(l(n[1]))}</p><button type="button" data-k="${i}">${esc(l(U.cp))}</button></article>`).join('');
   $('src').innerHTML=SR_.map(s=>`<li>${esc(l(s[0]))} <a href="${s[2]}" target="_blank" rel="noopener">${esc(s[1])} ↗</a></li>`).join('');
@@ -714,13 +825,17 @@ function all(){document.documentElement.lang=lang;document.title=l(U.doc);
   if(film>=0){plot=l(FL[film].p);ttl=l(FL[film].n);$('plot').value=plot;$('ttl').value=ttl}
   posters();micUI();setPlay(gl2&&Stage.playing);upd(false)}
 $('lng').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mp-lang',lang)}catch(e){}all()};
+/* вибір із першої сторінки: приходить після # в адресі, одразу прибираємо його звідти */
+if(location.hash.startsWith('#b=')){try{const v=JSON.parse(decodeURIComponent(location.hash.slice(3))),n=(x,a)=>Number.isInteger(x)&&a[x]?x:-1;
+  st=def();st.s=n(v.s,Lib.S);st.d=n(v.d,Lib.D);st.m=v.m===true;st.e=Array.isArray(v.e)?[...new Set(v.e)].filter(i=>n(i,Lib.E)>=0):[];plot=typeof v.p==='string'?v.p:'';$('plot').value=plot;
+  if(hasB(st)){fill();got=true;capK=by(CM,st.cam)}localStorage.setItem('mp-p2',JSON.stringify(st))}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
 gl2=Stage.init($('cv'),onTime);
 if(gl2){Stage.onBusy(b=>$('scr').classList.toggle('wait',b));if(rm){Stage.play(false);Stage.seek(.66)}}
 else{$('play').disabled=$('bare').disabled=$('seek').disabled=true}
 all();
 if(gl2){new IntersectionObserver(e=>Stage.show(e[0].isIntersecting)).observe($('cv'));Stage.start();document.fonts?.load('800 60px Unbounded').then(()=>stage())}
 /* мініатюри світів домальовуємо по одній, коли браузер вільний */
-(function next(i){if(i>5){if(!gl2){const c=$('cv'),p=post[WD[st.w][0]];c.width=p.width;c.height=p.height;c.getContext('2d')?.drawImage(p,0,0)}return}const k=WD[i][0];post[k]=Stage.poster(k,640,360);posters();setTimeout(next,60,i+1)})(0);
+(function next(i){if(i>5){if(!gl2){const c=$('cv'),p=post[WD[st.w<0?NEAR[sKey(st)][0]:st.w][0]];c.width=p.width;c.height=p.height;c.getContext('2d')?.drawImage(p,0,0)}return}const k=WD[i][0];post[k]=Stage.poster(k,640,360);posters();setTimeout(next,60,i+1)})(0);
 }
 </script>
 </body>
