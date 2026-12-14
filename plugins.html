@@ -64,7 +64,7 @@ footer{background:var(--deep);color:#9db1b6;font-size:14px}
 </style>
 </head>
 <body>
-<nav><div class="w"><a href="index.html" id="back" data-i="back"></a><div class="seg" id="lng" role="group" aria-label="Мова / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></nav>
+<nav><div class="w"><a href="index.html" id="back" data-i="back"></a><a href="prompts-2.html" data-i="p2"></a><div class="seg" id="lng" role="group" aria-label="Мова / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></nav>
 <header class="band"><div class="w"><h1 data-i="h1"></h1><p data-i="lead"></p></div></header>
 <section class="band start"><div class="w"><h2 data-i="stH"></h2><p data-i="stP"></p><ol id="start"></ol></div></section>
 <main id="list"></main>
@@ -95,7 +95,7 @@ const G=[
 const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const R='https://www.reddit.com/r/';
 const U={
-uk:{back:'← Усі промпти',h1:'Що встановити',lead:'Десять доповнень до Claude для дизайну, руху, звуку й 3D. Їх відібрано за порадами на Reddit, обговоренням на Blender Artists і кількістю встановлень. Дані за грудень 2026.',
+uk:{back:'← Усі промпти',p2:'Промпт 2.0',h1:'Що встановити',lead:'Десять доповнень до Claude для дизайну, руху, звуку й 3D. Їх відібрано за порадами на Reddit, обговоренням на Blender Artists і кількістю встановлень. Дані за грудень 2026.',
 stH:'Почни з трьох',stP:'Цього досить для ролика з музикою. Решту став, коли знадобиться: кожне доповнення додає інструкцій, які Claude читає, а це токени.',
 st:[['viz','веде ролик від ідеї до готового MP4'],['hf','перетворює анімацію на відео'],['el','додає голос, ефекти й музику']],
 copy:'Копіювати',copied:'Є ✓',
@@ -114,7 +114,7 @@ bl:['Читає і змінює відкриту сцену Blender: об\'єк�
 three:['Навчає Claude робити 3D у браузері: світло, матеріали, шейдери, анімацію моделей.','Понад 44 тис. встановлень. На Reddit пишуть, що код сцен виходить добре, а моделі й текстури краще брати готові.','Потрібен Node.js. Скіл робить незалежний автор.']},
 howH:'Куди вставляти',how:[['Команда /plugin','Відкрий Claude Code у терміналі та встав її в поле вводу. У застосунку Claude натисни «+» біля поля вводу на вкладці Code, вибери Add plugins і знайди назву.'],['Команда npx','Встав у звичайний термінал. Спершу постав '+a('https://nodejs.org/','Node.js')+'.'],['Каталог не знайдено','Виконай цю команду й повтори встановлення.','/plugin marketplace add anthropics/claude-plugins-official'],['Перевір, що працює','Почни новий чат і встав запитання.','Які скіли, плагіни й конектори для моушну, звуку та 3D тобі зараз доступні? Перелічи їх і скажи, чого бракує для ролика з музикою. Нічого не встановлюй.'],['Безпека','Плагін може запускати команди на твоєму комп\'ютері. Став лише те, чим справді користуватимешся, і тільки з офіційних сторінок.']],
 srcH:'Джерела',foot:'Кількість встановлень і умови змінюються. Перед покупкою перевір їх на сторінці автора.'},
-ru:{back:'← Все промпты',h1:'Что установить',lead:'Десять дополнений к Claude для дизайна, движения, звука и 3D. Они отобраны по советам на Reddit, обсуждению на Blender Artists и количеству установок. Данные за декабрь 2026.',
+ru:{back:'← Все промпты',p2:'Промпт 2.0',h1:'Что установить',lead:'Десять дополнений к Claude для дизайна, движения, звука и 3D. Они отобраны по советам на Reddit, обсуждению на Blender Artists и количеству установок. Данные за декабрь 2026.',
 stH:'Начни с трёх',stP:'Этого хватит для ролика с музыкой. Остальное ставь, когда понадобится: каждое дополнение добавляет инструкций, которые Claude читает, а это токены.',
 st:[['viz','ведёт ролик от идеи до готового MP4'],['hf','превращает анимацию в видео'],['el','добавляет голос, эффекты и музыку']],
 copy:'Копировать',copied:'Есть ✓',
@@ -133,7 +133,7 @@ bl:['Читает и меняет открытую сцену Blender: объе�
 three:['Учит Claude делать 3D в браузере: свет, материалы, шейдеры, анимацию моделей.','Больше 44 тыс. установок. На Reddit пишут, что код сцен выходит хорошо, а модели и текстуры лучше брать готовые.','Нужен Node.js. Скилл делает независимый автор.']},
 howH:'Куда вставлять',how:[['Команда /plugin','Открой Claude Code в терминале и вставь её в поле ввода. В приложении Claude нажми «+» рядом с полем ввода на вкладке Code, выбери Add plugins и найди название.'],['Команда npx','Вставь в обычный терминал. Сначала установи '+a('https://nodejs.org/','Node.js')+'.'],['Каталог не найден','Выполни эту команду и повтори установку.','/plugin marketplace add anthropics/claude-plugins-official'],['Проверь, что работает','Начни новый чат и вставь вопрос.','Какие скиллы, плагины и коннекторы для моушна, звука и 3D тебе сейчас доступны? Перечисли их и скажи, чего не хватает для ролика с музыкой. Ничего не устанавливай.'],['Безопасность','Плагин может запускать команды на твоём компьютере. Ставь только то, чем правда будешь пользоваться, и только с официальных страниц.']],
 srcH:'Источники',foot:'Количество установок и условия меняются. Перед покупкой проверь их на странице автора.'},
-en:{back:'← All prompts',h1:'What to install',lead:'Ten add-ons that help Claude with design, motion, sound and 3D. They were picked from advice on Reddit, a long thread on Blender Artists, and install counts. Data from December 2026.',
+en:{back:'← All prompts',p2:'Prompt 2.0',h1:'What to install',lead:'Ten add-ons that help Claude with design, motion, sound and 3D. They were picked from advice on Reddit, a long thread on Blender Artists, and install counts. Data from December 2026.',
 stH:'Start with three',stP:'These are enough for a video with music. Add the rest when you need them: every add-on gives Claude more instructions to read, and that costs tokens.',
 st:[['viz','takes a video from idea to finished MP4'],['hf','turns the animation into a video'],['el','adds voice, effects and music']],
 copy:'Copy',copied:'Done ✓',

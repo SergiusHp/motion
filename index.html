@@ -44,7 +44,7 @@ nav .w{display:flex;gap:8px;align-items:center;padding:10px max(5vw,16px);max-wi
 @media(max-width:560px){nav b{display:none}}
 nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;font-size:15px;color:#cfe0e3}
 nav a:hover,nav a:focus-visible{background:#1f4552;color:#fff;outline:none}
-.nl .pg{background:#163a45;color:#fff}
+.nl .pg{background:#163a45;color:#fff}.nl .p2{background:var(--acc);color:#0f2a33;font-weight:700}.nl .p2:hover{background:#ffdd66;color:#0f2a33}
 @media(max-width:760px){nav .w{flex-wrap:wrap}nav b{flex:1;margin-right:0}.nl{order:3;flex:1 0 100%}}
 nav b{flex:none;font-family:Unbounded;font-size:14px;margin-right:14px;display:flex;gap:8px;align-items:center}
 nav b i{width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:8px 0 0 var(--acc)}
@@ -177,7 +177,7 @@ footer a{color:#fff}
 <body>
 <nav><div class="w">
 <b><i></i>Motion·prompts</b>
-<div class="nl"><a href="plugins.html" class="pg">Плагіни</a><a href="#builder">Конструктор</a><a href="#master">Майстер-промпт</a><a href="#styles">Стилі</a><a href="#depth">Глибина</a><a href="#extras">Модифікатори</a><a href="#workflow">Сценарії</a><a href="#resources">Ресурси</a></div>
+<div class="nl"><a href="prompts-2.html" class="pg p2">Промпт 2.0</a><a href="plugins.html" class="pg">Плагіни</a><a href="#builder">Конструктор</a><a href="#master">Майстер-промпт</a><a href="#styles">Стилі</a><a href="#depth">Глибина</a><a href="#extras">Модифікатори</a><a href="#workflow">Сценарії</a><a href="#resources">Ресурси</a></div>
 <div class="lng" id="lng" role="group" aria-label="Мова / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
 </div></nav>
 
@@ -685,7 +685,7 @@ f:[['Разбор видеореференса',`Вот фрагмент вид�
 
 /* статичні тексти: [селектор, номер, en, ru, атрибут] */
 const Q=[
-['nav .nl a',0,'Plugins','Плагины'],['nav .nl a',1,'Builder','Конструктор'],['nav .nl a',2,'Master prompt','Мастер-промпт'],['nav .nl a',3,'Styles','Стили'],['nav .nl a',4,'Depth','Глубина'],['nav .nl a',5,'Modifiers','Модификаторы'],['nav .nl a',6,'Workflows','Сценарии'],['nav .nl a',7,'Resources','Ресурсы'],
+['nav .nl a',0,'Prompt 2.0','Промпт 2.0'],['nav .nl a',1,'Plugins','Плагины'],['nav .nl a',2,'Builder','Конструктор'],['nav .nl a',3,'Master prompt','Мастер-промпт'],['nav .nl a',4,'Styles','Стили'],['nav .nl a',5,'Depth','Глубина'],['nav .nl a',6,'Modifiers','Модификаторы'],['nav .nl a',7,'Workflows','Сценарии'],['nav .nl a',8,'Resources','Ресурсы'],
 ['.hero h1',0,'Motion prompts for Claude','Моушн-промпты для Claude'],
 ['.hero .lead',0,'Styles, depth, camera, sound and workflows. Every block copies with one click, and the builder puts them together into a ready prompt for your story.','Стили, глубина, камера, звук и рабочие сценарии. Каждый блок копируется одной кнопкой, а конструктор собирает из них готовый промпт под твой сюжет.'],
 ['.formula span',0,'Master prompt','Мастер-промпт'],['.formula span',1,'Style','Стиль'],['.formula span',2,'Depth','Глубина'],['.formula span',3,'Modifiers','Модификаторы'],['.formula span',4,'Your story','Твой сюжет'],
@@ -754,16 +754,21 @@ $('q').addEventListener('input',applyF);
 /* конструктор */
 const def={s:0,d:1,e:[0,1],m:true,story:''};
 let st=JSON.parse(JSON.stringify(def));
-try{const v=JSON.parse(localStorage.getItem('mp-builder')||'null');if(v)st=Object.assign(st,v)}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('mp-builder')||'null');if(v)st=Object.assign(st,v,{story:''})}catch(e){} /* сюжет щоразу новий, запам'ятовуємо лише вибір */
+let used=false,pick=false; /* used: промпт уже скопійовано, тож новий сюжет замінює попередній */
 const chips=(el,key,multi)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
   if(multi){st[key]=st[key].includes(i)?st[key].filter(x=>x!==i):st[key].concat(i)}else{st[key]=st[key]===i?-1:i}
   render()});
 chips($('bStyle'),'s');chips($('bDepth'),'d');chips($('bExtra'),'e',true);
 const sync=()=>{$('story').value=st.story;$('bMaster').checked=st.m};
 sync();
-$('story').addEventListener('input',e=>{st.story=e.target.value;render()});
+$('story').addEventListener('input',e=>{used=pick=false;st.story=e.target.value;render()});
+$('story').addEventListener('focus',e=>{if(used){pick=true;e.target.select()}});
+$('story').addEventListener('click',e=>{if(pick){pick=used=false;e.target.select()}});
+$('story').addEventListener('blur',()=>{pick=false});
+$('bOut').addEventListener('copy',()=>{used=true});
 $('bMaster').addEventListener('change',e=>{st.m=e.target.checked;render()});
-$('bReset').addEventListener('click',()=>{st=JSON.parse(JSON.stringify(def));sync();render()});
+$('bReset').addEventListener('click',()=>{used=false;st=JSON.parse(JSON.stringify(def));sync();render()});
 function render(){
   [['bStyle','s'],['bDepth','d']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===st[k])));
   $('bExtra').querySelectorAll('button').forEach(b=>b.classList.toggle('on',st.e.includes(+b.dataset.i)));
@@ -776,9 +781,9 @@ function render(){
   const out=p.join('\n\n');
   $('bOut').textContent=out;
   $('bCount').textContent=out.length+' '+tx('символів')+' · '+p.length+' '+tx('блоків');
-  try{localStorage.setItem('mp-builder',JSON.stringify(st))}catch(e){}
+  try{localStorage.setItem('mp-builder',JSON.stringify({...st,story:''}))}catch(e){}
 }
-$('bCopy').addEventListener('click',e=>copy($('bOut').textContent,e.currentTarget));
+$('bCopy').addEventListener('click',e=>{used=true;copy($('bOut').textContent,e.currentTarget)});
 
 /* диктування сюжету: розпізнавання, вбудоване в браузер (Safari: Apple, Edge: Microsoft, Chrome: Google) */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -794,10 +799,10 @@ function micUI(){
   $('micMsg').textContent=mic.live||(mic.msg?tx(mic.msg):mic.on?tx('Слухаю…'):'');
 }
 const micFail=m=>{mic.on=false;mic.live='';mic.msg=m;mic.err=true;micUI()};
-/* готову фразу дописуємо в кінець сюжету; з великої літери після крапки або на початку */
+/* готову фразу дописуємо в кінець сюжету (після копіювання починаємо новий); з великої літери після крапки або на початку */
 function micAdd(t){
   t=t.trim();if(!t)return;
-  const was=$('story').value.trimEnd();
+  const was=used?'':$('story').value.trimEnd();used=false;
   if(!was||/[.!?…]$/.test(was))t=t[0].toUpperCase()+t.slice(1);
   st.story=was?was+(/^[.,!?…:;]/.test(t)?'':' ')+t:t;
   $('story').value=st.story;$('story').scrollTop=1e6;render();

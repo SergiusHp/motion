@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Промпт 2.0</title>
+<meta name="theme-color" content="#0f2a33">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ff5b2e,#f04e22);--acc:#ffcf33;--deep:light-dark(#0f2a33,#08161b);--deep2:light-dark(#163a45,#12303a);--edge:#2b5361;
+--bg:light-dark(#ffffff,#0c171b);--ink:light-dark(#0f2a33,#eef3f2);--mute:light-dark(#4f6670,#9db1b6);--line:light-dark(#dfe7ea,#22363d);--soft:light-dark(#fff1e9,#1a1410)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(24px,3vw,36px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.w{max-width:1400px;margin:0 auto}
+button{font:600 15px/1.25 Onest,sans-serif;border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer;background:#1c4655;color:#fff}
+button:hover{background:#265768}
+:is(button,a,input,textarea,summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#0f2a33}.go:hover{background:#ffdd66}.go.ok{background:#8fe3b0}
+nav{background:var(--deep);color:#fff}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:none;padding:10px max(4vw,16px)}
+nav a{text-decoration:none;font-weight:500;color:#cfe0e3;padding:10px 14px;border-radius:99px;background:#163a45}
+nav a:hover{color:#fff;background:#1f4552}
+.seg{margin-left:auto;display:flex;gap:2px;background:#163a45;border-radius:99px;padding:3px}
+.seg button{min-height:38px;padding:6px 13px;border-radius:99px;background:none;color:#cfe0e3;font-size:14px}
+.seg button.on{background:var(--acc);color:#0f2a33}
+/* пульт */
+.desk{background:var(--deep);color:#eef3f2;padding-top:20px}
+.desk .lead{margin-top:10px;max-width:50em;color:#cfe0e3}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:clamp(20px,2.6vw,40px);margin-top:24px;align-items:start}
+.st{position:sticky;top:12px}
+.scr{background:#040a0d;border-radius:18px;overflow:hidden;display:grid;place-items:center;position:relative}
+.scr canvas{display:block;width:min(100%,calc(var(--mh,72vh)*var(--r,1.7778)));aspect-ratio:var(--r,1.7778)}
+.scr.wait canvas{opacity:.35;transition:opacity .2s}
+.bt{display:flex;gap:3px;margin-top:10px}
+.bt button{flex:var(--f) 1 0;min-height:34px;padding:4px 6px;border-radius:8px;font-size:13px;font-weight:500;color:#cfe0e3;background:var(--deep2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt button.on{background:var(--acc);color:#0f2a33;font-weight:700}
+#seek{display:block;width:100%;margin:8px 0 0;height:24px;accent-color:var(--acc)}
+.tp{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tp button.on{background:var(--acc);color:#0f2a33}
+.cap{margin-top:12px;min-height:4.7em;color:#dbe7e9;max-width:64em}.cap b{color:var(--acc)}
+.nt{margin-top:6px;font-size:14px;color:#9fb8be}
+.ct>*+*{margin-top:20px}
+.ct h2{font-size:17px;margin-bottom:10px}
+.ct label.l{display:block;font:800 17px/1.2 Unbounded,sans-serif;margin-bottom:10px}
+textarea,input[type=text]{width:100%;font:16px/1.5 Onest,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--edge);background:#0a1d24;color:#eef3f2}
+textarea{resize:vertical;min-height:112px;display:block}
+::placeholder{color:#8ba5ac;opacity:1}
+.mic{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.mic button{display:inline-flex;gap:8px;align-items:center}.mic button.rec{background:var(--sun)}.mic svg{width:18px;height:18px}
+.mic p{font-size:14px;color:#cfe0e3}
+.wd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wd button{padding:0;border-radius:14px;overflow:hidden;background:var(--deep2);text-align:left;border:3px solid transparent;min-height:0}
+.wd button.on{border-color:var(--acc)}
+.wd canvas,.fl canvas{display:block;width:100%;aspect-ratio:16/9;background:#163a45}
+.wd span{display:block;padding:7px 9px 8px;font-size:14px}
+.ch{display:flex;flex-wrap:wrap;gap:7px}
+.ch button{min-height:40px;padding:7px 13px;border-radius:99px;font-weight:500;background:none;box-shadow:inset 0 0 0 1.5px var(--edge);color:#e3edef}
+.ch button:hover{background:#163a45}
+.ch button.on{background:var(--acc);color:#0f2a33;font-weight:700;box-shadow:none}
+.gr{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px 12px;align-items:start}
+.gr>span{padding-top:9px;font-size:14px;color:#9fb8be}
+.wr{margin-top:10px;color:#ffd9a0;font-size:15px}
+.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+/* готовий промпт */
+.out{background:var(--deep2);color:#eef3f2}
+.hd{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end}
+.hd p{margin-top:8px;max-width:46em;color:#cfe0e3}
+.ac{display:flex;gap:8px;flex-wrap:wrap}
+pre{margin:18px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Onest,sans-serif;background:#0a1d24;border-radius:18px;padding:clamp(16px,2.2vw,28px);max-height:min(62vh,640px);overflow:auto}
+.cn{margin-top:8px;font-size:14px;color:#a9c1c7}
+/* фільми */
+.sub{margin-top:10px;max-width:48em;color:var(--mute)}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:clamp(22px,2.6vw,36px) clamp(18px,2vw,28px);margin-top:26px}
+.fl article{display:flex;flex-direction:column}
+.fl .ps{border-radius:18px;overflow:hidden;padding:0;min-height:0;background:#163a45}
+.fl .ps canvas{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fl .ps:hover canvas{transform:scale(1.04)}
+.fl h3{margin-top:14px}.fl p{margin-top:6px;color:var(--mute);flex:1}
+.fl .ac{margin-top:12px}
+.nx{margin-top:22px}
+.nx article{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px 28px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.nx p{white-space:pre-line;max-width:62em}
+.soft{background:var(--soft)}
+.src{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:14px;max-width:60em}.src a{font-weight:600}
+footer{background:var(--deep);color:#a9c1c7;font-size:14px}
+@media(max-width:900px){
+.two{grid-template-columns:minmax(0,1fr)}
+.st{top:0;z-index:5;background:var(--deep);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 10px;--mh:27vh}#seek{display:none}
+.cap,.nt{display:none}.bt{margin-top:6px}.bt button{flex:1 1 auto}.tp{flex-wrap:nowrap;margin-top:6px}.tp button{min-height:40px;padding:6px 8px;font-size:13px;flex:1 1 auto;white-space:nowrap}
+.nx article{grid-template-columns:minmax(0,1fr)}.nx button{justify-self:start}}
+@media(max-width:480px){.gr{grid-template-columns:minmax(0,1fr);gap:4px}.gr>span{padding-top:8px}.wd{grid-template-columns:repeat(2,minmax(0,1fr))}.bt button{font-size:11px;padding:4px 2px;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="index.html" id="back" data-i="back"></a><a href="plugins.html" data-i="plug"></a><div class="seg" id="lng" role="group" aria-label="Мова / Язык / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></nav>
+
+<section class="band desk" id="desk"><div class="w">
+<h1 data-i="h1"></h1><p class="lead" data-i="lead"></p>
+<div class="two">
+<div class="st">
+<div class="scr" id="scr"><canvas id="cv" role="img"></canvas></div>
+<div class="bt" id="bt"></div>
+<input type="range" id="seek" min="0" max="1000" value="0">
+<div class="tp"><button id="play" class="go"></button><button id="bare" data-i="bare" aria-pressed="false"></button><button id="rnd" data-i="rnd"></button></div>
+<p class="cap" id="cap" aria-live="polite"></p>
+<p class="nt" id="nt"></p>
+</div>
+<div class="ct">
+<div><label class="l" for="plot" data-i="plot"></label><textarea id="plot"></textarea>
+<div class="mic" id="mic"><button id="micB" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg><span></span></button><p id="micM" role="status"></p></div></div>
+<div><label class="l" for="ttl" data-i="title"></label><input type="text" id="ttl" maxlength="40" autocomplete="off"></div>
+<div><h2 data-i="world"></h2><div class="wd" id="wd"></div></div>
+<div><h2 data-i="fx"></h2><div class="gr" id="fx"></div><p class="wr" id="many" role="status"></p></div>
+<div><h2 data-i="cam"></h2><div class="ch" id="cam"></div></div>
+<div><h2 data-i="tr"></h2><div class="ch" id="tr"></div></div>
+<div><h2 data-i="tx"></h2><div class="ch" id="tx"></div></div>
+<div class="gr"><span data-i="fmt"></span><div class="ch" id="fmt"></div><span data-i="dur"></span><div class="ch" id="dur"></div><span data-i="snd"></span><div class="ch" id="snd"></div></div>
+<label class="ck"><input type="checkbox" id="ask"><span data-i="ask"></span></label>
+</div>
+</div>
+</div></section>
+
+<section class="band out" id="out"><div class="w">
+<div class="hd"><div><h2 data-i="outH"></h2><p data-i="outP"></p></div><div class="ac"><button id="reset" data-i="reset"></button><button class="go" id="copy" data-i="copy"></button></div></div>
+<pre id="pr" tabindex="0"></pre><p class="cn" id="cn"></p>
+</div></section>
+
+<section class="band" id="films"><div class="w"><h2 data-i="fH"></h2><p class="sub" data-i="fP"></p><div class="fl" id="fl"></div></div></section>
+<section class="band soft" id="next"><div class="w"><h2 data-i="nH"></h2><p class="sub" data-i="nP"></p><div class="nx" id="nx"></div></div></section>
+<section class="band"><div class="w"><h2 data-i="sH"></h2><ul class="src" id="src"></ul></div></section>
+<footer class="band"><div class="w" data-i="foot"></div></footer>
+
+<script>
+{
+/* ===== СЦЕНА: шість намальованих кодом світів, камера з глибиною, ефекти в шейдері =====
+   Координати художника: кадр 1600×900, полотно ширше за кадр на чверть (від -200 до 1800, від -112 до 1012).
+   Шари 0…5 від неба до переднього плану, кожен має два стани: «до» і «після» героя. */
+const Stage=(()=>{
+const TW=1600,TH=900,DEPTH=[60,16,9,5.5,3,1.7],LOOP=10;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-cl(x),4),TAU=Math.PI*2;
+/* --- пензлі --- */
+const lg=(c,y0,y1,...st)=>{const g=c.createLinearGradient(0,y0,0,y1);st.forEach((s,i)=>g.addColorStop(Array.isArray(s)?s[0]:i/(st.length-1),Array.isArray(s)?s[1]:s));return g};
+const glow=(c,x,y,r,col,a=1,sy=1)=>{c.save();c.translate(x,y);c.scale(1,sy);const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,col);g.addColorStop(.35,col+'77');g.addColorStop(1,col+'00');c.globalAlpha*=a;c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()};
+const all=(c,f)=>{c.fillStyle=f;c.fillRect(-200,-112,2000,1124)};
+const ci=(c,x,y,r,f)=>{c.beginPath();c.arc(x,y,r,0,TAU);if(f)c.fillStyle=f;c.fill()};
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+/* хребет: ламана з дрібними уступами; повертає функцію висоти */
+const ridge=(c,base,amp,step,seed,fill,smooth)=>{const R=rng(seed),p=[];for(let x=-230;x<=1830;x+=step)p.push([x+(R()-.5)*step*.5,base-amp*(.25+.75*R())*(.6+.4*Math.sin(x/310+seed))]);
+  const path=()=>{c.beginPath();c.moveTo(-230,1030);c.lineTo(...p[0]);for(let i=1;i<p.length;i++)smooth?c.quadraticCurveTo(p[i-1][0],p[i-1][1],(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2):c.lineTo(...p[i]);c.lineTo(1830,1030);c.closePath()};
+  path();c.fillStyle=fill;c.fill();return{p,path,y:x=>{for(let i=1;i<p.length;i++)if(p[i][0]>=x){const a=p[i-1],b=p[i];return mix(a[1],b[1],(x-a[0])/(b[0]-a[0]))}return base}}};
+/* фактура лише по намальованому */
+const tex=(c,n,a,seed,light)=>{const R=rng(seed);c.save();c.globalCompositeOperation='source-atop';for(let i=0;i<n;i++){const x=R()*2000-200,y=R()*1124-112,l=10+R()*70;c.globalAlpha=a*R();c.strokeStyle=R()<(light??.5)?'#fff':'#000';c.lineWidth=.6+R()*2.4;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l*.5,y+(R()-.5)*8,x+l,y+(R()-.5)*10);c.stroke()}c.restore()};
+const pine=(c,x,y,h,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(x,y-h);for(let i=1;i<=5;i++){const w=h*.055*i*1.05,yy=y-h+h*.19*i;c.lineTo(x+w,yy);c.lineTo(x+w*.45,yy-h*.02)}c.lineTo(x+h*.02,y+6);c.lineTo(x-h*.02,y+6);for(let i=5;i>=1;i--){const w=h*.055*i*1.05,yy=y-h+h*.19*i;c.lineTo(x-w*.45,yy-h*.02);c.lineTo(x-w,yy)}c.closePath();c.fill()};
+const stars=(c,n,seed,a,ymax=1012)=>{const R=rng(seed);for(let i=0;i<n;i++){c.globalAlpha=a*(.25+.75*R());ci(c,R()*2000-200,R()*(ymax+112)-112,.6+Math.pow(R(),6)*3,R()<.2?'#ffe3b0':'#eaf2ff')}c.globalAlpha=1};
+
+/* ---------- 1. Місто під дощем ---------- */
+const city={rev:0,haze:['#39456a','#6b4f8c'],light:[.72,.05],glow:'#ffcf4a',ty:.8,dy:.34,txt:['#ffffff','#fff3c9','#0b0f26'],
+ paint(c,i,on){
+  const R=rng(100+i);
+  const wins=(x,y,w,h,cw,ch,p,s)=>{for(let a=x+cw*.6;a<x+w-cw;a+=cw*1.7)for(let b=y+ch;b<y+h-ch;b+=ch*1.75){const r=R(),lit=r<p;c.globalAlpha=lit?(on?.95:.5):.28;c.fillStyle=lit?(on?['#ffd27a','#ffb35c','#fff0c2','#ff9d6e'][Math.floor(R()*4)]:'#8a97bd'):'#060a1a';c.fillRect(a,b,cw,ch);if(lit&&on&&s)glow(c,a+cw/2,b+ch/2,cw*3,'#ffb35c',.28)}c.globalAlpha=1};
+  if(i===0){all(c,on?lg(c,-112,760,'#0b1030','#1f2460','#553a86','#c9678a'):lg(c,-112,760,'#0b101f','#1c2438','#36415c','#5d6a86'));
+    glow(c,1150,150,420,on?'#ffd9a8':'#b9c6e6',.5);ci(c,1150,150,46,on?'#fff3d6':'#dfe7f7');
+    for(let k=0;k<46;k++)glow(c,R()*2000-200,120+R()*420,120+R()*260,on?['#7a4a9c','#3a2f74','#d1708d'][k%3]:['#46526f','#2a3450'][k%2],.22,.32)}
+  if(i===1)for(let x=-220;x<1800;){const w=50+R()*90,h=180+R()*300,y=640-h;c.fillStyle=lg(c,y,700,on?'#3a3478':'#2c3856',on?'#7c4f8e':'#4d5a7a');c.fillRect(x,y,w,500);if(R()<.35){c.fillRect(x+w/2-1.5,y-50,3,50);if(on)glow(c,x+w/2,y-50,14,'#ff5c7a')}wins(x,y,w,h,5,7,on?.6:.14);x+=w+(R()<.3?14:0)}
+  if(i===2)for(let x=-230;x<1800;){const w=110+R()*130,m=Math.abs(x+w/2-800)/900,h=230+m*290+R()*110,y=720-h;c.fillStyle=lg(c,y,740,on?'#231f57':'#1b2338',on?'#44306b':'#333f5c');c.fillRect(x,y,w,500);c.fillRect(x+w*.2,y-22,w*.25,24);if(R()<.5){c.fillRect(x+w*.62,y-44,30,44);c.beginPath();c.moveTo(x+w*.62-5,y-44);c.lineTo(x+w*.62+15,y-60);c.lineTo(x+w*.62+35,y-44);c.fill()}wins(x,y,w,h,10,14,on?.58:.1);x+=w+6}
+  if(i===3){/* будинки обабіч вулиці */
+    const house=(x,w,y,f,g)=>{c.fillStyle=lg(c,y,800,f,g);c.fillRect(x,y,w,500);c.fillStyle=f;c.fillRect(x-8,y-12,w+16,16);wins(x+12,y+20,w-24,560-y,24,36,on?.66:.07,1);
+      const ay=618;c.fillStyle=on?'#ffcf7d':'#28324c';c.fillRect(x+16,ay+26,w-32,110);if(on)glow(c,x+w/2,ay+90,w*.8,'#ffb04a',.5);
+      for(let k=0;k*22<w-12;k++){c.fillStyle=k%2?(on?'#ff5673':'#3b4663'):(on?'#fff0dc':'#56617f');c.beginPath();c.moveTo(x+6+k*22,ay);c.lineTo(x+28+k*22,ay);c.lineTo(x+32+k*22,ay+26);c.arc(x+20+k*22,ay+26,11,0,Math.PI);c.lineTo(x+6+k*22,ay);c.fill()}};
+    const A=on?'#17143c':'#131a2c',B=on?'#2a1f4d':'#232c44';house(-210,230,70,A,B);house(20,210,190,A,B);house(230,180,300,A,B);house(1190,190,280,A,B);house(1380,200,170,A,B);house(1580,240,60,A,B);
+    const sign=(x,y,w,h,f)=>{rr(c,x,y,w,h,10);c.fillStyle='#0a0d1d';c.fill();c.lineWidth=6;c.strokeStyle=on?f:'#3b4663';if(on){c.shadowColor=f;c.shadowBlur=40}c.stroke();for(let k=0;k<3;k++){c.beginPath();const q=y+h*(.2+.3*k);k===1?c.arc(x+w/2,q,w*.2,0,TAU):(c.moveTo(x+w*.28,q),c.lineTo(x+w*.72,q+(k?8:-8)));c.stroke()}c.shadowBlur=0;if(on)glow(c,x+w/2,y+h/2,h*1.1,f,.4)};
+    sign(408,330,64,190,'#ff4f8b');sign(1128,300,64,210,'#35d6ff');sign(196,250,58,150,'#ffcf4a')}
+  if(i===4){/* мокра вулиця */
+    c.beginPath();c.moveTo(-230,742);c.quadraticCurveTo(800,700,1830,742);c.lineTo(1830,1030);c.lineTo(-230,1030);c.fillStyle=lg(c,710,1012,on?'#2a1f4d':'#2b3550',on?'#0c0a22':'#0c111e');c.fill();
+    c.save();c.clip();for(let k=0;k<150;k++){const x=R()*2000-200,w=3+R()*26;c.globalAlpha=(on?.5:.16)*R();c.fillStyle=lg(c,725,1000,on?['#ffb04a','#ff4f8b','#35d6ff','#ffd27a'][Math.floor(R()*4)]:'#9fb0d4','#00000000');c.fillRect(x,725,w,120+R()*200)}
+    c.globalAlpha=1;for(let k=0;k<26;k++){c.globalAlpha=.2+.25*R();c.strokeStyle=on?'#ffe1b0':'#b8c5e2';c.lineWidth=2;c.beginPath();const x=R()*1900-150,y=770+R()*220,r=20+R()*70;c.ellipse(x,y,r,r*.16,0,0,TAU);c.stroke()}
+    c.globalAlpha=.16;c.fillStyle='#fff';for(let k=0;k<9;k++){c.beginPath();const a=420+k*88;c.moveTo(a,790);c.lineTo(a+44,790);c.lineTo(a+44+(a-780)*.35,880);c.lineTo(a-10+(a-780)*.35,880);c.fill()}c.restore();c.globalAlpha=1;
+    for(const x of[130,1470]){c.fillStyle='#070a17';c.fillRect(x-5,330,10,440);rr(c,x-16,748,32,26,5);c.fill();c.beginPath();c.moveTo(x-24,330);c.lineTo(x+24,330);c.lineTo(x+15,290);c.lineTo(x-15,290);c.fill();c.fillStyle=on?'#ffe2a0':'#707d9d';rr(c,x-14,330,28,34,8);c.fill();if(on){glow(c,x,346,230,'#ffc45e',.75);glow(c,x,770,200,'#ffc45e',.5,.22)}}}
+  if(i===5){c.strokeStyle='#04060e';c.lineWidth=7;for(let k=0;k<3;k++){c.beginPath();c.moveTo(-230,-20+k*36);c.quadraticCurveTo(700,130+k*46,1830,-60+k*30);c.stroke()}
+    c.fillStyle='#04060e';c.fillRect(-210,-112,150,1200);c.fillRect(1690,-112,160,1200);c.fillRect(-100,930,1900,120);for(let x=-60;x<1700;x+=58)c.fillRect(x,880,9,70);c.fillRect(-60,872,1760,13);
+    for(let k=0;k<60;k++){c.globalAlpha=on?.75:.4;const y=886+R()*4;ci(c,R()*1760-60,y+4+R()*6,2+R()*2.4,on?'#ffd89a':'#9fb0d4')}c.globalAlpha=1}
+ },
+ pos:u=>({x:mix(.06,.94,u),y:.44-.13*Math.sin(u*Math.PI)+.035*Math.sin(u*17),r:Math.sin(u*13)*.28-.12}),
+ hero(c,u,t){const n=7;c.save();c.lineCap='round';c.strokeStyle='#2a1a10';c.lineWidth=5;c.beginPath();c.moveTo(0,-84);c.lineTo(0,74);c.arc(13,74,13,Math.PI,0,true);c.stroke();
+  const sp=t*.9;for(let k=0;k<n;k++){const a=(k/n+sp/TAU)%1,x0=-104+208*k/n,x1=-104+208*(k+1)/n;c.beginPath();c.moveTo(0,-88);c.quadraticCurveTo(x0*.95,-72,x0,0);c.quadraticCurveTo((x0+x1)/2,-17,x1,0);c.quadraticCurveTo(x1*.95,-72,0,-88);c.fillStyle=['#ffd54a','#f7b722','#ffe27a','#f2a50f'][(k+Math.floor(sp*2))%4];c.fill()}
+  c.globalAlpha=.35;c.fillStyle='#fff';c.beginPath();c.ellipse(-36,-56,30,9,-.45,0,TAU);c.fill();c.globalAlpha=1;ci(c,0,-90,5,'#2a1a10');c.restore()}};
+
+/* ---------- 2. Паперовий світ ---------- */
+const paper={rev:0,haze:['#efeae0','#ffd9a6'],light:[.6,.36],glow:'#fff3d8',ty:.8,dy:.3,txt:['#fffaf0','#fffaf0','#6b2440'],
+ paint(c,i,on){const R=rng(200+i);
+  const cut=(f,a=.34,b=26)=>{c.fillStyle=f;c.shadowColor=`rgba(60,30,20,${a})`;c.shadowBlur=b;c.shadowOffsetX=-5;c.shadowOffsetY=-7;c.fill();c.shadowColor='transparent';c.strokeStyle='#ffffff55';c.lineWidth=2.5;c.stroke()};
+  const cloud=(x,y,s,f)=>{c.beginPath();c.moveTo(x-90*s,y);c.arc(x-55*s,y-14*s,34*s,Math.PI*.8,Math.PI*1.6);c.arc(x-5*s,y-36*s,44*s,Math.PI*1.1,Math.PI*1.85);c.arc(x+52*s,y-18*s,36*s,Math.PI*1.35,Math.PI*.3);c.closePath();cut(f,.28,18)};
+  if(i===0){all(c,on?'#fbd9a3':'#ece7dc');const K=on?['#fcc988','#fbb26e','#f8985c','#f47c50']:['#e6e0d4','#e0d9cc','#dad3c5','#d4ccbd'];K.forEach((f,k)=>{c.beginPath();const r=520-k*112,n=40;for(let a=0;a<=n;a++){const q=a/n*TAU,rr=r+(R()-.5)*9;c.lineTo(960+Math.cos(q)*rr,380+Math.sin(q)*rr)}c.closePath();cut(f,.22,30)});ci(c,960,380,78,on?'#fff4d9':'#f6f2ea')}
+  if(i===1){const m=ridge(c,560,250,120,21,on?'#ee8a63':'#dcd5c8');m.path();cut(on?'#ee8a63':'#dcd5c8');
+    cloud(330,215,1.15,on?'#fff2df':'#f6f2ea');cloud(1330,160,.9,on?'#fff2df':'#f6f2ea');cloud(770,120,.6,on?'#ffe7cc':'#f1ece2')}
+  if(i===2){const m=ridge(c,690,310,170,34,on?'#cf5459':'#d0c8b9');m.path();cut(on?'#cf5459':'#d0c8b9');m.p.forEach(([x,y],k)=>{if(y<520&&k%2===0){c.beginPath();c.moveTo(x,y);c.lineTo(x+46,y+62);c.lineTo(x+18,y+48);c.lineTo(x-4,y+74);c.lineTo(x-22,y+46);c.lineTo(x-44,y+60);c.closePath();cut(on?'#fff0dc':'#f4f0e7',.2,10)}})}
+  if(i===3){const m=ridge(c,770,150,190,46,'#000',1);m.path();cut(on?'#8c3d58':'#c3baa9');for(let k=0;k<34;k++){const x=R()*2000-200,y=m.y(x)+26+R()*40,h=44+R()*66;c.beginPath();c.moveTo(x,y-h);c.lineTo(x+h*.28,y);c.lineTo(x-h*.28,y);c.closePath();cut(on?['#2f6f73','#3f8a84','#255a63'][k%3]:['#b9b09e','#beb5a4','#b2a996'][k%3],.3,10)}}
+  if(i===4){const m=ridge(c,880,120,230,58,'#000',1);m.path();cut(on?'#215058':'#b3a996',.42,34);
+    const hx=1130,hy=m.y(1130)+22;c.beginPath();c.rect(hx-52,hy-74,104,96);cut(on?'#fff0dc':'#e6dfd2',.3,12);c.beginPath();c.moveTo(hx-70,hy-70);c.lineTo(hx,hy-132);c.lineTo(hx+70,hy-70);c.closePath();cut(on?'#f47c50':'#cfc6b6',.3,12);c.beginPath();c.rect(hx-14,hy-54,28,30);cut(on?'#ffcf5a':'#bdb4a2',.1,4);
+    for(const[x,h]of[[230,170],[330,120],[1360,150],[1450,200],[60,130],[1620,140]]){const y=m.y(x)+30;c.beginPath();c.moveTo(x,y-h);c.bezierCurveTo(x+h*.34,y-h*.6,x+h*.3,y-h*.12,x,y-h*.1);c.bezierCurveTo(x-h*.3,y-h*.12,x-h*.34,y-h*.6,x,y-h);cut(on?['#e0a13a','#3f8a84','#d86a4a'][Math.floor(R()*3)]:'#a89e8a',.35,14);c.fillStyle=on?'#12303b':'#8f8571';c.fillRect(x-3,y-h*.3,6,h*.36)}}
+  if(i===5){const leaf=(x,y,a,l,w,f)=>{c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(w,-l*.3,w*.8,-l*.8,0,-l);c.bezierCurveTo(-w*.8,-l*.8,-w,-l*.3,0,0);cut(f,.5,40);c.strokeStyle='#00000022';c.lineWidth=3;c.beginPath();c.moveTo(0,-10);c.lineTo(0,-l*.94);c.stroke();c.restore()};
+    const F=on?['#0f3a44','#17505a','#b8403f','#0f3a44']:['#978d78','#a29883','#aaa08c','#978d78'];[[-120,1040,.5,460],[10,1060,.2,360],[110,1050,.75,330],[-160,900,1,380],[1700,1050,-.45,480],[1590,1060,-.12,340],[1480,1060,-.7,320],[1780,880,-1,400]].forEach(([x,y,a,l],k)=>leaf(x,y,a,l,l*.2,F[k%4]));leaf(1790,-90,-2.4,420,90,F[1]);leaf(1640,-120,-2.9,330,70,F[2])}
+  tex(c,i?1500:2600,.09,900+i,.55)},
+ pos:u=>({x:mix(.08,.92,u),y:.5-.2*Math.sin(u*Math.PI*1.1)+.05*Math.sin(u*9),r:-.1-.45*Math.cos(u*Math.PI*1.1)*.6}),
+ hero(c,u,t){const f=Math.sin(t*2)*4;c.save();c.setLineDash([3,15]);c.lineCap='round';c.lineWidth=4;c.strokeStyle='#ffffffcc';c.beginPath();c.moveTo(-100,6);c.bezierCurveTo(-190,44,-250,-34,-330,10);c.stroke();c.setLineDash([]);
+  c.shadowColor='rgba(60,30,20,.4)';c.shadowBlur=24;c.shadowOffsetX=-8;c.shadowOffsetY=26;c.fillStyle='#f3ede2';c.beginPath();c.moveTo(112,0);c.lineTo(-96,-66+f);c.lineTo(-52,4);c.fill();c.shadowColor='transparent';c.fillStyle='#fffdf7';c.beginPath();c.moveTo(112,0);c.lineTo(-96,-66+f);c.lineTo(-58,0);c.fill();c.fillStyle='#d8cfbf';c.beginPath();c.moveTo(112,0);c.lineTo(-58,0);c.lineTo(-64,44);c.fill();c.fillStyle='#efe8dc';c.beginPath();c.moveTo(112,0);c.lineTo(-64,44);c.lineTo(-38,12);c.fill();c.restore()}};
+
+/* ---------- 3. Туманне озеро ---------- */
+const lake={rev:1,haze:['#cfd8da','#ffcfa8'],light:[.66,.46],glow:'#ffb25a',ty:.3,dy:.27,txt:['#fffdf6','#fffaf0','#2a3350'],
+ paint(c,i,on){const R=rng(300+i);
+  const wash=(base,amp,step,seed,top,bot)=>{const m=ridge(c,base,amp,step,seed,'#000');c.save();m.path();c.clip();c.clearRect(-200,-112,2000,1124);c.fillStyle=lg(c,base-amp,base+60,top,bot);c.fillRect(-200,-112,2000,1124);for(let k=0;k<60;k++){c.globalAlpha=.1*R();c.fillStyle=R()<.5?'#fff':'#12202a';const x=R()*2000-200,y=m.y(x);c.beginPath();c.moveTo(x,y);c.lineTo(x+20+R()*70,y+130+R()*130);c.lineTo(x-10-R()*30,y+150);c.fill()}c.restore();c.globalAlpha=1;return m};
+  if(i===0){all(c,on?lg(c,-112,620,'#2d3568','#8a5a8f','#f08d6c','#ffdca6'):lg(c,-112,620,'#aebcc2','#cdd7d9','#e9ecea','#f2f1ec'));if(on){glow(c,1060,430,520,'#ffe2a8',.9);ci(c,1060,430,52,'#fff6dc')}else glow(c,1060,400,460,'#ffffff',.7);
+    for(let k=0;k<40;k++)glow(c,R()*2000-200,60+R()*420,130+R()*240,on?['#ffb58a','#6a4f8e','#ffd3a0'][k%3]:['#ffffff','#b9c6ca'][k%2],.2,.18)}
+  if(i===1)wash(540,300,95,71,on?'#7c5f98':'#93a6ae',on?'#f7b08e00':'#dfe5e500');
+  if(i===2)wash(590,220,80,83,on?'#4b4380':'#6c838e',on?'#d68a8a22':'#c9d3d522');
+  if(i===3){/* ліс і вода */
+    const f=on?'#262d58':'#3f5661';for(let x=-210;x<1810;x+=13+R()*12){const e=Math.abs(x-800)/900;pine(c,x,606,46+e*150+R()*46,f)}
+    c.fillStyle=f;c.fillRect(-200,598,2000,14);c.fillStyle=on?lg(c,608,1012,'#f3a384','#8a5f93','#2b2f5e'):lg(c,608,1012,'#dfe5e4','#a9bac0','#70868f');c.fillRect(-200,608,2000,420);
+    c.save();c.beginPath();c.rect(-200,610,2000,420);c.clip();c.globalAlpha=.34;c.translate(0,1216);c.scale(1,-1);const Q=rng(303);for(let x=-210;x<1810;x+=13+Q()*12){const e=Math.abs(x-800)/900;pine(c,x,606,(46+e*150+Q()*46)*.9,f)}c.restore();
+    for(let k=0;k<240;k++){const y=616+Math.pow(R(),1.6)*390,w=(20+R()*150)*(y-560)/200;c.globalAlpha=.1+.22*R();c.fillStyle=R()<.6?(on?'#ffd9ae':'#f6f8f6'):(on?'#3a3468':'#6f858e');const x=R()*2000-200;c.beginPath();c.ellipse(x,y,w,1.2+(y-600)/160,0,0,TAU);c.fill()}c.globalAlpha=1;
+    if(on)for(let k=0;k<36;k++){c.globalAlpha=.75-k*.018;c.fillStyle='#fff0c9';const y=616+k*9;c.beginPath();c.ellipse(1060+(R()-.5)*20,y,(26+k*1.6)*(.5+R()*.6),2.4,0,0,TAU);c.fill()}c.globalAlpha=1}
+  const reeds=(x0,x1,n,h,f,y)=>{for(let k=0;k<n;k++){const x=mix(x0,x1,R()),H=h*(.5+.6*R()),b=(R()-.35)*H*.35;c.strokeStyle=f;c.lineCap='round';c.lineWidth=2+H/90;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x,y-H*.6,x+b,y-H);c.stroke();if(R()<.4){c.save();c.translate(x+b*.82,y-H*.9);c.rotate(b/H*1.1);c.fillStyle=f;rr(c,-H/46,-H*.12,H/23,H*.17,H/46);c.fill();c.restore()}}};
+  if(i===4){const f=on?'#1c2148':'#2f444e';reeds(-180,330,60,250,f,960);reeds(1290,1790,66,270,f,960);c.fillStyle=f;c.beginPath();c.ellipse(60,985,430,62,0,0,TAU);c.ellipse(1560,990,450,66,0,0,TAU);c.fill()}
+  if(i===5){const f=on?'#0d1130':'#17262e';reeds(-200,130,34,560,f,1040);reeds(1500,1800,34,600,f,1040);c.strokeStyle=f;for(let k=0;k<16;k++){const x=1260+k*36+R()*20,l=190+R()*320;c.lineWidth=3;c.beginPath();c.moveTo(x+60,-120);c.quadraticCurveTo(x+20,l*.4,x-10,l);c.stroke();for(let q=.15;q<1;q+=.07){c.fillStyle=f;c.save();c.translate(mix(x+60,x-10,q),mix(-120,l,q));c.rotate(.5+(R()-.5));c.beginPath();c.ellipse(0,14,5,18,0,0,TAU);c.fill();c.restore()}}}
+  tex(c,i?900:1500,.07,930+i)},
+ pos:u=>({x:mix(.3,.6,u),y:.735+.006*Math.sin(u*40),r:Math.sin(u*30)*.02}),
+ hero(c,u,t){const a=Math.sin(t*1.7);c.save();c.strokeStyle='#fff8e8';for(let k=0;k<4;k++){const q=(t*.35+k/4)%1;c.globalAlpha=(1-q)*.5;c.lineWidth=2.5;c.beginPath();c.ellipse(-10,32,90+q*170,9+q*20,0,0,TAU);c.stroke()}
+  c.globalAlpha=.3;c.fillStyle='#101a2c';c.beginPath();c.ellipse(0,50,120,13,0,0,TAU);c.fill();c.globalAlpha=1;
+  c.strokeStyle='#3a2317';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(-6,-26);c.lineTo(-74+a*26,36);c.stroke();c.save();c.translate(-74+a*26,36);c.rotate(.7);c.fillStyle='#5a3826';rr(c,-6,-4,12,30,6);c.fill();c.restore();
+  c.fillStyle='#1c1a2a';c.beginPath();c.moveTo(-36,10);c.quadraticCurveTo(-40+a*5,-50,-14+a*7,-58);c.quadraticCurveTo(14+a*5,-50,14,10);c.fill();ci(c,-11+a*8,-68,14,'#e8b48c');c.fillStyle='#b9503a';c.beginPath();c.ellipse(-11+a*8,-76,30,6.5,-.06,0,TAU);c.fill();c.beginPath();c.moveTo(-28+a*8,-77);c.quadraticCurveTo(-11+a*8,-112,6+a*8,-77);c.fill();
+  c.fillStyle='#5a3220';c.beginPath();c.moveTo(-122,-6);c.quadraticCurveTo(0,20,128,-18);c.quadraticCurveTo(106,40,64,40);c.lineTo(-70,40);c.quadraticCurveTo(-106,38,-122,-6);c.fill();c.strokeStyle='#8a5436';c.lineWidth=5;c.beginPath();c.moveTo(-122,-6);c.quadraticCurveTo(0,20,128,-18);c.stroke();
+  c.strokeStyle='#2a1a14';c.lineWidth=5;c.beginPath();c.moveTo(98,-6);c.lineTo(102,-108);c.quadraticCurveTo(112,-126,132,-112);c.stroke();const s=Math.sin(t*2.3)*.12;c.save();c.translate(132,-112);c.rotate(s);c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,16);c.stroke();glow(c,0,34,86,'#ffc56a',.95);c.fillStyle='#ffe6a6';rr(c,-11,18,22,30,7);c.fill();c.strokeStyle='#4a2a18';c.lineWidth=3;c.stroke();c.restore();c.restore()},
+ lamp:[.083,-.09]};
+
+/* ---------- 4. Потяг: плакат ---------- */
+const train={rev:0,haze:['#3a3a78','#ffd08a'],light:[.62,.42],glow:'#ffd98a',ty:.27,dy:.3,txt:['#fff6e2','#fff6e2','#1a2350'],
+ paint(c,i,on){const R=rng(400+i);
+  const dots=(m,f,y0,y1)=>{c.save();m();c.clip();c.fillStyle=f;for(let y=y0,r=0;y<y1;y+=13,r++)for(let x=-200+(r%2)*6.5;x<1800;x+=13)ci(c,x,y,5.4*(y-y0)/(y1-y0));c.restore()};
+  if(i===0){if(on){all(c,'#ffc766');c.save();c.translate(1000,450);for(let k=0;k<28;k++){c.fillStyle=k%2?'#ffd98a':'#ffbb55';c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(k/28*TAU)*1800,Math.sin(k/28*TAU)*1800);c.lineTo(Math.cos((k+1)/28*TAU)*1800,Math.sin((k+1)/28*TAU)*1800);c.fill()}c.restore();ci(c,1000,450,190,'#ff8a4f');ci(c,1000,450,150,'#fff0c4')}
+    else{all(c,'#1d2052');c.fillStyle='#262a63';c.fillRect(-200,180,2000,900);c.fillStyle='#313473';c.fillRect(-200,330,2000,900);stars(c,170,41,.9,420);ci(c,1120,190,74,'#f4ead2');ci(c,1150,174,66,'#1f2256')}}
+  if(i===1){const m=ridge(c,560,190,210,44,on?'#e8654a':'#2c2d6a');dots(m.path,on?'#c94a3f':'#23245a',400,620);c.fillStyle=on?'#2aa3a3':'#34418c';c.fillRect(-200,556,2000,500);for(let k=0;k<110;k++){c.fillStyle=on?'#fff0c4':'#8a93d6';c.globalAlpha=.75;const y=566+R()*110;rr(c,R()*2000-200,y,20+R()*70,3.4,2);c.fill()}c.globalAlpha=1;
+    c.fillStyle=on?'#fff8e6':'#c8c9e8';for(const[x,y,s]of[[520,590,1],[1290,610,1.4]]){c.beginPath();c.moveTo(x,y);c.lineTo(x,y-52*s);c.lineTo(x+32*s,y);c.fill();c.beginPath();c.moveTo(x-4,y);c.lineTo(x-4,y-38*s);c.lineTo(x-22*s,y);c.fill();c.fillRect(x-24*s,y+4,56*s,7*s)}}
+  if(i===2){const m=ridge(c,730,110,330,57,on?'#f3a93c':'#272c62',1);c.save();m.path();c.clip();for(let k=0;k<26;k++){c.strokeStyle=on?(k%2?'#e08a2c':'#ffc766'):(k%2?'#2f3570':'#1f2454');c.lineWidth=13;c.beginPath();c.moveTo(-200+k*90,1030);c.quadraticCurveTo(300+k*50,800,560+k*36,600);c.stroke()}c.restore();for(let k=0;k<16;k++){const x=R()*2000-200,y=m.y(x)+14;c.fillStyle=on?'#1f6f68':'#161b47';c.beginPath();c.ellipse(x,y-40,12,44,0,0,TAU);c.fill()}}
+  if(i===3){/* віадук */const f=on?'#f7e2b8':'#474a8e',d=on?'#d9a86c':'#34377a';c.fillStyle=f;c.fillRect(-200,604,2000,26);c.fillStyle=d;c.fillRect(-200,626,2000,9);for(let k=0;k<12;k++){const x=-190+k*176;c.beginPath();c.moveTo(x,632);c.lineTo(x+176,632);c.lineTo(x+176,1030);c.lineTo(x+146,1030);c.lineTo(x+146,770);c.arc(x+88,770,58,0,Math.PI,true);c.lineTo(x+30,1030);c.lineTo(x,1030);c.fillStyle=f;c.fill();c.fillStyle=d;c.beginPath();c.moveTo(x+146,1030);c.lineTo(x+146,770);c.arc(x+88,770,58,0,-Math.PI*.5,true);c.arc(x+96,778,50,-Math.PI*.5,0);c.lineTo(x+134,1030);c.fill();c.fillStyle=d;for(let q=0;q<4;q++)c.fillRect(x+6+(q%2)*8,660+q*62,13,4)}}
+  if(i===4){const m=ridge(c,900,110,260,66,on?'#1f7a70':'#141a48',1);dots(m.path,on?'#155a58':'#0e1338',800,1012);for(const[x,h]of[[120,250],[190,190],[1330,210],[1400,280],[1475,200],[-60,210],[1680,250]]){const y=m.y(x)+30;c.fillStyle=on?'#0f4a4c':'#0d1238';c.beginPath();c.moveTo(x,y-h);c.bezierCurveTo(x+h*.2,y-h*.5,x+h*.16,y,x,y);c.bezierCurveTo(x-h*.16,y,x-h*.2,y-h*.5,x,y-h);c.fill();c.fillStyle=on?'#2a9184':'#1b2258';c.beginPath();c.moveTo(x,y-h);c.bezierCurveTo(x-h*.2,y-h*.5,x-h*.16,y,x,y);c.bezierCurveTo(x-h*.08,y-h*.2,x-h*.07,y-h*.6,x,y-h);c.fill()}
+    const x=430,y=m.y(430)+26;c.fillStyle=on?'#fff4dc':'#8c8fc6';c.fillRect(x-46,y-64,92,70);c.fillStyle=on?'#e8533f':'#4d2f6a';c.beginPath();c.moveTo(x-60,y-62);c.lineTo(x,y-112);c.lineTo(x+60,y-62);c.fill();c.fillStyle=on?'#1f2f5a':'#ffd98a';c.fillRect(x-28,y-44,18,22);c.fillRect(x+10,y-44,18,22)}
+  if(i===5){const f=on?'#0c3540':'#080b26';for(let k=0;k<90;k++){const e=R()<.5,x=e?-200+R()*430:1370+R()*430,h=140+R()*320,b=(R()-.5)*90;c.strokeStyle=f;c.lineWidth=5;c.beginPath();c.moveTo(x,1030);c.quadraticCurveTo(x,1030-h*.5,x+b,1030-h);c.stroke();if(k%4===0){c.fillStyle=on?'#ff4d3d':'#3a2a6e';for(let q=0;q<4;q++){c.beginPath();c.ellipse(x+b+Math.cos(q*1.6)*15,1030-h+Math.sin(q*1.6)*9,21,15,q*1.6,0,TAU);c.fill()}ci(c,x+b,1030-h,8,on?'#1a1a2e':'#0a0d28')}}}
+  tex(c,700,.05,960+i)},
+ pos:u=>({x:mix(.2,.82,u),y:.671,r:0}),
+ hero(c,u,t){c.save();for(let k=0;k<11;k++){const q=((t*.55+k/11)%1);c.globalAlpha=(1-q)*.95;ci(c,78-q*460,-108-Math.sin(q*2.2)*76,12+q*44,k%2?'#fff6e2':'#f1dfc2')}c.globalAlpha=1;
+  const wh=(x,r)=>{ci(c,x,-r,r,'#1a1a33');ci(c,x,-r,r*.62,'#e8533f');c.save();c.translate(x,-r);c.rotate(t*6);c.fillStyle='#1a1a33';c.fillRect(-r*.6,-1.6,r*1.2,3.2);c.fillRect(-1.6,-r*.6,3.2,r*1.2);c.restore()};
+  for(let k=0;k<4;k++){const x=-136-k*122;c.fillStyle=k%2?'#1f6f78':'#e8533f';rr(c,x-8,-62,112,50,9);c.fill();c.fillStyle='#fff0c4';c.fillRect(x-8,-36,112,5);c.fillStyle='#ffe08a';for(let q=0;q<4;q++){rr(c,x+4+q*25,-55,17,15,3);c.fill()}c.fillStyle='#1a1a33';c.fillRect(x-20,-18,16,5);wh(x+16,9);wh(x+80,9)}
+  c.fillStyle='#1a2350';rr(c,-18,-60,112,38,16);c.fill();c.fillStyle='#e8533f';c.fillRect(-24,-92,46,74);c.fillStyle='#1a2350';c.fillRect(-31,-99,60,10);c.fillStyle='#ffe08a';c.fillRect(-13,-82,24,22);c.fillStyle='#1a2350';c.beginPath();c.moveTo(68,-58);c.lineTo(64,-104);c.lineTo(94,-104);c.lineTo(88,-58);c.fill();c.fillStyle='#f3a93c';c.fillRect(61,-108,36,8);c.fillRect(38,-61,7,40);ci(c,36,-64,10,'#f3a93c');c.fillStyle='#e8533f';c.beginPath();c.moveTo(92,-20);c.lineTo(124,0);c.lineTo(84,0);c.fill();wh(-6,14);wh(28,14);wh(62,14);glow(c,104,-44,70,'#ffe9a6',.9);c.restore()}};
+
+/* ---------- 5. Космос ---------- */
+const space={rev:1,haze:['#141a33','#3a2a6a'],light:[.3,.18],glow:'#7fe3ff',gk:.3,ty:.82,dy:.36,txt:['#ffffff','#fff1cf','#0a0e22'],
+ paint(c,i,on){const R=rng(500+i);
+  if(i===0){all(c,lg(c,-112,1012,'#04050d','#0a0e22','#0a0918'));if(on)for(let k=0;k<130;k++){const q=k/130,x=-160+q*1900+(R()-.5)*260,y=680-q*560+(R()-.5)*300;glow(c,x,y,70+R()*210,['#2fb7c9','#7b3fc4','#e2558f','#ffb26b','#2b4fb0'][Math.floor(R()*5)],.13+.1*R())}else for(let k=0;k<50;k++)glow(c,R()*2000-200,R()*1000-100,140+R()*200,'#1d2747',.16);stars(c,620,51,1)}
+  if(i===1){const x=1130,y=320,r=190;c.save();c.translate(x,y);c.rotate(-.32);const ring=(a,b)=>{for(let k=0;k<26;k++){c.beginPath();c.ellipse(0,0,250+k*5.4,52+k*1.7,0,a,b);c.lineWidth=4;c.strokeStyle=on?['#ffd9a0','#f2a978','#fff0d0','#c97b8c'][k%4]:['#5d6784','#707b99','#48516b'][k%3];c.globalAlpha=.25+.55*Math.abs(Math.sin(k*1.7));c.stroke()}c.globalAlpha=1};ring(Math.PI,TAU);ci(c,0,0,r,on?'#e88a5e':'#4c5672');c.save();c.clip();for(let k=0;k<17;k++){c.fillStyle=on?['#f4b07a','#d9694f','#ffd3a0','#b9506a'][k%4]:['#56617e','#434d68','#66718f'][k%3];c.globalAlpha=.75;c.beginPath();const a=-r+k*24;c.moveTo(-r,a);c.bezierCurveTo(-60,a+16,60,a-14,r,a+8);c.lineTo(r,a+20+R()*8);c.bezierCurveTo(60,a+6,-60,a+30,-r,a+17);c.fill()}c.globalAlpha=1;const g=c.createRadialGradient(-80,-70,40,0,0,r*1.12);g.addColorStop(0,'#ffffff33');g.addColorStop(.45,'#00000000');g.addColorStop(1,'#04050df2');c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore();ring(0,Math.PI);c.restore()}
+  if(i===2){/* сузір'я-птах */const P=[[330,300],[440,250],[560,262],[660,330],[770,250],[900,170],[640,440],[560,520],[720,500],[470,360]].map(([x,y])=>[x+40,y]),L=[[0,1],[1,2],[2,3],[3,4],[4,5],[3,6],[6,7],[6,8],[0,9],[9,3]];
+    if(on){c.strokeStyle='#bff3ff';c.lineWidth=2.6;c.shadowColor='#7fe3ff';c.shadowBlur=18;L.forEach(([a,b])=>{c.beginPath();c.moveTo(...P[a]);c.lineTo(...P[b]);c.stroke()});c.shadowBlur=0}
+    P.forEach(([x,y],k)=>{glow(c,x,y,on?54:20,on?'#9fefff':'#8fa4c8',on?1:.6);ci(c,x,y,on?6:3,'#fff');if(on){c.strokeStyle='#ffffffaa';c.lineWidth=1.6;c.beginPath();c.moveTo(x-24,y);c.lineTo(x+24,y);c.moveTo(x,y-24);c.lineTo(x,y+24);c.stroke()}});stars(c,60,55,.9)}
+  const rock=(x,y,r,f,hi)=>{const n=11,a0=R()*6,q=[];for(let k=0;k<n;k++)q.push(r*(.72+.4*R()));const P=()=>{c.beginPath();for(let k=0;k<n;k++)c.lineTo(x+Math.cos(a0+k/n*TAU)*q[k],y+Math.sin(a0+k/n*TAU)*q[k]*.82);c.closePath()};P();c.fillStyle=f;c.fill();c.save();P();c.clip();const g=c.createLinearGradient(x-r,y-r,x+r*.7,y+r*.8);g.addColorStop(0,hi);g.addColorStop(.5,'#00000000');g.addColorStop(1,'#000000cc');c.fillStyle=g;c.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6);for(let k=0;k<5;k++){c.globalAlpha=.35;ci(c,x+(R()-.5)*r*1.2,y+(R()-.5)*r,r*(.07+.12*R()),'#000')}c.restore()};
+  if(i===3)for(let k=0;k<54;k++){const q=R(),x=q*2100-230,y=640-q*260+(R()-.5)*190;rock(x,y,4+Math.pow(R(),3)*44,on?'#6b4a63':'#3a4156',on?'#ffc69a':'#8f9cbd')}
+  if(i===4){c.beginPath();c.ellipse(800,1480,1700,690,0,0,TAU);c.fillStyle=on?lg(c,790,1012,'#b98aa0','#3b2a55'):lg(c,790,1012,'#828ca6','#272d40');c.fill();c.save();c.clip();for(let k=0;k<46;k++){const x=R()*2000-200,y=815+R()*200,r=10+R()*52;c.fillStyle='#00000040';c.beginPath();c.ellipse(x,y,r,r*.26,0,0,TAU);c.fill();c.strokeStyle='#ffffff44';c.lineWidth=2.4;c.beginPath();c.ellipse(x,y+2.5,r,r*.26,0,.2,Math.PI-.2);c.stroke()}c.restore();
+    c.fillStyle='#1a2036';c.fillRect(318,700,9,110);c.beginPath();c.moveTo(262,668);c.quadraticCurveTo(318,748,384,704);c.closePath();c.fillStyle='#dfe6f5';c.fill();c.strokeStyle='#1a2036';c.lineWidth=4;c.beginPath();c.moveTo(322,688);c.lineTo(346,640);c.stroke();ci(c,346,638,7,on?'#ff5c6c':'#7d88a6');if(on)glow(c,346,638,50,'#ff5c6c',.8)}
+  if(i===5){rock(-60,960,300,'#0b0e1c',on?'#8a5a86':'#46506e');rock(1720,930,270,'#0b0e1c',on?'#8a5a86':'#46506e');rock(1650,-40,130,'#0b0e1c',on?'#5fb7c9':'#46506e');rock(40,10,74,'#0b0e1c','#46506e')}},
+ pos:u=>({x:mix(.2,.66,u),y:.62-.14*Math.sin(u*2.2)-.04*u,r:-.28+.16*Math.sin(u*6)}),
+ hero(c,u,t){c.save();const p=(s)=>{c.save();c.scale(s,1);c.fillStyle='#b9c4dd';c.fillRect(34,-4,26,8);for(let k=0;k<3;k++){c.fillStyle='#1c3f8f';c.fillRect(62+k*44,-32,40,64);c.strokeStyle='#8fc0ff';c.lineWidth=1.6;for(let a=1;a<3;a++){c.strokeRect(62+k*44,-32,40,64);c.beginPath();c.moveTo(62+k*44+a*13.3,-32);c.lineTo(62+k*44+a*13.3,32);c.stroke()}c.beginPath();c.moveTo(62+k*44,0);c.lineTo(102+k*44,0);c.stroke();c.fillStyle='#ffffff22';c.beginPath();c.moveTo(62+k*44,-32);c.lineTo(88+k*44,-32);c.lineTo(62+k*44,12);c.fill()}c.restore()};p(1);p(-1);
+  const g=c.createLinearGradient(-34,-40,34,40);g.addColorStop(0,'#ffe3a0');g.addColorStop(.5,'#d99a3a');g.addColorStop(1,'#6f431c');c.fillStyle=g;rr(c,-34,-40,68,80,8);c.fill();c.strokeStyle='#fff2c766';c.lineWidth=2;for(let k=-1;k<2;k++){c.beginPath();c.moveTo(-34,k*20);c.lineTo(34,k*20+5);c.stroke()}
+  c.fillStyle='#e8eefc';c.beginPath();c.moveTo(-46,-64);c.quadraticCurveTo(0,-22,46,-64);c.quadraticCurveTo(0,-80,-46,-64);c.fill();c.strokeStyle='#cdd7ee';c.lineWidth=3;c.beginPath();c.moveTo(0,-56);c.lineTo(0,-94);c.stroke();const b=.5+.5*Math.sin(t*5);glow(c,0,-96,30+b*50,'#7fe3ff',.5+.5*b);ci(c,0,-96,6,'#eaffff');c.strokeStyle='#7fe3ff';for(let k=0;k<3;k++){const q=(t*.45+k/3)%1;c.globalAlpha=(1-q)*.6;c.lineWidth=3;c.beginPath();c.arc(0,-96,20+q*190,-2.5,-.64);c.stroke()}c.restore()}};
+
+/* ---------- 6. Глибина океану ---------- */
+const whale={rev:1,haze:['#0f4a68','#1f8fa0'],light:[.46,-.05],glow:'#8ff0e0',ty:.82,dy:.26,txt:['#ffffff','#fff6d8','#07304d'],
+ paint(c,i,on){const R=rng(600+i);
+  if(i===0){all(c,on?lg(c,-112,1012,'#7fe3d4','#2aa3b5','#0d5a86','#08264f'):lg(c,-112,1012,'#4d93a5','#1d5f7c','#0d3854','#061a2e'));c.save();c.globalCompositeOperation='lighter';for(let k=0;k<12;k++){const x=560+k*52+(R()-.5)*40,d=(k-5.5)*110;c.globalAlpha=.05+.07*R();c.fillStyle=lg(c,-112,900,'#eafff6','#eafff600');c.beginPath();c.moveTo(x-12,-112);c.lineTo(x+20,-112);c.lineTo(x+d+80,950);c.lineTo(x+d-70,950);c.fill()}c.restore();glow(c,760,-90,620,'#eafff2',.75,.5)}
+  if(i===1){c.globalAlpha=.8;ridge(c,800,300,150,62,on?'#1b7f9a':'#1a5570');c.globalAlpha=1;for(let k=0;k<70;k++){const a=R()*TAU,x=1120+Math.cos(a)*190*R(),y=270+Math.sin(a)*70*R();c.fillStyle=on?'#d8fff4':'#8fc2cc';c.save();c.translate(x,y);c.rotate(.1);c.beginPath();c.ellipse(0,0,9,3.4,0,0,TAU);c.moveTo(-7,0);c.lineTo(-15,-4.5);c.lineTo(-15,4.5);c.fill();c.restore()}}
+  if(i===2){c.fillStyle=on?lg(c,420,900,'#176b8c','#0b3f66'):lg(c,420,900,'#164a64','#0a2b40');const col=(x,h,t)=>{const y=880;for(let k=0;k<5;k++)c.fillRect(x-30+k*13,y-h,10,h);c.fillRect(x-40,y-h-14,78,18);if(t){c.beginPath();c.moveTo(x-46,y-h-12);c.lineTo(x-20,y-h-34);c.lineTo(x+30,y-h-20);c.lineTo(x+40,y-h-10);c.fill()}};[[170,330,1],[320,420,0],[470,250,1],[1180,380,1],[1340,300,0],[1490,440,1]].forEach(a=>col(...a));c.fillRect(276,440,100,26);const m=ridge(c,900,110,200,73,c.fillStyle,1)}
+  const kelp=(x,y,h,f,w,n)=>{c.strokeStyle=f;c.lineWidth=w*.28;c.beginPath();const P=q=>[x+Math.sin(q*5+n)*h*.07,y-h*q];c.moveTo(x,y);for(let q=0;q<=1;q+=.05)c.lineTo(...P(q));c.stroke();c.fillStyle=f;for(let q=.06;q<1;q+=.055){const[a,b]=P(q),s=Math.round(q/.055)%2?1:-1;c.save();c.translate(a,b);c.rotate(s*(1.05-.3*q));c.beginPath();c.ellipse(0,-w*1.15,w*.3,w*1.2*(1.1-q*.5),0,0,TAU);c.fill();c.restore()}};
+  if(i===3){for(let k=0;k<22;k++){const e=k%2,x=e?-190+R()*470:1290+R()*500;kelp(x,960,380+R()*420,on?['#1c8a7c','#147065','#2aa38c'][k%3]:['#135062','#0f4355','#175a6b'][k%3],40+R()*20,R()*9)}if(on)for(let k=0;k<170;k++){const x=R()*2000-200,y=R()*1000-60;c.globalAlpha=.9;glow(c,x,y,9+R()*18,['#9ffff0','#fff3a8','#7fd8ff'][k%3],.9);ci(c,x,y,1.5+R()*2,'#fff')}c.globalAlpha=1}
+  if(i===4){const m=ridge(c,900,90,240,87,on?'#0c3a60':'#0a2a3e',1);for(let k=0;k<54;k++){const x=R()*2000-200;if(x>560&&x<1060&&R()<.6)continue;const y=m.y(x)+30,h=40+R()*110,f=on?['#ff6f7d','#ffb45c','#f25fa6','#ffd86b','#5fe0d0'][Math.floor(R()*5)]:['#1d5266','#23596e','#174558'][k%3],T=Math.floor(R()*3);c.fillStyle=f;c.strokeStyle=f;c.lineCap='round';
+      if(T===0){const br=(a,b,l,w,d)=>{if(d<0)return;const x2=a+Math.cos(b)*l,y2=mix(0,0,0)+Math.sin(b)*l;c.lineWidth=w;c.beginPath();c.moveTo(a,0);return[x2,y2]};const go=(ax,ay,b,l,w,d)=>{const bx=ax+Math.cos(b)*l,by=ay+Math.sin(b)*l;c.lineWidth=w;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();if(d){go(bx,by,b-.45-R()*.2,l*.74,w*.72,d-1);go(bx,by,b+.45+R()*.2,l*.74,w*.72,d-1)}};go(x,y,-Math.PI/2,h*.38,12,3)}
+      else if(T===1){for(let q=0;q<5;q++){rr(c,x-34+q*15,y-h*(.5+.5*R()),11,h,6);c.fill()}}else{c.beginPath();c.arc(x,y,h*.5,Math.PI,0);c.fill();c.globalAlpha=.25;c.strokeStyle='#fff';c.lineWidth=2.5;for(let q=1;q<5;q++){c.beginPath();c.arc(x,y,h*.1*q,Math.PI,0);c.stroke()}c.globalAlpha=1}}}
+  if(i===5){const f=on?'#052542':'#041420';kelp(-110,1060,900,f,96,1);kelp(40,1070,620,f,84,4);kelp(1690,1060,960,f,100,2.5);kelp(1560,1080,560,f,80,0);c.fillStyle=f;c.beginPath();c.ellipse(0,1040,330,90,0,0,TAU);c.ellipse(1640,1050,380,110,0,0,TAU);c.fill()}},
+ pos:u=>({x:mix(.36,.6,u),y:.49+.03*Math.sin(u*TAU)-.04*u,r:-.06+.05*Math.sin(u*TAU+1)}),
+ hero(c,u,t){const w=Math.sin(t*1.5),a=w*24,b=Math.sin(t*1.5+.8)*34;c.save();
+  /* сад на спині */
+  c.fillStyle='#2f7d5b';c.beginPath();c.moveTo(-96,-82);c.quadraticCurveTo(30,-146,164,-88);c.lineTo(150,-70);c.lineTo(-90,-66);c.fill();
+  for(const[x,y,h,f]of[[-62,-92,34,'#3fa36f'],[-30,-104,52,'#57bd7c'],[6,-112,40,'#2f8f63'],[104,-106,46,'#57bd7c'],[134,-94,30,'#3fa36f']]){c.fillStyle='#5a3a26';c.fillRect(x-2.5,y-h*.5,5,h*.55);ci(c,x,y-h*.75,h*.4,f);c.globalAlpha=.3;ci(c,x-h*.12,y-h*.86,h*.2,'#d8ffc9');c.globalAlpha=1}
+  c.fillStyle='#fff0d4';c.fillRect(40,-146,36,36);c.fillStyle='#e8604a';c.beginPath();c.moveTo(33,-144);c.lineTo(58,-170);c.lineTo(83,-144);c.fill();glow(c,58,-128,56,'#ffd56b',.9);c.fillStyle='#ffd56b';c.fillRect(51,-136,14,16);
+  const body=()=>{c.beginPath();c.moveTo(292,2);c.bezierCurveTo(286,-82,150,-104,-20,-88);c.bezierCurveTo(-140,-78,-226,-38+a*.3,-300,-10+a);c.lineTo(-300,12+a);c.bezierCurveTo(-220,30+a*.4,-150,84,-10,98);c.bezierCurveTo(150,112,284,92,292,2);c.closePath()};
+  c.fillStyle='#1c5f86';c.save();c.translate(-296,a);c.rotate(b/90);c.beginPath();c.moveTo(14,0);c.bezierCurveTo(-30,-18,-66,-70,-112,-74);c.bezierCurveTo(-92,-40,-72,-10,-60,2);c.bezierCurveTo(-76,14,-92,44,-104,78);c.bezierCurveTo(-62,68,-28,24,14,10);c.fill();c.restore();
+  body();c.fillStyle=lg(c,-104,104,'#3f93b8','#23688f','#174a70');c.fill();c.save();body();c.clip();c.fillStyle='#dff3ee';c.beginPath();c.moveTo(300,30);c.bezierCurveTo(200,44,70,44,-90,66);c.lineTo(-90,140);c.lineTo(310,140);c.fill();c.strokeStyle='#8fbccb';c.lineWidth=3;for(let k=0;k<7;k++){c.beginPath();c.moveTo(280-k*5,48+k*9);c.bezierCurveTo(190,56+k*9,70,56+k*9,-60,76+k*8);c.stroke()}c.globalAlpha=.3;for(let k=0;k<26;k++){const q=k*37%380-90;ci(c,q,-60+(k*53%90),2+k%4,'#d8f6ff')}c.restore();
+  c.strokeStyle='#0f3553';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(290,24);c.quadraticCurveTo(236,42,186,32);c.stroke();ci(c,196,8,9,'#0b2438');ci(c,199,5,3,'#fff');
+  c.save();c.translate(82,66);c.rotate(.5+w*.22);c.fillStyle='#1c5f86';c.beginPath();c.moveTo(-22,-8);c.bezierCurveTo(-30,60,-66,108,-112,132);c.bezierCurveTo(-40,128,30,76,34,-6);c.fill();c.restore();c.restore()}};
+
+const SC={city,paper,lake,train,space,whale};
+
+/* ---------- Шейдери ---------- */
+const VS=`#version 300 es
+in vec2 a;out vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}`;
+const LIB=`#version 300 es
+precision highp float;precision highp sampler2DArray;in vec2 v;out vec4 o;
+float h1(float n){return fract(sin(n*91.345)*47453.5453);}float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
+`;
+const FA=LIB+`uniform sampler2DArray L;uniform sampler2D H,X;uniform vec2 vis;uniform vec4 cam;uniform float roll,tm,D[6],par,dof,foc,hazeK,fgK,rays,rain,snow,dust,fog,txBack,txA;
+uniform vec3 hz0,hz1,gcol;uniform vec2 hero,lightp;uniform float revM,rev,glowK;
+vec2 lay(vec2 q,float d,out float s){float z=par>.5?d:5.;s=(z-cam.z)/z;return q*s/cam.w+cam.xy/z;}
+vec4 smp(sampler2DArray t,vec2 u,float l,float r){if(r<.0012)return texture(t,vec3(u,l));vec4 c=vec4(0);float lod=max(0.,log2(r*1600.*.42));for(int i=0;i<14;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/14.)*r;c+=textureLod(t,vec3(u+vec2(cos(a),sin(a)*1.7778)*q,l),lod);}return c/14.;}
+vec4 sm2(sampler2D t,vec2 u,float r){if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0);if(r<.0012)return texture(t,u);vec4 c=vec4(0);for(int i=0;i<14;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/14.)*r;c+=texture(t,u+vec2(cos(a),sin(a)*1.7778)*q);}return c/14.;}
+float coc(float d){return dof*min(.028,abs(1./max(.3,d-cam.z*.6)-1./foc)*.06);}
+float drops(vec2 p){float s=0.;for(int i=0;i<3;i++){float f=1.+float(i)*.8;vec2 q=p*vec2(34.*f,2.1*f);q.x+=p.y*5.*f;float id=floor(q.x),h=h1(id+float(i)*31.);float y=q.y-tm*(5.5+h*3.)/sqrt(f)+h*9.;float k=step(.5,h2(vec2(id,floor(y)+float(i)*7.)));y=fract(y);s+=k*smoothstep(.1,.0,abs(fract(q.x)-.5)-.015)*smoothstep(.35,.97,y)*smoothstep(1.,.97,y)/f;}return s;}
+float flakes(vec2 p,float sp,float sz){float s=0.;for(int i=0;i<5;i++){float f=3.+float(i)*2.6;vec2 q=p*f+cam.xy*(9.-float(i))*.35;q.y-=tm*sp*(1.1+.2*float(i));q.x+=sin(tm*.6+float(i)*2.+q.y*.7)*.35;vec2 id=floor(q);vec2 o2=vec2(h2(id+float(i)*13.),h2(id+float(i)*29.+3.))*.6+.2;float r=sz*(.5+h2(id+5.));s+=smoothstep(r,r*.25,length(fract(q)-o2))*(1.-float(i)*.13);}return s;}
+void main(){vec2 q=(v-.5)*vis;float cs=cos(roll),sn=sin(roll);vec2 qa=q*vec2(1.7778,1.);qa=mat2(cs,-sn,sn,cs)*qa;vec2 qr=qa/vec2(1.7778,1.);
+ vec2 hp=(v-hero)*vis*vec2(1.7778,1.);float n=fb(v*vis*7.+3.)-.5;float m=revM<.5?smoothstep(.0,.16,hero.x-v.x+n*.16+rev):1.-smoothstep(rev-.14,rev+.02,length(hp)+n*.2);if(rev<-1.)m=0.;if(rev>4.)m=1.;
+ vec3 hz=mix(hz0,hz1,m),col=vec3(0);float s;
+ for(int i=0;i<6;i++){float d=D[i];vec2 p=lay(qr,d,s);
+  if(i==5&&fgK<.5)break;
+  float fade=par>.5?smoothstep(.12,.7,d-cam.z):1.;if(fade>0.&&s>0.){vec2 u=.5+p/1.25;u.y=clamp(u.y,.002,.998);float r=coc(d);if(i==5)r=max(r,.0035);vec4 c=mix(smp(L,u,float(i),r),smp(L,u,float(i+6),r),m);
+   if(i>0){float k=hazeK*clamp((d-2.6)/15.,0.,.62);c.rgb=mix(c.rgb,hz*c.a,k);}c*=fade;col=col*(1.-c.a)+c.rgb;}
+  if(i==2||i==3){if(fog>0.){float f=fb(vec2(p.x*3.2+tm*.05*float(i),p.y*7.+float(i)*4.))*smoothstep(.0,.35,v.y)*smoothstep(1.05,.55,v.y);col=mix(col,hz*1.08,fog*smoothstep(.3,.78,f)*.8);}}
+  if(i==2&&txBack>.5&&txA>0.){vec2 b=lay(qr,7.,s);vec4 c=sm2(X,.5+b/vis,coc(7.)*.7)*txA;col=col*(1.-c.a)+c.rgb;}
+  if(i==3){vec2 b=lay(qr,4.2,s);float g=exp(-dot(hp,hp)*18.);col+=gcol*g*glowK;vec4 c=sm2(H,.5+b/1.25,coc(4.2));col=col*(1.-c.a)+c.rgb;}
+ }
+ if(rays>0.){vec2 l=(v-lightp)*vis*vec2(1.7778,1.);float a=atan(l.x,l.y),r=length(l);float b=ns(vec2(a*7.+tm*.06,1.))*ns(vec2(a*17.-tm*.09,4.));b=smoothstep(.14,.62,b);col+=mix(vec3(.9,.95,1.),vec3(1.,.86,.6),m)*b*rays*exp(-r*1.25)*.62;col+=mix(hz,vec3(1.,.9,.7),.5)*rays*exp(-r*3.4)*.35;}
+ if(rain>0.){float d=drops(q*vec2(1.7778,1.));col=mix(col,mix(vec3(.72,.8,.95),vec3(1.,.9,.82),m),min(.72,d*.5)*rain);}
+ if(snow>0.)col=mix(col,vec3(1.),min(.95,flakes(q*vec2(1.7778,1.),.42,.085))*snow);
+ if(dust>0.){vec2 w=q*vec2(1.7778,1.);float a=flakes(w+vec2(sin(tm*.3)*.06,0.),-.1,.05),b=flakes(w*.8+4.,-.07,.24);float tw=.65+.35*sin(tm*2.+v.x*30.);col+=mix(vec3(.75,.9,1.),vec3(1.,.82,.42),max(m,.35))*(a*.95+b*b*.16)*tw*dust;}
+ if(txBack<.5&&txA>0.){vec2 b=lay(qr,14.,s);vec4 c=texture(X,clamp(.5+b/vis,0.,1.))*txA;col=col*(1.-c.a)+c.rgb;}
+ o=vec4(col,1.);}`;
+const FB=LIB+`uniform sampler2D S;uniform vec2 res,vel,hero;uniform float tm,zv,blm,leak,grain,pap,half_,pix,boil,vhs,chroma,trK,trI;uniform int trT;uniform vec3 trC;
+vec3 tx(vec2 u){return texture(S,clamp(vec2(u.x,1.-u.y),.001,.999)).rgb;}vec3 tl(vec2 u,float l){return textureLod(S,clamp(vec2(u.x,1.-u.y),.001,.999),l).rgb;}
+void main(){vec2 u=v;float asp=res.x/res.y;float k=trK;
+ if(trT==3&&k>0.)u.x+=(trI>.5?-1.:1.)*k*k*.9;
+ if(trT==4&&k>0.)u=hero+(u-hero)*mix(1.,trI>.5?1.7:.08,k*k);
+ if(boil>0.){float f=floor(tm*8.);u+=(vec2(ns(u*vec2(asp,1.)*11.+f*3.7),ns(u*vec2(asp,1.)*11.+f*5.3+40.))-.5)*.0075*boil;}
+ if(vhs>0.){float l=floor(u.y*220.);u.x+=(h2(vec2(l,floor(tm*14.)))-.5)*.004*vhs;float b=smoothstep(.03,0.,abs(fract(u.y-tm*.11)-.5));u.x+=b*.03*sin(u.y*300.+tm*40.)*vhs;}
+ if(pix>0.){vec2 g=vec2(floor(210.*max(1.,asp)/1.3),0.);g.y=floor(g.x/asp);u=(floor(u*g)+.5)/g;}
+ vec2 w=vel;if(trT==3)w.x+=k*(1.-k)*.5+k*.12;vec2 dz=(u-.5)*zv;if(trT==4)dz+=(u-hero)*k*.35;vec3 c=vec3(0);float L=length(w)+length(dz);
+ int N=L>.0015?12:1;float j=N>1?h2(v*res)-.5:0.;for(int i=0;i<N;i++){float f=N>1?(float(i)+.5+j)/float(N)-.5:0.;vec2 p=u+(w+dz)*f;
+  float ca=(chroma*.004+vhs*.0035)*(.4+2.*length(p-.5));if(ca>0.){vec2 d=normalize(p-.5+1e-4)*ca;c+=vec3(tx(p+d).r,tx(p).g,tx(p-d).b);}else c+=tx(p);}c/=float(N);
+ if(blm>0.){vec3 b=vec3(0);for(int l=3;l<7;l++){float r=exp2(float(l))/res.y*.6;for(int i=0;i<6;i++){float a=float(i)*1.0472+float(l);b+=max(vec3(0),tl(u+vec2(cos(a)/asp,sin(a))*r,float(l))-.46);}}c+=b/24.*2.1*blm;}
+ if(leak>0.){float a=fb(vec2(u.x*1.2-tm*.16,u.y*.8+tm*.05)),b=smoothstep(.45,.0,abs(u.x-fract(tm*.09)*1.8+.4))*smoothstep(.35,.75,a);c+=vec3(1.,.42,.14)*b*leak*.75+vec3(1.,.2,.45)*smoothstep(.55,.85,a)*leak*.12;}
+ if(half_>0.){float s=res.y/150.;vec2 p=mat2(.866,-.5,.5,.866)*(v*res/s);float l=dot(c,vec3(.3,.59,.11));float d=length(fract(p)-.5);float r=sqrt(1.-clamp(l*1.1,0.,1.))*.66;vec3 pa=mix(c*1.28+.05,vec3(1.,.97,.9),.1);c=mix(pa*1.15+.04,c*.6,smoothstep(r+.08,r-.08,d)*.85);}
+ if(pap>0.){vec2 p=v*res/res.y*900.;float f=fb(p*vec2(.02,.5))*.5+fb(p*.16+9.)*.5+h2(floor(p*.9))*.12;c*=mix(1.,.74+f*.5,pap);c=mix(c,vec3(.98,.94,.86)*dot(c,vec3(.333))*1.1,.06*pap);}
+ if(vhs>0.){c*=.93+.07*sin(v.y*res.y*1.6);c=mix(c,c*vec3(1.06,.98,1.04)+.02,vhs);}
+ vec2 e=v-.5;c*=1.-dot(e,e)*.55;
+ if(grain>0.){float g=h2(v*res+fract(floor(tm*24.)*.37)*211.)+h2(floor(v*res*.5)+fract(floor(tm*24.)*.71)*97.)-1.;c+=g*.085*grain;}
+ if(k>0.){if(trT==0){float r=(1.-k)*1.25;float d=length((v-hero)*vec2(asp,1.));c=mix(c,trC,smoothstep(r-.004,r+.004,d));}
+  if(trT==1){float f=fb(v*vec2(asp,1.)*3.4+2.)*.75+fb(v*vec2(asp,1.)*15.)*.16+.5*(trI>.5?1.-v.x:v.x)*.4;float e=k*1.3-.06;c=mix(trC,c,smoothstep(e-.02,e+.015,f));}
+  if(trT==2){float e=(trI>.5?1.-k*1.14:k*1.14-.07)+ (fb(vec2(v.y*7.,3.))-.5)*.09+(h1(floor(v.y*res.y*.35))-.5)*.006;float s=trI>.5?v.x-e:e-v.x;float w=smoothstep(0.,.004,s);c*=1.-.45*smoothstep(-.05,0.,s)*(1.-w);vec3 pc=mix(vec3(.97,.94,.88),trC,smoothstep(.02,.03,s))*(.94+.08*fb(v*res*.06));c=mix(c,pc,w);}}
+ o=vec4(c,1.);}`;
+
+/* ---------- Рушій ---------- */
+let gl,cv,PA,PB,arr,tH,tX,fbo,fT,W=0,Hh=0,cur='',cH,cX,raf=0,playing=true,tt=0,last=0,opt={look:'city',fx:new Set(),cam:'push',trans:'iris',text:'rise',title:'',fmt:'16:9',bare:false},onT=()=>{},dead=false;
+const cache={};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const prog=f=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);const U={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const k=gl.getActiveUniform(p,i).name;U[k.replace('[0]','')]=gl.getUniformLocation(p,k)}return{p,U}};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function init(canvas,cb){cv=canvas;onT=cb;gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});if(!gl)return false;
+  try{PA=prog(FA);PB=prog(FB)}catch(e){console.error(e);return false}
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  arr=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,arr);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,9,gl.RGBA8,TW,TH,12);for(const[k,x]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.MIRRORED_REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D_ARRAY,k,x);
+  const t2=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t};
+  tH=t2();tX=t2();fT=t2();fbo=gl.createFramebuffer();cH=mk(1600,900);cX=mk(1280,720);
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true});return true}
+let job=0,ready='',busy=()=>{};
+function load(k,now){if(cur===k)return;cur=k;const me=++job,s=SC[k],c=mk(TW,TH),x=c.getContext('2d');let n=0;
+  const one=()=>{const on=n>5?1:0,i=n%6;n++;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,arr);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,TW,TH);x.globalAlpha=1;x.setTransform(.8,0,0,.8,160,90);x.save();s.paint(x,i,!!on);x.restore();gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i+on*6,TW,TH,1,gl.RGBA,gl.UNSIGNED_BYTE,c)};
+  const end=()=>{gl.generateMipmap(gl.TEXTURE_2D_ARRAY);ready=k;dirty=true;busy(false)};
+  if(now){while(n<12)one();return end()}
+  busy(true);const step=()=>{if(me!==job||dead)return;one();n<12?setTimeout(step,0):end()};setTimeout(step,0)}
+function size(){const[a,b]=opt.fmt.split(':').map(Number),r=a/b,w=cv.clientWidth||960,d=Math.min(2,devicePixelRatio||1);let x=Math.min(r>=1?1280:720,Math.round(w*d)),y=Math.round(x/r);if(x===W&&y===Hh)return;W=cv.width=x;Hh=cv.height=y;gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,fT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,x,y,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,fT,0);
+  cX.width=r>=1?1280:720;cX.height=Math.round(cX.width/r)}
+/* камера: x, y у частках кадру на глибині 1, z уперед, зум, нахил */
+function camera(u,h,fx){const e=io(u),b=sm(0,1,u);let c={x:0,y:0,z:0,k:1,r:0};
+  switch(opt.cam){case'push':c={x:mix(-.12,.12,b),y:mix(.06,-.02,b),z:mix(0,1.05,b),k:1,r:0};break;
+    case'side':c={x:mix(-.55,.55,b),y:0,z:.15,k:1.02,r:0};break;case'crane':c={x:.04,y:mix(.4,-.34,b),z:mix(.5,.1,b),k:1.07,r:0};break;
+    case'orbit':{const a=mix(-1,1,b);c={x:a*.5,y:-.06*(1-a*a),z:.55*(1-a*a),k:1.05,r:a*.05};break}
+    case'vertigo':{const z=mix(-1.1,1.15,b);c={x:(h.x-.5)*.9,y:0,z,k:(4.2-z)/4.2*1.12,r:0};break}
+    case'through':{const z=mix(-.5,2.1,e),q=(4.2-z)/4.2;c={x:mix(.1,4.2*((h.x-.5)-.04*q)*.8,e),y:mix(.1,4.2*((h.y-.5)-.06*q),e),z,k:1,r:mix(-.02,.02,e)};break}
+    case'hand':c={x:.1*Math.sin(u*9)+.05*Math.sin(u*23),y:.06*Math.sin(u*11+1)+.03*Math.sin(u*31),z:mix(.2,.6,b),k:1.05,r:.012*Math.sin(u*13)+.005*Math.sin(u*37)};break;case'still':c={x:0,y:0,z:.1,k:1.01,r:0}}
+  if(fx.has('shake')){const q=u-.5;if(q>0&&q<.16){const a=Math.exp(-q*34);c.x+=Math.sin(q*420)*.07*a;c.y+=Math.cos(q*370)*.08*a;c.r+=Math.sin(q*390)*.012*a;c.k*=1+.05*a}}return c}
+const warp=u=>u<.4?u*.72:u<.6?mix(.288,.712,io((u-.4)/.2)):.712+(u-.6)*.72;
+function title(u,s,m){const c=cX.getContext('2d'),w=cX.width,h=cX.height,T=(opt.title||'').trim();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);if(!T||opt.text==='none')return 0;const back=opt.text==='depth',p=(u-.4)/.5;if(p<=0)return 0;
+  const F=z=>{c.font=`800 ${z}px Unbounded, Onest, sans-serif`},words=(back?T.toUpperCase():T).split(/\s+/);let best=null;for(let n=1;n<=Math.min(3,words.length);n++){const L=[];let k=0;for(let i=0;i<n;i++){const left=words.slice(k).join(' ').length,t=left/(n-i);let a=words[k++]||'';while(k<words.length-(n-i-1)&&(a+' '+words[k]).length<=t+3)a+=' '+words[k++];L.push(a)}if(k<words.length)L[n-1]+=' '+words.slice(k).join(' ');F(100);const mw=Math.max(...L.map(x=>c.measureText(x).width)),z=Math.min(w*(back?.8:w<h?.9:.8)/mw*100,h*(back?(n>1?.4:.5):.36)/n/1.02,h*.34);if(!best||z>best.z*1.12)best={z,L}}
+  const{z,L}=best;F(z);c.textBaseline='alphabetic';const lh=z*1.06,y0=Math.min(h*.94-(L.length-1)*lh,Math.max(h*(back?.13:.07)+z*.74,h*(back?s.dy:s.ty)-(L.length-1)*lh/2+z*.35));const R=rng(77);let gi=0;const col=m>.5?s.txt[1]:s.txt[0];
+  const hard=!back&&(s===train||s===paper);if(!back&&!hard){c.shadowColor=s.txt[2];c.shadowBlur=z*.28}
+  L.forEach((ln,li)=>{const tw=c.measureText(ln).width,x0=(w-tw)/2,y=y0+li*lh;c.fillStyle=col;
+    if(opt.text==='rise'){let x=x0;ln.split(' ').forEach((wd,k)=>{const q=out((p-(li*.14+k*.09))/.3),ww=c.measureText(wd).width;c.save();c.beginPath();c.rect(x-z*.2,y-z*.92,ww+z*.4,z*1.18);c.clip();c.fillText(wd,x,y+(1-q)*z*1.15);c.restore();x+=c.measureText(wd+' ').width})}
+    else if(opt.text==='type'){const n=ln.length,off=L.slice(0,li).join('').length,q=Math.floor(p*3.2*Math.max(12,T.length)/2)-off;if(q>0){c.fillText(ln.slice(0,q),x0,y);if(q<=n){const cw=c.measureText(ln.slice(0,q)).width;c.fillRect(x0+cw+z*.06,y-z*.74,z*.09,z*.82)}}}
+    else if(opt.text==='scatter'||opt.text==='stretch'){for(let i=0;i<ln.length;i++){const ch=ln[i],x=x0+c.measureText(ln.slice(0,i)).width,a=R()*TAU,d=.5+R(),q=out((p-gi*.018)/.42);gi++;if(ch===' ')continue;c.save();if(opt.text==='scatter'){c.globalAlpha=cl(q*1.6);c.translate(x+(1-q)*Math.cos(a)*w*.4*d,y+(1-q)*Math.sin(a)*h*.5*d);c.rotate((1-q)*(a-3));c.scale(1+(1-q)*.6,1+(1-q)*.6)}else{const k=cl((p-i*.03)/.5),e=1-Math.exp(-6*k)*Math.cos(k*9);c.globalAlpha=k>0?1:0;c.translate(x,y);c.scale(1,Math.max(.01,e+(k<1?1.5*Math.sin(Math.min(1,k*1.4)*Math.PI)*(1-k):0)))}c.fillText(ch,0,0);c.restore()}}
+    else{const q=out(p/.35);c.globalAlpha=cl(q*1.4);c.save();c.translate(w/2,y);c.scale(1.12-.12*q,1.12-.12*q);c.fillText(ln,-tw/2,0);c.restore();c.globalAlpha=1}});
+  c.shadowBlur=0;if(hard){/* плакатна тверда тінь */c.shadowColor='transparent';c.globalCompositeOperation='destination-over';const q=mk(w,h),y=q.getContext('2d');y.drawImage(cX,0,0);y.globalCompositeOperation='source-in';y.fillStyle=s.txt[2];y.fillRect(0,0,w,h);for(let i=1;i<=6;i++)c.drawImage(q,-i*z*.012,i*z*.012);c.globalCompositeOperation='source-over'}return 1}
+function draw(now){if(dead||!gl)return;load(opt.look,now);if(ready!==opt.look)return;size();const s=SC[opt.look],fx=opt.bare?new Set():opt.fx;let t=tt;if(fx.has('step'))t=Math.floor(t*12)/12;let u=(t%LOOP)/LOOP;const raw=u;if(fx.has('ramp'))u=warp(u);
+  const vis=[W/Hh<16/9?(W/Hh)/(16/9):1,W/Hh>16/9?(16/9)/(W/Hh):1];const P=q=>{const p=s.pos(q);p.x=.5+(p.x-.5)*mix(vis[0],1,.12);return p};
+  const h=P(u),c=camera(u,h,fx),c2=camera(Math.max(0,u-.004),P(Math.max(0,u-.004)),fx);
+  /* герой */
+  const hc=cH.getContext('2d');hc.setTransform(1,0,0,1,0,0);hc.clearRect(0,0,1600,900);hc.setTransform(.8,0,0,.8,160,90);const hs=mix(.72,1,vis[0])*(opt.look==='whale'?mix(.62,1,vis[0]):1);hc.translate(h.x*1600,h.y*900);hc.rotate(h.r);hc.scale(hs,hs);s.hero(hc,u,t);
+  /* де герой на екрані */
+  const par=fx.has('par')?1:0,zz=par?4.2:5,ss=(zz-c.z)/zz,hx=.5+((h.x-.5)-c.x/zz)/ss*c.k/vis[0],hy=.5+((h.y-.5)-c.y/zz)/ss*c.k/vis[1];
+  const life=fx.has('life');let rev;if(s.rev===0)rev=life?0:-9;else rev=life?mix(-.1,2.3,sm(.22,.86,u)):-9;if(!life)rev=9;
+  const mT=life?(s.rev?sm(.3,.6,u):sm(.4,.6,hx)):1;const tv=title(raw,s,mT);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tH);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cH);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tX);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cX);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,arr);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);
+  gl.viewport(0,0,W,Hh);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.useProgram(PA.p);const A=PA.U,f=(k,x)=>A[k]&&gl.uniform1f(A[k],x),on=k=>fx.has(k)?1:0;
+  gl.uniform1i(A.L,0);gl.uniform1i(A.H,1);gl.uniform1i(A.X,2);gl.uniform2f(A.vis,...vis);gl.uniform4f(A.cam,c.x,c.y,c.z,c.k);f('roll',c.r);f('tm',t);gl.uniform1fv(A.D,DEPTH);f('par',par);f('dof',on('dof'));f('foc',Math.max(.6,(u<.3?mix(1.7,4.2,io(sm(.04,.3,u))):opt.text==='depth'?mix(4.2,7,io(sm(.46,.62,u))):4.2)-c.z*.6));f('hazeK',on('haze'));f('fgK',on('fg'));f('rays',on('rays'));f('rain',on('rain'));f('snow',on('snow'));f('dust',on('dust'));f('fog',on('fog'));f('txBack',opt.text==='depth'?1:0);f('txA',tv);gl.uniform3fv(A.hz0,hex(s.haze[0]));gl.uniform3fv(A.hz1,hex(s.haze[1]));gl.uniform3fv(A.gcol,hex(s.glow));gl.uniform2f(A.hero,hx,hy);gl.uniform2f(A.lightp,.5+(s.light[0]-.5)/vis[0]*mix(vis[0],1,.3),s.light[1]);f('revM',s.rev);f('rev',rev);f('glowK',(on('glow')*.42+.06)*(s.gk||1));gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,fT);gl.generateMipmap(gl.TEXTURE_2D);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(PB.p);const B=PB.U,g=(k,x)=>B[k]&&gl.uniform1f(B[k],x);gl.uniform1i(B.S,3);gl.uniform2f(B.res,W,Hh);
+  const mb=on('mblur');gl.uniform2f(B.vel,(c.x-c2.x)/5*mb*9,(c.y-c2.y)/5*mb*9);g('zv',(c.z-c2.z)/4*mb*9);gl.uniform2f(B.hero,cl(hx,.1,.9),cl(hy,.1,.9));g('tm',t);g('blm',on('glow')*(s.gk?.55:1));g('leak',on('leak'));g('grain',on('grain'));g('pap',on('paper'));g('half_',on('half'));g('pix',on('pix'));g('boil',on('boil'));g('vhs',on('vhs'));g('chroma',on('vhs'));
+  const ti=['iris','ink','tear','whip','dive'].indexOf(opt.trans),en=raw>.9?sm(.9,.985,raw):0,be=raw<.085?1-sm(.015,.085,raw):0;gl.uniform1i(B.trT,opt.bare?-1:ti);g('trK',ti<0||opt.bare?0:Math.max(en,be));g('trI',be>en?1:0);gl.uniform3fv(B.trC,hex({city:'#0b0f26',paper:'#f47c50',lake:'#17262e',train:'#e8533f',space:'#04050d',whale:'#08264f'}[opt.look]));gl.drawArrays(gl.TRIANGLES,0,3);onT(raw)}
+function tick(n){raf=requestAnimationFrame(tick);if(document.hidden||!vis_){last=0;return}if(last&&playing)tt+=Math.min(.1,(n-last)/1000);last=n;if(playing||dirty){dirty=false;draw()}}
+let dirty=true,vis_=true;
+return{init,show(b){vis_=b;dirty=true},onBusy(f){busy=f},start(){if(!raf)raf=requestAnimationFrame(tick)},set(o){Object.assign(opt,o);dirty=true},seek(u){tt=u*LOOP;dirty=true},play(p){playing=p;dirty=true},get playing(){return playing},draw,SC,
+ poster(k,w,h,u=.62){const s=SC[k],c=mk(w,h),x=c.getContext('2d'),z=w/1600;const l=mk(w,h),y=l.getContext('2d');for(let i=0;i<6;i++){y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,w,h);y.globalAlpha=1;y.setTransform(z,0,0,z,0,(h-900*z)/2);y.save();s.paint(y,i,true);y.restore();x.drawImage(l,0,0);if(i===3){const p=s.pos(u);x.save();x.setTransform(z,0,0,z,0,(h-900*z)/2);x.translate(p.x*1600,p.y*900);x.rotate(p.r);s.hero(x,u,6.2);x.restore()}}return c}};
+})();
+
+/* ===== ТЕКСТИ: порядок мов скрізь [українська, російська, англійська] ===== */
+/* написи інтерфейсу */
+const U={
+doc:['Промпт 2.0: режисерський пульт','Промпт 2.0: режиссёрский пульт','Prompt 2.0: the director\'s desk'],
+back:['Бібліотека','Библиотека','Library'],plug:['Плагіни','Плагины','Plugins'],
+h1:['Промпт 2.0','Промпт 2.0','Prompt 2.0'],
+lead:['Напиши сюжет, вибери світ, камеру й ефекти. Сцена одразу показує, що дає кожен вибір, а внизу збирається режисерський промпт для Claude.','Напиши сюжет, выбери мир, камеру и эффекты. Сцена сразу показывает, что даёт каждый выбор, а внизу собирается режиссёрский промпт для Claude.','Write a plot, pick a world, a camera and effects. The stage shows what each choice does, and a director\'s prompt for Claude builds up below.'],
+note:['Сцена малюється кодом просто в браузері. Це приклад ефектів, а твій сюжет Claude намалює сам за готовим промптом.','Сцена рисуется кодом прямо в браузере. Это пример эффектов, а твой сюжет Claude нарисует сам по готовому промпту.','The stage is drawn by code right in your browser. It demonstrates the effects; Claude will draw your own plot from the finished prompt.'],
+play:['Грати','Играть','Play'],pause:['Пауза','Пауза','Pause'],bare:['Без ефектів','Без эффектов','Without effects'],rnd:['Здивуй мене','Удиви меня','Surprise me'],seek:['Момент ролика','Момент ролика','Moment in the clip'],
+plot:['Сюжет','Сюжет','Plot'],
+plotPh:['Хто герой, чого хоче і що змінюється? Напр.: стара друкарська машинка вчиться писати любовні листи','Кто герой, чего хочет и что меняется? Напр.: старая печатная машинка учится писать любовные письма','Who is the hero, what do they want, what changes? E.g. an old typewriter learns to write love letters'],
+mic:['Надиктувати','Надиктовать','Dictate'],stop:['Зупинити','Остановить','Stop'],hear:['Слухаю…','Слушаю…','Listening…'],micE:['Не вдалося слухати. Перевір доступ до мікрофона та інтернет.','Не получилось слушать. Проверь доступ к микрофону и интернет.','Could not listen. Check microphone access and your connection.'],
+title:['Назва на екрані','Название на экране','On-screen title'],titlePh:['Порожньо: Claude запропонує три варіанти','Пусто: Claude предложит три варианта','Leave empty and Claude will suggest three'],
+world:['Світ','Мир','World'],fx:['Ефекти','Эффекты','Effects'],cam:['Камера','Камера','Camera'],tr:['Перехід між сценами','Переход между сценами','Scene transition'],tx:['Як діє текст','Как действует текст','How text performs'],
+fmt:['Формат','Формат','Format'],dur:['Довжина','Длина','Length'],snd:['Звук','Звук','Sound'],sec:[' с',' с',' s'],
+ask:['Спершу показати мені розкадровку й дочекатися згоди','Сначала показать мне раскадровку и дождаться согласия','Show me the storyboard first and wait for my approval'],
+many:['Забагато ефектів. Ролик сильніший, коли їх 3–6, бо вони не сперечаються за увагу.','Слишком много эффектов. Ролик сильнее, когда их 3–6: они не спорят за внимание.','Too many effects. Clips are stronger with 3–6, so they do not fight for attention.'],
+outH:['Твій промпт','Твой промпт','Your prompt'],outP:['Встав його в Claude Code або в чат Claude. Новий сюжет після копіювання замінить попередній.','Вставь его в Claude Code или в чат Claude. Новый сюжет после копирования заменит предыдущий.','Paste it into Claude Code or a Claude chat. After copying, a new plot replaces the previous one.'],
+copy:['Копіювати промпт','Копировать промпт','Copy prompt'],copied:['Скопійовано ✓','Скопировано ✓','Copied ✓'],reset:['Скинути','Сбросить','Reset'],chars:[' символів',' символов',' characters'],
+fH:['Шість готових фільмів','Шесть готовых фильмов','Six ready-made films'],fP:['У кожного є герой, поворот і фінал, що повертається до першого кадру. Відкрий на сцені, зміни що хочеш або одразу копіюй.','У каждого есть герой, поворот и финал, который возвращается к первому кадру. Открой на сцене, измени что хочешь или сразу копируй.','Each has a hero, a turn and an ending that returns to the first frame. Open one on the stage, change anything, or copy it as is.'],
+open:['Відкрити на сцені','Открыть на сцене','Open on stage'],cp:['Копіювати','Копировать','Copy'],
+nH:['Коли перша версія готова','Когда первая версия готова','Once the first version is ready'],nP:['Автори сильних роликів кажуть одне: перший результат — чернетка. Надсилай ці промпти далі в тій самій розмові, по одному.','Авторы сильных роликов говорят одно: первый результат — черновик. Отправляй эти промпты дальше в том же разговоре, по одному.','Makers of strong clips agree: the first result is a draft. Send these next in the same conversation, one at a time.'],
+sH:['Звідки ці правила','Откуда эти правила','Where these rules come from'],
+foot:['Сцени, герої та промпти цієї сторінки оригінальні. Чужі промпти не копіювалися, з них узято лише спостереження.','Сцены, герои и промпты этой страницы оригинальные. Чужие промпты не копировались, из них взяты только наблюдения.','The scenes, characters and prompts on this page are original. No one else\'s prompts were copied, only observations were drawn.'],
+nogl:['Цей браузер не підтримує WebGL 2, тому сцена стоїть нерухомо. Конструктор і промпти працюють.','Этот браузер не поддерживает WebGL 2, поэтому сцена неподвижна. Конструктор и промпты работают.','This browser has no WebGL 2, so the stage is still. The builder and prompts work.']};
+
+/* п'ять частин історії: назва, загальна вказівка */
+const BT=[0,.12,.42,.6,.86,1];
+const BN=[['Зачіпка','Зацепка','Hook'],['Шлях','Путь','Journey'],['Поворот','Поворот','Turn'],['Наслідок','Следствие','Payoff'],['Фінал','Финал','Ending']];
+const BG=[
+['Найсильніший кадр одразу, без вступу й логотипа. Видно героя і питання, на яке хочеться відповіді.','Самый сильный кадр сразу, без вступления и логотипа. Виден герой и вопрос, на который хочется ответа.','Open on the strongest image, no intro, no logo. We see the hero and a question that wants an answer.'],
+['Герой діє, світ відповідає. Кожна дія спричиняє наступну: між подіями стоїть «тому», а не «потім».','Герой действует, мир отвечает. Каждое действие вызывает следующее: между событиями стоит «поэтому», а не «потом».','The hero acts and the world answers. Each action causes the next: the link is "therefore", never "and then".'],
+['Одна подія змінює все: світло, колір або масштаб. Перед нею 0,4 с завмирання й тиші.','Одно событие меняет всё: свет, цвет или масштаб. Перед ним 0,4 с замирания и тишины.','One event changes everything: light, colour or scale. Hold 0.4 s of stillness and silence just before it.'],
+['Показуємо, що змінилося. Це найшвидша й найбагатша частина ролика.','Показываем, что изменилось. Это самая быстрая и богатая часть ролика.','Show what has changed. This is the fastest and richest part of the clip.'],
+['Повертається образ із першого кадру, але тепер він значить інше. Тримай останній кадр 1,2 с.','Возвращается образ из первого кадра, но теперь он значит другое. Держи последний кадр 1,2 с.','The image from the first frame returns with a new meaning. Hold the last frame for 1.2 s.']];
+
+/* світи: ключ сцени, назва, опис стилю */
+const WD=[
+['city',['Неонова ніч','Неоновая ночь','Neon night'],['пласкі силуети нічного міста, намальовані кодом. Палітра: індиго #0b1030, фіолет #553a86, тепле світло вікон #ffd27a, два неонові акценти #ff4f8b і #35d6ff. Мокрі поверхні віддзеркалюють вертикальними смугами. Один яскравий предмет (герой) завжди найсвітліший у кадрі.','плоские силуэты ночного города, нарисованные кодом. Палитра: индиго #0b1030, фиолет #553a86, тёплый свет окон #ffd27a, два неоновых акцента #ff4f8b и #35d6ff. Мокрые поверхности отражают вертикальными полосами. Один яркий предмет (герой) всегда самый светлый в кадре.','flat night-city silhouettes drawn in code. Palette: indigo #0b1030, violet #553a86, warm window light #ffd27a, two neon accents #ff4f8b and #35d6ff. Wet surfaces reflect in vertical streaks. One bright object, the hero, is always the lightest thing in frame.']],
+['paper',['Вирізаний папір','Вырезанная бумага','Cut paper'],['усе вирізано з цупкого паперу: світлий нерівний край 2–3 px, м\'яка тінь на нижній шар, дрібні волокна. Палітра: крем #fbd9a3, корал #f47c50, малина #cf5459, слива #8c3d58, сосна #215058. Нічого не малюй лініями: деталі лише накладеними клаптиками.','всё вырезано из плотной бумаги: светлый неровный край 2–3 px, мягкая тень на нижний слой, мелкие волокна. Палитра: крем #fbd9a3, коралл #f47c50, малина #cf5459, слива #8c3d58, сосна #215058. Ничего не рисуй линиями: детали только наложенными кусочками.','everything is cut from heavy paper: an uneven pale edge of 2–3 px, a soft shadow on the layer below, fine fibres. Palette: cream #fbd9a3, coral #f47c50, raspberry #cf5459, plum #8c3d58, pine #215058. Draw nothing with lines: details are layered scraps only.']],
+['lake',['Акварельна тиша','Акварельная тишина','Watercolour hush'],['прозорі заливки з м\'якими межами, багато повітря, дрібний герой у великому просторі. Палітра до повороту: сіро-блакитні #cdd7d9 і #6c838e; після: #2d3568, #8a5a8f, #f08d6c, #ffdca6. Одна тепла точка світла веде погляд.','прозрачные заливки с мягкими границами, много воздуха, маленький герой в большом пространстве. Палитра до поворота: серо-голубые #cdd7d9 и #6c838e; после: #2d3568, #8a5a8f, #f08d6c, #ffdca6. Одна тёплая точка света ведёт взгляд.','translucent washes with soft borders, plenty of air, a small hero in a vast space. Palette before the turn: grey-blues #cdd7d9 and #6c838e; after it: #2d3568, #8a5a8f, #f08d6c, #ffdca6. One warm point of light leads the eye.']],
+['train',['Ретроплакат','Ретроплакат','Vintage poster'],['дорожній плакат 1930-х: великі пласкі площини, промені від сонця, друкарська крапка в тінях, жодних градієнтів. П\'ять фарб: #1d2052, #e8533f, #ffc766, #2aa3a3, #fff0c4. Форми прості, силует упізнається за пів секунди.','дорожный плакат 1930-х: крупные плоские плоскости, лучи от солнца, печатная точка в тенях, никаких градиентов. Пять красок: #1d2052, #e8533f, #ffc766, #2aa3a3, #fff0c4. Формы простые, силуэт узнаётся за полсекунды.','a 1930s travel poster: large flat planes, sun rays, print dots in the shadows, no gradients. Five inks: #1d2052, #e8533f, #ffc766, #2aa3a3, #fff0c4. Simple shapes whose silhouette reads in half a second.']],
+['space',['Глибокий космос','Глубокий космос','Deep space'],['майже чорне тло #04050d, об\'єм зроблено світлом з одного боку, тіні глибокі. Туманність бірюзова #2fb7c9, фіолетова #7b3fc4 й рожева #e2558f, але не більше ніж на третині кадру. Решта темна, щоб світло мало вагу.','почти чёрный фон #04050d, объём сделан светом с одной стороны, тени глубокие. Туманность бирюзовая #2fb7c9, фиолетовая #7b3fc4 и розовая #e2558f, но не больше чем на трети кадра. Остальное тёмное, чтобы свет имел вес.','a near-black ground #04050d, volume built by light from one side, deep shadows. The nebula is teal #2fb7c9, violet #7b3fc4 and pink #e2558f, on no more than a third of the frame. The rest stays dark so the light has weight.']],
+['whale',['Підводна казка','Подводная сказка','Underwater tale'],['товща води від світлої поверхні #7fe3d4 до синьої глибини #08264f, округлі м\'які форми, дрібні світні частинки. Акценти кораловий #ff6f7d і жовтий #ffd86b лише там, де є життя. Рух повільний, важкий, з інерцією.','толща воды от светлой поверхности #7fe3d4 до синей глубины #08264f, округлые мягкие формы, мелкие светящиеся частицы. Акценты коралловый #ff6f7d и жёлтый #ffd86b только там, где есть жизнь. Движение медленное, тяжёлое, с инерцией.','water from a bright surface #7fe3d4 down to deep blue #08264f, soft rounded forms, tiny glowing particles. Coral #ff6f7d and yellow #ffd86b accents appear only where there is life. Movement is slow, heavy and carries inertia.']]];
+
+/* ефекти за групами: ключ, назва, вказівка з числами */
+const FX=[
+[['Глибина','Глубина','Depth'],[
+['par',['Паралакс','Параллакс','Parallax'],['щонайменше 6 шарів на різній відстані. Швидкість шару обернена до глибини: небо майже стоїть, передній план рухається у 8–10 разів швидше.','минимум 6 слоёв на разном расстоянии. Скорость слоя обратна глубине: небо почти стоит, передний план движется в 8–10 раз быстрее.','at least 6 layers at different distances. Layer speed is inverse to depth: the sky barely moves, the foreground moves 8–10 times faster.']],
+['fg',['Передній план','Передний план','Foreground'],['темні розмиті силуети біля об\'єктива (гілка, рама, дріт) перетинають край кадру й на мить закривають героя. Не більше ніж 20 % площі.','тёмные размытые силуэты у объектива (ветка, рама, провод) пересекают край кадра и на миг закрывают героя. Не больше 20 % площади.','dark blurred silhouettes near the lens (a branch, a frame, a wire) cross the edge and briefly cover the hero. No more than 20 % of the frame.']],
+['dof',['Глибина різкості','Глубина резкости','Depth of field'],['різкий лише головний план. На початку фокус за 0,8 с переходить із переднього плану на героя; решта розмита на 8–24 px залежно від відстані.','резкий только главный план. В начале фокус за 0,8 с переходит с переднего плана на героя; остальное размыто на 8–24 px в зависимости от расстояния.','only the main plane is sharp. At the start focus racks from foreground to hero in 0.8 s; everything else is blurred by 8–24 px depending on distance.']],
+['haze',['Повітряна димка','Воздушная дымка','Aerial haze'],['що далі шар, то ближче його колір до неба (до 60 %) і то менший контраст. Найтемніша точка завжди спереду.','чем дальше слой, тем ближе его цвет к небу (до 60 %) и тем ниже контраст. Самая тёмная точка всегда впереди.','the farther the layer, the closer its colour to the sky (up to 60 %) and the lower its contrast. The darkest point is always in front.']]]],
+[['Світло','Свет','Light'],[
+['rays',['Промені світла','Лучи света','Light rays'],['8–12 м\'яких променів з одного джерела, дихають із періодом 4–6 с. Силуети перекривають світло, у променях видно пил.','8–12 мягких лучей из одного источника, дышат с периодом 4–6 с. Силуэты перекрывают свет, в лучах видна пыль.','8–12 soft rays from a single source, breathing over 4–6 s. Silhouettes block the light and dust shows inside the beams.']],
+['glow',['Світіння','Свечение','Glow'],['ореол лише навколо справжніх джерел світла, яскравість 40–60 %, без вибіленого центру. Світло лягає на сусідні предмети.','ореол только вокруг настоящих источников света, яркость 40–60 %, без выбеленного центра. Свет ложится на соседние предметы.','halos only around real light sources at 40–60 % brightness, never a blown-out centre. The light falls on nearby objects.']],
+['leak',['Засвітка плівки','Засветка плёнки','Film light leak'],['тепла пляма #ff6b24 проходить через кадр 1–2 рази, лише на зміні настрою, до 30 % непрозорості.','тёплое пятно #ff6b24 проходит через кадр 1–2 раза, только на смене настроения, до 30 % непрозрачности.','a warm flare #ff6b24 crosses the frame once or twice, only when the mood changes, at up to 30 % opacity.']]]],
+[['Повітря','Воздух','Air'],[
+['rain',['Дощ','Дождь','Rain'],['три шари крапель різної швидкості й товщини, нахил 10°, кола на мокрих поверхнях. Герой залишає в дощі слід.','три слоя капель разной скорости и толщины, наклон 10°, круги на мокрых поверхностях. Герой оставляет в дожде след.','three layers of drops with different speed and thickness, tilted 10°, ripples on wet surfaces. The hero leaves a trace in the rain.']],
+['snow',['Сніг','Снег','Snow'],['п\'ять шарів сніжинок, ближні великі й розмиті. Падають хвилею, а не по прямій; порив вітру збігається з дією героя.','пять слоёв снежинок, ближние крупные и размытые. Падают волной, а не по прямой; порыв ветра совпадает с действием героя.','five layers of flakes, the near ones large and blurred. They drift in waves, not straight lines; gusts match the hero\'s actions.']],
+['fog',['Туман','Туман','Fog'],['два шари туману пливуть між планами з різною швидкістю, герой частково зникає й виринає.','два слоя тумана плывут между планами с разной скоростью, герой частично исчезает и появляется.','two fog layers drift between planes at different speeds; the hero partly vanishes and re-emerges.']],
+['dust',['Іскри й пил','Искры и пыль','Sparks and dust'],['60–120 світних частинок у трьох глибинах, повільно підіймаються і мерехтять. Рух героя розштовхує ближні.','60–120 светящихся частиц в трёх глубинах, медленно поднимаются и мерцают. Движение героя расталкивает ближние.','60–120 glowing particles at three depths, rising slowly and twinkling. The hero\'s movement pushes the near ones aside.']]]],
+[['Фактура','Фактура','Texture'],[
+['grain',['Зерно плівки','Зерно плёнки','Film grain'],['монохромне зерно 4–6 %, оновлюється 24 рази на секунду, трохи сильніше в тінях.','монохромное зерно 4–6 %, обновляется 24 раза в секунду, чуть сильнее в тенях.','monochrome grain at 4–6 %, refreshed 24 times a second, slightly stronger in shadows.']],
+['paper',['Текстура паперу','Текстура бумаги','Paper texture'],['волокна паперу лежать поверх усього кадру й не рухаються разом із камерою, непрозорість 15–25 %.','волокна бумаги лежат поверх всего кадра и не движутся вместе с камерой, непрозрачность 15–25 %.','paper fibres sit over the whole frame and do not travel with the camera, at 15–25 % opacity.']],
+['half',['Друкарський растр','Печатный растр','Halftone'],['крапки під кутом 30°, розмір залежить від яскравості. Растр тримається кадру, а не предметів, щоб не мерехтів.','точки под углом 30°, размер зависит от яркости. Растр держится кадра, а не предметов, чтобы не мерцал.','dots at a 30° angle sized by brightness. The screen is locked to the frame, not to objects, so it does not shimmer.']],
+['vhs',['VHS','VHS','VHS'],['зсув каналів 2–4 px, рядки розгортки, смуга перешкод проходить раз на 5–7 с. Текст лишається читабельним.','сдвиг каналов 2–4 px, строки развёртки, полоса помех проходит раз в 5–7 с. Текст остаётся читаемым.','2–4 px channel shift, scan lines, a tracking band every 5–7 s. Text stays readable.']],
+['pix',['Піксель-арт','Пиксель-арт','Pixel art'],['внутрішній кадр 320×180 збільшено без згладжування. Рух лише на цілі пікселі, обмежена палітра до 24 кольорів.','внутренний кадр 320×180 увеличен без сглаживания. Движение только на целые пиксели, палитра до 24 цветов.','an internal 320×180 frame scaled up with no smoothing. Movement snaps to whole pixels, palette limited to 24 colours.']]]],
+[['Рух','Движение','Motion'],[
+['life',['Оживлення кольором','Оживление цветом','Colour awakening'],['світ починається майже без кольору, а за героєм хвилею розходяться колір і світло. Межа хвилі нерівна, 100–160 px.','мир начинается почти без цвета, а за героем волной расходятся цвет и свет. Граница волны неровная, 100–160 px.','the world starts almost colourless, then colour and light spread in a wave behind the hero. The wave edge is uneven, 100–160 px wide.']],
+['mblur',['Розмиття руху','Размытие движения','Motion blur'],['затвор 180°, щонайменше 12 вибірок на кадр. Розмивається лише те, що рухається відносно камери; зупинений текст різкий.','затвор 180°, минимум 12 выборок на кадр. Размывается только то, что движется относительно камеры; остановленный текст резкий.','180° shutter, at least 12 samples per frame. Only things moving relative to the camera blur; text at rest is sharp.']],
+['ramp',['Зміна швидкості','Смена скорости','Speed ramp'],['перед поворотом час сповільнюється до 30 %, на самому повороті розганяється до 250 % і за 0,5 с повертається до норми.','перед поворотом время замедляется до 30 %, на самом повороте разгоняется до 250 % и за 0,5 с возвращается к норме.','time slows to 30 % before the turn, jumps to 250 % on it, and returns to normal within 0.5 s.']],
+['shake',['Удар камери','Удар камеры','Camera hit'],['один поштовх на головній події: 12–18 px, загасання за 0,25 с, разом із низьким ударом у звуці. Не частіше ніж раз за ролик.','один толчок на главном событии: 12–18 px, затухание за 0,25 с, вместе с низким ударом в звуке. Не чаще раза за ролик.','one jolt on the main event: 12–18 px, decaying in 0.25 s, with a low hit in the sound. At most once per clip.']],
+['boil',['Живий контур','Живой контур','Line boil'],['контури ледь дихають: новий малюнок шуму 8 разів на секунду, зсув до 2 px. Так виглядає ручна мультиплікація.','контуры чуть дышат: новый рисунок шума 8 раз в секунду, сдвиг до 2 px. Так выглядит ручная мультипликация.','outlines breathe slightly: a new noise pattern 8 times a second, offset up to 2 px. It reads as hand-drawn animation.']],
+['step',['Покадровий рух','Покадровое движение','Stop motion'],['герой і предмети рухаються 12 кадрів на секунду, камера лишається плавною 60. Пози чіткі, без проміжних.','герой и предметы движутся 12 кадров в секунду, камера остаётся плавной 60. Позы чёткие, без промежуточных.','the hero and props move at 12 frames a second while the camera stays smooth at 60. Clear poses, no in-betweens.']]]]];
+
+const CM=[
+['push',['Наближення','Приближение','Push-in'],['один повільний рух уперед через увесь ролик із м\'яким стартом і зупинкою; на повороті він прискорюється.','одно медленное движение вперёд через весь ролик с мягким стартом и остановкой; на повороте оно ускоряется.','one slow move forward across the whole clip with a soft start and stop; it speeds up at the turn.']],
+['side',['Збоку за героєм','Сбоку за героем','Side tracking'],['їде поруч із героєм, який тримається на третині кадру з простором попереду. Камера відстає на 0,15 с і доганяє.','едет рядом с героем, который держится на трети кадра с пространством впереди. Камера отстаёт на 0,15 с и догоняет.','travels beside the hero, kept on a third with space ahead. The camera lags 0.15 s and catches up.']],
+['crane',['Кран','Кран','Crane'],['підіймається знизу вгору: спершу деталь біля землі, у кінці весь масштаб місця.','поднимается снизу вверх: сначала деталь у земли, в конце весь масштаб места.','rises from below: first a detail near the ground, finally the full scale of the place.']],
+['orbit',['Обліт','Облёт','Orbit'],['обходить героя дугою 40–60° з легким нахилом до 3°. Фон за ним помітно зсувається.','обходит героя дугой 40–60° с лёгким наклоном до 3°. Фон за ним заметно сдвигается.','circles the hero in a 40–60° arc with a tilt of up to 3°. The background shifts visibly behind.']],
+['vertigo',['Вертиго','Вертиго','Dolly zoom'],['їде вперед і водночас розширює кут: герой того самого розміру, а фон відлітає. Лише в момент усвідомлення.','едет вперёд и одновременно расширяет угол: герой того же размера, а фон улетает. Только в момент осознания.','moves forward while widening the lens: the hero stays the same size and the background falls away. Use it only at the moment of realisation.']],
+['through',['Крізь шари','Сквозь слои','Through the layers'],['один безперервний проліт крізь передній план до героя. Шари розступаються, склейок немає зовсім.','один непрерывный пролёт сквозь передний план к герою. Слои расступаются, склеек нет совсем.','one unbroken flight through the foreground to the hero. Layers part, there are no cuts at all.']],
+['hand',['Жива рука','Живая рука','Handheld'],['ледь помітні коливання двох частот (0,7 і 2 Гц) до 6 px і 0,6°. Без тремтіння, ніби оператор дихає.','едва заметные колебания двух частот (0,7 и 2 Гц) до 6 px и 0,6°. Без тряски, будто оператор дышит.','barely visible sway at two frequencies (0.7 and 2 Hz), up to 6 px and 0.6°. No shaking, as if the operator is breathing.']],
+['still',['Нерухома','Неподвижная','Locked off'],['стоїть на місці. Увесь рух усередині кадру, тож композиція має бути бездоганною.','стоит на месте. Всё движение внутри кадра, поэтому композиция должна быть безупречной.','does not move. All motion happens inside the frame, so the composition must be impeccable.']]];
+const TR=[
+['iris',['Діафрагма','Диафрагма','Iris'],['коло стискається до героя і розкривається вже в новій сцені з тієї самої точки.','круг сжимается к герою и раскрывается уже в новой сцене из той же точки.','a circle closes on the hero and opens in the next scene from the same point.']],
+['ink',['Чорнило','Чернила','Ink'],['чорнильна пляма розтікається від краю і вбирає кадр; нова сцена проступає з неї.','чернильное пятно растекается от края и впитывает кадр; новая сцена проступает из него.','an ink stain spreads from the edge and swallows the frame; the next scene emerges from it.']],
+['tear',['Розрив паперу','Разрыв бумаги','Paper tear'],['кадр рветься по діагоналі зі світлим волокнистим краєм і тінню, під ним уже наступна сцена.','кадр рвётся по диагонали со светлым волокнистым краем и тенью, под ним уже следующая сцена.','the frame rips with a pale fibrous edge and a shadow, and the next scene is already underneath.']],
+['whip',['Швидкий поворот','Быстрый поворот','Whip pan'],['камера різко повертає за 0,25 с із сильним розмиттям; наступна сцена продовжує той самий напрямок і швидкість.','камера резко поворачивает за 0,25 с с сильным размытием; следующая сцена продолжает то же направление и скорость.','the camera whips round in 0.25 s with heavy blur; the next scene continues the same direction and speed.']],
+['dive',['Занурення в деталь','Погружение в деталь','Dive into detail'],['камера влітає в деталь (зіницю, вікно, краплю), і всередині неї починається нова сцена. Форма деталі збігається з формою в новому кадрі.','камера влетает в деталь (зрачок, окно, каплю), и внутри неё начинается новая сцена. Форма детали совпадает с формой в новом кадре.','the camera flies into a detail (a pupil, a window, a drop) and the next scene begins inside it. The shapes match across the cut.']]];
+const TX=[
+['rise',['Виїжджає з-за лінії','Выезжает из-за линии','Rises from a line'],['кожне слово виїжджає знизу з-за невидимої лінії за 0,45 с, зсув між словами 80 мс, без підстрибування.','каждое слово выезжает снизу из-за невидимой линии за 0,45 с, сдвиг между словами 80 мс, без подпрыгивания.','each word slides up from behind an invisible line in 0.45 s, 80 ms apart, with no bounce.']],
+['depth',['Позаду героя','Позади героя','Behind the hero'],['величезні літери стоять у просторі між фоном і героєм; герой проходить перед ними й частково їх закриває.','огромные буквы стоят в пространстве между фоном и героем; герой проходит перед ними и частично их закрывает.','huge letters stand in space between background and hero; the hero passes in front and partly covers them.']],
+['type',['Друкується','Печатается','Types on'],['літери друкуються з нерівним ритмом 40–110 мс, курсор блимає, останнє слово після паузи 0,3 с.','буквы печатаются с неровным ритмом 40–110 мс, курсор мигает, последнее слово после паузы 0,3 с.','letters type at an uneven 40–110 ms rhythm with a blinking cursor; the last word lands after a 0.3 s pause.']],
+['scatter',['Збирається з уламків','Собирается из осколков','Assembles from shards'],['літери злітаються з різних глибин і кутів та стають на місце за 0,7 с; останньою сідає головна.','буквы слетаются с разных глубин и углов и встают на место за 0,7 с; последней садится главная.','letters fly in from different depths and angles and lock in within 0.7 s; the key letter lands last.']],
+['stretch',['Тягнеться','Тянется','Stretches'],['літери витягуються вгору на 250 % і з пружністю сідають на лінію, кожна на свою долю музики.','буквы вытягиваются вверх на 250 % и упруго садятся на линию, каждая на свою долю музыки.','letters stretch up to 250 % and settle elastically on the baseline, each on its own beat.']],
+['none',['Без тексту','Без текста','No text'],['тексту на екрані немає, історію розповідає дія.','текста на экране нет, историю рассказывает действие.','no on-screen text; the action tells the story.']]];
+const SN=[
+['both',['Музика і звуки','Музыка и звуки','Music and effects'],['створи музику і звуки дій. Кожен видимий рух має звук, поворот потрапляє на сильну долю, за 0,4 с до нього тиша. Гучність близько −14 LUFS.','создай музыку и звуки действий. Каждое видимое движение имеет звук, поворот попадает на сильную долю, за 0,4 с до него тишина. Громкость около −14 LUFS.','create music and action sounds. Every visible move has a sound, the turn lands on a downbeat with 0.4 s of silence before it. Loudness around −14 LUFS.']],
+['sfx',['Лише звуки','Только звуки','Effects only'],['без музики: середовище, кроки, дотики, вітер. Ритм тримають самі дії.','без музыки: среда, шаги, касания, ветер. Ритм держат сами действия.','no music: ambience, footsteps, touches, wind. The actions themselves keep the rhythm.']],
+['mine',['Під мій трек','Под мой трек','To my track'],['я додам свій трек. Спершу знайди в ньому долі й акценти, збережи їх у beats.json і прив\'яжи до них склейки та головні рухи.','я добавлю свой трек. Сначала найди в нём доли и акценты, сохрани их в beats.json и привяжи к ним склейки и главные движения.','I will add my own track. First detect its beats and accents, save them to beats.json, and tie cuts and key moves to them.']],
+['mute',['Без звуку','Без звука','Silent'],['звуку немає, тож ритм і паузи мають читатися очима.','звука нет, поэтому ритм и паузы должны читаться глазами.','no sound, so rhythm and pauses must read visually.']]];
+
+/* шість фільмів: світ, ефекти, камера, перехід, текст, назва, сюжет, герой, п'ять подій, звук */
+const FL=[
+{w:0,fx:['par','fg','rain','glow','life'],cam:'push',tr:'iris',tx:'rise',n:['Місто прокидається','Город просыпается','The city wakes'],
+p:['Жовта парасолька летить над згаслим містом, і все, повз що вона пролітає, загоряється кольором.','Жёлтый зонтик летит над погасшим городом, и всё, мимо чего он пролетает, загорается цветом.','A yellow umbrella flies over a switched-off city, and everything it passes lights up with colour.'],
+h:['парасолька з гачком, сім жовтих клинів. Хилиться за вітром, ніби їй цікаво, і завжди трохи запізнюється за поривом.','зонтик с крючком, семь жёлтых клиньев. Клонится за ветром, будто ему любопытно, и всегда немного опаздывает за порывом.','an umbrella with a hooked handle and seven yellow panels. It leans into the wind as if curious and always lags a little behind each gust.'],
+b:[['Чорно-синя злива, порожня вулиця. Вітер вириває парасольку з чиєїсь руки, руку видно одну мить.','Чёрно-синий ливень, пустая улица. Ветер вырывает зонтик из чьей-то руки, руку видно один миг.','Black-blue downpour, empty street. The wind tears the umbrella from someone\'s hand; we glimpse the hand for a moment.'],['Парасолька минає кіоск, і спалахує вітрина. Далі вікно, ще вікно. У кожного світла своя нота.','Зонтик минует киоск, и вспыхивает витрина. Дальше окно, ещё окно. У каждого света своя нота.','The umbrella passes a kiosk and its window lights up. Then a flat, then another. Every light has its own note.'],['Вітер стихає. Парасолька падає до калюжі, музика зникає, лишаються краплі. У калюжі видно місто, яке вже сяє.','Ветер стихает. Зонтик падает к луже, музыка исчезает, остаются капли. В луже виден город, который уже сияет.','The wind dies. The umbrella drops toward a puddle, the music vanishes, only drops remain. In the puddle we see a city that already shines.'],['Порив знизу: парасолька злітає, і за нею хвилею загоряється весь квартал.','Порыв снизу: зонтик взлетает, и за ним волной загорается весь квартал.','A gust from below: the umbrella soars and the whole district ignites in a wave behind it.'],['Вона опускається в дитячу руку на балконі. Та сама рука з першого кадру. Камера від\'їжджає: місто світиться навколо одного вікна.','Он опускается в детскую руку на балконе. Та самая рука из первого кадра. Камера отъезжает: город светится вокруг одного окна.','It settles into a child\'s hand on a balcony: the same hand from the first frame. The camera pulls back; the city glows around one window.']],
+s:['основа — дощ, кожне вікно бере ноту фортепіано з однієї гами, разом вони складають мелодію.','основа — дождь, каждое окно берёт ноту фортепиано из одной гаммы, вместе они складывают мелодию.','rain is the bed; each window plays a piano note from one scale, and together they form the melody.']},
+{w:1,fx:['par','fg','life','step','paper'],cam:'side',tr:'tear',tx:'rise',n:['Далеко, але вдома','Далеко, но дома','Far, yet home'],
+p:['Паперовий літачок несе листа через увесь світ, щоб сісти на сусіднє підвіконня.','Бумажный самолётик несёт письмо через весь мир, чтобы сесть на соседний подоконник.','A paper plane carries a letter across the whole world, only to land on the windowsill next door.'],
+h:['літачок з одного білого аркуша, на крилі видно рядок листа. Радіє різким креном, боїться, притискаючи крила.','самолётик из одного белого листа, на крыле видна строка письма. Радуется резким креном, боится, прижимая крылья.','a plane folded from one white sheet with a line of the letter visible on its wing. It shows joy with a sharp bank and fear by tucking its wings.'],
+b:[['Дитячі руки складають аркуш: три згини, три клацання. Літачок вистрибує просто на глядача.','Детские руки складывают лист: три сгиба, три щелчка. Самолётик выпрыгивает прямо на зрителя.','A child\'s hands fold a sheet: three creases, three snaps. The plane leaps straight at the viewer.'],['Гори, ліс і море підіймаються з аркуша, як у книжці-розкладці. Кожен край устає рівно під літачком.','Горы, лес и море поднимаются с листа, как в книжке-раскладушке. Каждый край встаёт ровно под самолётиком.','Mountains, forest and sea rise from the page like a pop-up book, each land standing up right beneath the plane.'],['Дощ. Папір намокає, крило гнеться, колір блякне. Літачок падає в темряву.','Дождь. Бумага намокает, крыло гнётся, цвет блекнет. Самолётик падает в темноту.','Rain. The paper soaks, a wing bends, colour drains. The plane falls into darkness.'],['Його підхоплює інший літачок. Удвох вони розганяють хмари, і колір повертається.','Его подхватывает другой самолётик. Вдвоём они разгоняют облака, и цвет возвращается.','Another plane catches it. Together they scatter the clouds and the colour returns.'],['Він сідає на підвіконня. Камера від\'їжджає: увесь світ був розкладений на столі в сусідній кімнаті.','Он садится на подоконник. Камера отъезжает: весь мир был разложен на столе в соседней комнате.','It lands on a windowsill. The camera pulls back: the entire world was laid out on a table in the next room.']],
+s:['шелест, згини й клацання паперу складають ритм, поверх нього укулеле й піцикато.','шелест, сгибы и щелчки бумаги складывают ритм, поверх него укулеле и пиццикато.','rustles, folds and paper snaps build the rhythm, with ukulele and pizzicato on top.']},
+{w:2,fx:['par','fg','fog','haze','life'],cam:'push',tr:'ink',tx:'depth',n:['Відповідь','Ответ','The answer'],
+p:['Старий човняр щоночі світить ліхтарем у туман. Цієї ночі туман відповідає.','Старый лодочник каждую ночь светит фонарём в туман. Этой ночью туман отвечает.','Every night an old boatman shines his lantern into the fog. Tonight the fog answers.'],
+h:['човняр у червоному капелюсі. Обличчя не видно, усе говорить поза: нахил, пауза, повільний рух руки.','лодочник в красной шляпе. Лица не видно, всё говорит поза: наклон, пауза, медленное движение руки.','a boatman in a red hat. We never see his face; posture says everything: a lean, a pause, a slow hand.'],
+b:[['Білий туман, сплеск весла. Спершу проступає ліхтар, потім людина.','Белый туман, всплеск весла. Сначала проступает фонарь, потом человек.','White fog, the splash of an oar. First the lantern appears, then the man.'],['Він тричі підіймає ліхтар і чекає. Тиша. Підіймає ще раз, вода рівна.','Он трижды поднимает фонарь и ждёт. Тишина. Поднимает ещё раз, вода ровная.','He raises the lantern three times and waits. Silence. He tries again; the water lies flat.'],['Ліхтар гасне. Темрява на 0,5 с. Під човном загоряється світло: велетенська риба повторює три спалахи.','Фонарь гаснет. Темнота на 0,5 с. Под лодкой загорается свет: огромная рыба повторяет три вспышки.','The lantern goes out. Darkness for 0.5 s. Light wakes beneath the boat: an enormous fish repeats the three flashes.'],['Туман розступається, озеро бере колір заходу, з глибини підіймаються десятки вогнів.','Туман расступается, озеро берёт цвет заката, из глубины поднимаются десятки огней.','The fog parts, the lake takes on the sunset, and dozens of lights rise from the deep.'],['Човняр сам гасить свій ліхтар: він більше не потрібен. Світло лишається на воді.','Лодочник сам гасит свой фонарь: он больше не нужен. Свет остаётся на воде.','The boatman puts out his own lantern: it is no longer needed. The light stays on the water.']],
+s:['вода, дерево, далекий птах; три спалахи — три ноти віолончелі, відповідь на октаву нижче.','вода, дерево, далёкая птица; три вспышки — три ноты виолончели, ответ на октаву ниже.','water, wood, a distant bird; the three flashes are three cello notes, and the answer comes an octave lower.']},
+{w:3,fx:['par','fg','life','half','mblur'],cam:'side',tr:'whip',tx:'stretch',n:['Останній вагон','Последний вагон','The last carriage'],
+p:['Останній вагон відстає від потяга й уперше бачить ранок.','Последний вагон отстаёт от поезда и впервые видит утро.','The last carriage falls behind its train and sees the morning for the first time.'],
+h:['найменший вагон, червоний, з одним блимаючим вікном. Думає вікном: широке, коли дивується, примружене, коли старається.','самый маленький вагон, красный, с одним мигающим окном. Думает окном: широкое, когда удивляется, прищуренное, когда старается.','the smallest carriage, red, with one blinking window. It thinks with that window: wide in surprise, narrowed with effort.'],
+b:[['Ніч, віадук, потяг мчить. Останній вагон стукає на пів долі пізніше за інших.','Ночь, виадук, поезд мчит. Последний вагон стучит на полдоли позже остальных.','Night, a viaduct, the train speeds by. The last carriage clacks half a beat behind the others.'],['На кожному стику його підкидає сильніше. Він тягнеться, зчеплення скрипить.','На каждом стыке его подбрасывает сильнее. Он тянется, сцепка скрипит.','Every rail joint throws it higher. It strains; the coupling creaks.'],['Клац. Потяг іде далі, вагон лишається сам посеред мосту. Камера зупиняється разом із ним.','Щелчок. Поезд уходит, вагон остаётся один посреди моста. Камера останавливается вместе с ним.','Click. The train rolls on and the carriage is left alone mid-bridge. The camera stops with it.'],['Сходить сонце: промені фарбують плакат із ночі на день. Вагон уперше бачить море.','Восходит солнце: лучи перекрашивают плакат из ночи в день. Вагон впервые видит море.','The sun rises and its rays repaint the poster from night to day. The carriage sees the sea for the first time.'],['Гудок. Потяг вертається заднім ходом, і тепер маленький вагон їде першим.','Гудок. Поезд возвращается задним ходом, и теперь маленький вагон едет первым.','A whistle. The train comes back in reverse, and now the little carriage rides in front.']],
+s:['стукіт коліс задає темп 120 ударів на хвилину, контрабас і щітки йдуть за ним; у повороті лишається вітер.','стук колёс задаёт темп 120 ударов в минуту, контрабас и щётки идут за ним; в повороте остаётся ветер.','the wheels set a 120 BPM pulse with double bass and brushes following; at the turn only wind remains.']},
+{w:4,fx:['par','fg','glow','life','dust'],cam:'orbit',tr:'dive',tx:'scatter',n:['Сигнал','Сигнал','Signal'],
+p:['Старий супутник сорок років шле в порожнечу «привіт».','Старый спутник сорок лет шлёт в пустоту «привет».','For forty years an old satellite has been sending "hello" into the void.'],
+h:['золотий супутник із двома крилами-панелями та погнутою антеною. Розмовляє одним вогником.','золотой спутник с двумя крыльями-панелями и погнутой антенной. Разговаривает одним огоньком.','a golden satellite with two panel wings and a bent antenna. It speaks with a single light.'],
+b:[['Темрява, один вогник. Біп. Камера знаходить, хто це сказав.','Темнота, один огонёк. Бип. Камера находит, кто это сказал.','Darkness, one small light. Beep. The camera finds who said it.'],['Біп іде колом. Торкається астероїда, потім кілець планети: усе відгукується власним звуком, але не словом.','Бип идёт кругом. Касается астероида, потом колец планеты: всё отзывается своим звуком, но не словом.','The beep travels as a ring. It touches an asteroid, then a planet\'s rings: everything rings back, but nothing replies.'],['Батарея сідає. Останній біп тихіший, вогник не загоряється. Повна тиша на 1 с.','Батарея садится. Последний бип тише, огонёк не загорается. Полная тишина на 1 с.','The battery fades. The last beep is fainter and the light stays off. One full second of silence.'],['Здалеку: біп. Зорі з\'єднуються лініями в птаха, і він змахує крилом.','Издалека: бип. Звёзды соединяются линиями в птицу, и она взмахивает крылом.','From far away: beep. Stars join by lines into a bird, and it beats its wings.'],['Птах бере супутник на крило. Вогник знову блимає, і поруч блимає другий.','Птица берёт спутник на крыло. Огонёк снова мигает, и рядом мигает второй.','The bird takes the satellite on its wing. The light blinks again, and beside it blinks another.']],
+s:['один тон, що стає мелодією: кожна відповідь додає інтервал. У темряві чути лише низький гул.','один тон, который становится мелодией: каждый ответ добавляет интервал. В темноте слышен только низкий гул.','a single tone that grows into a melody as each reply adds an interval. In the dark, only a low hum.']},
+{w:5,fx:['par','fg','rays','haze','life'],cam:'push',tr:'iris',tx:'depth',n:['Сад','Сад','The garden'],
+p:['На спині кита росте сад, і кит боїться пірнати.','На спине кита растёт сад, и кит боится нырять.','A garden grows on a whale\'s back, and the whale is afraid to dive.'],
+h:['кит завдовжки з пів кадру, з деревами й маленьким будиночком на спині. Рухається обережно, ніби несе повну чашку.','кит длиной в полкадра, с деревьями и маленьким домиком на спине. Движется осторожно, будто несёт полную чашку.','a whale half a frame long with trees and a tiny house on its back. It moves carefully, as if carrying a full cup.'],
+b:[['Щось зелене пливе в товщі води. Камера опускається: це острівець. Під ним розплющується око.','Что-то зелёное плывёт в толще воды. Камера опускается: это островок. Под ним открывается глаз.','Something green drifts through the water. The camera sinks: a tiny island. Beneath it, an eye opens.'],['Кит пливе рівно, щоб не гойднути дерев. Рибки носять у сад краплі світла.','Кит плывёт ровно, чтобы не качнуть деревья. Рыбки носят в сад капли света.','The whale swims level so the trees do not sway. Small fish carry drops of light to the garden.'],['Угорі шторм. Треба пірнати. Кит заплющує око, звук глухне.','Наверху шторм. Надо нырять. Кит закрывает глаз, звук глохнет.','A storm above. It must dive. The whale shuts its eye and the sound goes dull.'],['Унизу сад не гине: спалахує кожен листок, і корали навколо розквітають у відповідь.','Внизу сад не гибнет: вспыхивает каждый листок, и кораллы вокруг расцветают в ответ.','Below, the garden does not die: every leaf lights up, and the corals around bloom in reply.'],['Кит пливе далі в глибину, за ним тягнеться світлий ліс. У будиночку вмикається вікно.','Кит плывёт дальше в глубину, за ним тянется светлый лес. В домике включается окно.','The whale swims deeper, trailing a forest of light. In the tiny house, a window turns on.']],
+s:['низький голос кита, бульбашки, арфа; під час занурення все чути ніби крізь воду.','низкий голос кита, пузырьки, арфа; во время погружения всё слышно будто сквозь воду.','the whale\'s low voice, bubbles, harp; during the dive everything is heard as if through water.']}];
+
+/* слова, з яких збирається промпт */
+const P={
+skill:['Використай скіл vizavi-motion (Vizavi Motion) для цього ролика: працюй за його правилами від ідеї та розкадровки до перевіреного експорту.','Используй скилл vizavi-motion (Vizavi Motion) для этого ролика: работай по его правилам от идеи и раскадровки до проверенного экспорта.','Use the vizavi-motion skill (Vizavi Motion) for this video: follow its rules from idea and storyboard to a verified export.'],
+role:['Ти режисер і моушн-дизайнер. Зроби короткий фільм, який захочеться переглянути вдруге.','Ты режиссёр и моушн-дизайнер. Сделай короткий фильм, который захочется пересмотреть.','You are a director and motion designer. Make a short film people will want to watch twice.'],
+plot:['СЮЖЕТ','СЮЖЕТ','PLOT'],noplot:['[опиши свій сюжет: хто герой, чого хоче, що змінюється]','[опиши свой сюжет: кто герой, чего хочет, что меняется]','[describe your plot: who is the hero, what do they want, what changes]'],
+hero:['Герой: ','Герой: ','Hero: '],heroG:['Герой один. Дай йому характер через рух: як він починає, зупиняється й реагує. Емоція видна з пози, без докладного обличчя.','Герой один. Дай ему характер через движение: как он начинает, останавливается и реагирует. Эмоция видна из позы, без подробного лица.','There is one hero. Give them character through movement: how they start, stop and react. Emotion reads from posture, with no detailed face.'],
+ttl:['Назва на екрані: ','Название на экране: ','On-screen title: '],ttlG:['запропонуй три варіанти до трьох слів і вибери найсильніший.','предложи три варианта до трёх слов и выбери самый сильный.','suggest three options of up to three words and use the strongest.'],
+spec:['ФОРМАТ','ФОРМАТ','FORMAT'],specT:['{r}, 60 кадрів на секунду, {d} с, {n} планів різної довжини. MP4 (H.264, yuv420p){a}.','{r}, 60 кадров в секунду, {d} с, {n} планов разной длины. MP4 (H.264, yuv420p){a}.','{r}, 60 fps, {d} s, {n} shots of varied length. MP4 (H.264, yuv420p){a}.'],one:['{r}, 60 кадрів на секунду, {d} с, один безперервний план без склейок. MP4 (H.264, yuv420p){a}.','{r}, 60 кадров в секунду, {d} с, один непрерывный план без склеек. MP4 (H.264, yuv420p){a}.','{r}, 60 fps, {d} s, one unbroken shot with no cuts. MP4 (H.264, yuv420p){a}.'],aac:[', звук AAC',', звук AAC',', AAC audio'],
+style:['СТИЛЬ','СТИЛЬ','STYLE'],styleG:['Місце дії бери із сюжету, а не з назви стилю.','Место действия бери из сюжета, а не из названия стиля.','Take the setting from the plot, not from the name of the style.'],
+beats:['ІСТОРІЯ ПО СЕКУНДАХ','ИСТОРИЯ ПО СЕКУНДАМ','STORY BY SECONDS'],fx:['ЕФЕКТИ','ЭФФЕКТЫ','EFFECTS'],fxG:['Кожен ефект служить сюжету. Якщо на якомусь плані він нічого не додає, вимкни його там.','Каждый эффект служит сюжету. Если на каком-то плане он ничего не добавляет, выключи его там.','Every effect serves the plot. If it adds nothing to a shot, switch it off there.'],
+cam:['КАМЕРА','КАМЕРА','CAMERA'],camG:['Камера ніколи не завмирає без причини, а герой щокадру лишається в безпечній зоні.','Камера никогда не замирает без причины, а герой в каждом кадре остаётся в безопасной зоне.','The camera never freezes without a reason, and the hero stays inside the safe area in every frame.'],camS:['Герой щокадру лишається в безпечній зоні.','Герой в каждом кадре остаётся в безопасной зоне.','The hero stays inside the safe area in every frame.'],
+tr:['ПЕРЕХОДИ','ПЕРЕХОДЫ','TRANSITIONS'],trG:['Використай цей прийом на головних зламах, решта планів з\'єднується рухом або формою. Без розчинення одного кадру в іншому.','Используй этот приём на главных переломах, остальные планы соединяются движением или формой. Без растворения одного кадра в другом.','Use this device at the main breaks; join the other shots by movement or shape. No cross-dissolves.'],trO:['План один, тож використай цей прийом лише на вході та виході.','План один, поэтому используй этот приём только на входе и выходе.','There is only one shot, so use this device just for the opening and the close.'],
+tx:['ТЕКСТ','ТЕКСТ','TEXT'],snd:['ЗВУК','ЗВУК','SOUND'],idea:['Ідея: ','Идея: ','Idea: '],
+ban:['НЕ РОБИ','НЕ ДЕЛАЙ','DO NOT'],banT:['центрований заголовок на градієнті; картки, що виїжджають одна за одною; літери, що проявляються по одній; підстрибування тексту; однакова довжина всіх планів; усе рухається водночас; стокові іконки й емодзі; конфеті у фіналі.','центрированный заголовок на градиенте; карточки, выезжающие одна за другой; буквы, проявляющиеся по одной; подпрыгивание текста; одинаковая длина всех планов; всё движется одновременно; стоковые иконки и эмодзи; конфетти в финале.','a centred headline on a gradient; cards sliding in one by one; letters fading in one at a time; bouncing text; shots of identical length; everything moving at once; stock icons and emoji; confetti at the end.'],
+work:['ПОРЯДОК РОБОТИ','ПОРЯДОК РАБОТЫ','WORK ORDER'],
+w1:['Розкадровка таблицею: час, план, дія, камера, світло, звук, як план переходить у наступний. Для зачіпки й повороту придумай по три варіанти та вибери сильніший.','Раскадровка таблицей: время, план, действие, камера, свет, звук, как план переходит в следующий. Для зацепки и поворота придумай по три варианта и выбери более сильный.','Storyboard as a table: time, shot, action, camera, light, sound, how it turns into the next shot. Invent three options each for the hook and the turn and pick the stronger.'],
+wA:[' Покажи її мені й дочекайся згоди.',' Покажи её мне и дождись согласия.',' Show it to me and wait for my approval.'],
+w2:['Збери сцену так, щоб кадр залежав лише від часу: функція render(t), сталий seed, жодних CSS-анімацій і випадковості між кадрами.','Собери сцену так, чтобы кадр зависел только от времени: функция render(t), постоянный seed, никаких CSS-анимаций и случайности между кадрами.','Build the scene so each frame depends only on time: a render(t) function, a fixed seed, no CSS animations and no randomness between frames.'],
+w3:['Спершу зроби найважчі 3 секунди (поворот) і подивись на 12 сусідніх кадрів. Далі рухайся, лише коли вони гарні.','Сначала сделай самые сложные 3 секунды (поворот) и посмотри на 12 соседних кадров. Дальше двигайся, только когда они хороши.','First build the hardest 3 seconds, the turn, and look at 12 neighbouring frames. Go on only when they look good.'],
+w4:['Після повної збірки візьми по одному кадру з кожного плану й оціни від 1 до 10: композиція, глибина, світло, чи видно головне за пів секунди. Усе, що нижче 8, перероби й оціни знову.','После полной сборки возьми по одному кадру из каждого плана и оцени от 1 до 10: композиция, глубина, свет, видно ли главное за полсекунды. Всё, что ниже 8, переделай и оцени снова.','After the full build, take one still from every shot and score it 1–10: composition, depth, light, does the main thing read in half a second. Rework anything below 8 and score again.'],
+w5:['Відрендери MP4, переглянь готовий файл від початку до кінця і чесно напиши, чого не перевірив. Вихідний HTML збережи поруч.','Отрендери MP4, просмотри готовый файл от начала до конца и честно напиши, чего не проверил. Исходный HTML сохрани рядом.','Render the MP4, watch the finished file from start to end, and say honestly what you did not check. Keep the source HTML next to it.']};
+
+/* промпти для другої версії */
+const NX=[
+[['Суворий критик','Строгий критик','The strict critic'],['Відрендери по одному кадру з кожного плану й поклади їх на один аркуш. Подивись на аркуш як арт-директор, який бачить ролик уперше.\n\nОціни кожен кадр від 1 до 10: чи зрозуміло, куди дивитися; чи є глибина; чи працює світло; чи схоже це на типову роботу ШІ. Для трьох найслабших кадрів назви одну головну причину й перероби саме її, а не все підряд. Покажи «до» і «після» поруч.','Отрендери по одному кадру из каждого плана и положи их на один лист. Посмотри на лист как арт-директор, который видит ролик впервые.\n\nОцени каждый кадр от 1 до 10: понятно ли, куда смотреть; есть ли глубина; работает ли свет; похоже ли это на типичную работу ИИ. Для трёх самых слабых кадров назови одну главную причину и переделай именно её, а не всё подряд. Покажи «до» и «после» рядом.','Render one still from every shot and place them on a single sheet. Look at it like an art director seeing the film for the first time.\n\nScore each still 1–10: is it clear where to look, is there depth, does the light work, does it look like typical AI output. For the three weakest, name one main cause and fix only that, not everything. Show before and after side by side.']],
+[['Живий ритм','Живой ритм','Living rhythm'],['Випиши довжину кожного плану в секундах. Якщо вони майже однакові, ритм мертвий.\n\nЗроби так: один план удвічі довший за середній, два дуже короткі поспіль перед поворотом, пауза 0,4 с без руху й звуку на самому повороті. Прибери все, що можна прибрати без втрати сенсу. Порівняй таблицю «було» і «стало», потім відрендери заново.','Выпиши длину каждого плана в секундах. Если они почти одинаковые, ритм мёртвый.\n\nСделай так: один план вдвое длиннее среднего, два очень коротких подряд перед поворотом, пауза 0,4 с без движения и звука на самом повороте. Убери всё, что можно убрать без потери смысла. Сравни таблицу «было» и «стало», потом отрендери заново.','List the length of every shot in seconds. If they are nearly equal, the rhythm is dead.\n\nMake one shot twice the average, put two very short ones back to back before the turn, and hold 0.4 s with no motion or sound on the turn itself. Cut anything that can go without losing meaning. Compare the before and after tables, then render again.']],
+[['Прибери сліди ШІ','Убери следы ИИ','Remove the AI look'],['Пройди ролик і знайди все, що видає машину: рівномірний рух без розгону, однакові відступи в часі, ідеальну симетрію, світіння на всьому, порожні зони, предмети без ваги й тіні.\n\nСклади список із часом кожного місця. Виправ п\'ять найпомітніших: додай підготовку перед рухом і залишковий рух після нього, різний час для різних предметів, контактні тіні, одну навмисну неправильність у композиції. Нових ефектів не додавай.','Пройди ролик и найди всё, что выдаёт машину: равномерное движение без разгона, одинаковые отступы во времени, идеальную симметрию, свечение на всём, пустые зоны, предметы без веса и тени.\n\nСоставь список со временем каждого места. Исправь пять самых заметных: добавь подготовку перед движением и остаточное движение после него, разное время для разных предметов, контактные тени, одну намеренную неправильность в композиции. Новых эффектов не добавляй.','Go through the film and find everything that gives the machine away: even motion with no acceleration, identical time offsets, perfect symmetry, glow on everything, empty zones, objects with no weight or shadow.\n\nList each spot with its timecode. Fix the five most visible: add anticipation before a move and follow-through after it, different timing for different objects, contact shadows, and one deliberate imperfection in the composition. Add no new effects.']],
+[['Звук під кожен рух','Звук под каждое движение','A sound for every move'],['Склади таблицю всіх видимих рухів: час початку, час контакту, вага, матеріал. Кожному дай звук, що відповідає матеріалу й вазі, і постав його на момент контакту, а не на початок руху.\n\nРозклади звуки по сторонах відповідно до місця в кадрі. Далекі тихіші й глухіші. Під головною подією прибери музику на 0,4 с. Зведи все близько до −14 LUFS, піки не вище −1 dBTP, і перевір це числами в готовому файлі.','Составь таблицу всех видимых движений: время начала, время контакта, вес, материал. Каждому дай звук, соответствующий материалу и весу, и поставь его на момент контакта, а не на начало движения.\n\nРазложи звуки по сторонам согласно месту в кадре. Дальние тише и глуше. Под главным событием убери музыку на 0,4 с. Сведи всё около −14 LUFS, пики не выше −1 dBTP, и проверь это числами в готовом файле.','Make a table of every visible move: start time, contact time, weight, material. Give each a sound that fits its material and weight, placed on the moment of contact, not the start of the move.\n\nPan sounds by their position in frame. Distant ones are quieter and duller. Drop the music for 0.4 s under the main event. Mix to about −14 LUFS with peaks under −1 dBTP, and verify those numbers in the finished file.']],
+[['Розбери мій приклад','Разбери мой пример','Dissect my reference'],['Я додаю відео, яке мені подобається. Не описуй враження, а виміряй: довжину кожного плану, скільки триває кожен рух і яка в нього крива, відсоток кадру під героєм, кольори в HEX, напрямок світла, рух камери в частках кадру, де саме стоїть звук.\n\nЗ вимірів склади правила стилю на одну сторінку. Бери граматику, а не зміст: героїв, тексти, логотипи й музику з прикладу не переноси. Потім застосуй правила до мого сюжету.','Я добавляю видео, которое мне нравится. Не описывай впечатления, а измерь: длину каждого плана, сколько длится каждое движение и какая у него кривая, процент кадра под героем, цвета в HEX, направление света, движение камеры в долях кадра, где именно стоит звук.\n\nИз измерений составь правила стиля на одну страницу. Бери грамматику, а не содержание: героев, тексты, логотипы и музыку из примера не переноси. Затем примени правила к моему сюжету.','I am attaching a video I like. Do not describe impressions, measure it: the length of every shot, the duration and curve of each move, the share of the frame given to the hero, colours in HEX, light direction, camera travel as a fraction of the frame, where the sounds sit.\n\nTurn the measurements into one page of style rules. Take the grammar, not the content: do not carry over characters, text, logos or music. Then apply the rules to my plot.']]];
+
+/* джерела правил: текст, назва посилання, адреса */
+const SR_=[
+[['Числа замість прикметників: розмір, секунди, кут. Те саме завдання зі списком точних правил дало помітно сильніший фільм, ніж один загальний промпт.','Числа вместо прилагательных: размер, секунды, угол. Та же задача со списком точных правил дала заметно более сильный фильм, чем один общий промпт.','Numbers instead of adjectives: size, seconds, angle. The same task with a list of exact rules gave a clearly stronger film than one general prompt.'],'Zero Assets, 1 Prompt vs 1 Skill','https://www.youtube.com/watch?v=ysIUh_uZILk'],
+[['Причина й наслідок, камера замість склейок, світло йде за історією.','Причина и следствие, камера вместо склеек, свет идёт за историей.','Cause and effect, camera moves instead of cuts, light that follows the story.'],'Mr omi, Viral Animated Shorts','https://www.youtube.com/watch?v=OtbLL6OBNE4'],
+[['Гумор і ритм важать більше за кількість ефектів: кліп зроблено самим кодом.','Юмор и ритм важнее количества эффектов: клип сделан одним кодом.','Humour and rhythm matter more than the number of effects: the video is made with code alone.'],'LGTM, Degenerative Pixels','https://www.youtube.com/watch?v=3TNpOD6bov8'],
+[['Із 496 повних промптів у цій добірці слова «паралакс» немає в жодному, а глибина різкості є лише в одному. Тому тут вони стоять першими.','Из 496 полных промптов в этой подборке слова «параллакс» нет ни в одном, а глубина резкости есть только в одном. Поэтому здесь они стоят первыми.','Of the 496 full prompts in this collection, none uses the word "parallax" and only one mentions depth of field. That is why they come first here.'],'awesome-opus5-5-videos','https://github.com/yihui-dev/awesome-opus5-5-videos'],
+[['Професійні дизайнери впізнають роботу ШІ за однаковим виглядом і поганим темпом. Звідси список «Не роби» і промпт про ритм.','Профессиональные дизайнеры узнают работу ИИ по одинаковому виду и плохому темпу. Отсюда список «Не делай» и промпт про ритм.','Professional designers spot AI work by its sameness and poor pacing. Hence the "Do not" list and the rhythm prompt.'],'r/MotionDesign','https://www.reddit.com/r/MotionDesign/comments/1xnpsa0/']];
+
+/* ===== ПУЛЬТ ===== */
+const $=i=>document.getElementById(i),LG=['uk','ru','en'];
+let lang='uk';try{lang=localStorage.getItem('mp-lang')||'uk'}catch(e){}
+if(!LG.includes(lang))lang='uk';
+const l=a=>a[LG.indexOf(lang)],esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('back').href=location.protocol==='file:'?'motion-prompts.html':'index.html';
+const FXA=FX.flatMap(g=>g[1]),by=(a,k)=>a.find(x=>x[0]===k),RES={'16:9':'1920×1080','9:16':'1080×1920','1:1':'1080×1080'},DUR=[10,15,30,60],SHOTS={10:'3–4',15:'5–6',30:'8–10',60:'15–18'};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const def=()=>({w:0,fx:[...FL[0].fx],cam:FL[0].cam,tr:FL[0].tr,tx:FL[0].tx,fmt:'16:9',dur:15,snd:'both',ask:true});
+/* запам'ятовуємо лише вибір; сюжет щоразу новий */
+let st=def(),plot='',ttl='',film=-1,used=false,bare=false,capK=FXA[0];
+try{const v=JSON.parse(localStorage.getItem('mp-p2')||'null');if(v)for(const k in st)if(typeof v[k]===typeof st[k])st[k]=v[k];
+  if(!WD[st.w])st.w=0;st.fx=st.fx.filter(k=>by(FXA,k));for(const[k,a]of[['cam',CM],['tr',TR],['tx',TX],['snd',SN]])if(!by(a,st[k]))st[k]=a[0][0];if(!RES[st.fmt])st.fmt='16:9';if(!DUR.includes(st.dur))st.dur=15}catch(e){st=def()}
+
+/* ----- збірка промпту ----- */
+function build(o){const L=[],dash=[];const snd=by(SN,o.snd),mute=o.snd==='mute',one=o.cam==='through',F=o.film>=0?FL[o.film]:null;
+  const sec=x=>{const v=Math.round(x*o.dur*2)/2;return(lang==='en'?String(v):String(v).replace('.',','))};
+  L.push(l(P.skill),l(P.role));
+  L.push(l(P.plot)+'\n'+(o.plot.trim()||l(P.noplot))+'\n'+(F?l(P.hero)+l(F.h):l(P.heroG))+(o.tx==='none'?'':'\n'+l(P.ttl)+(o.ttl.trim()?'«'+o.ttl.trim()+'»':l(P.ttlG))));
+  L.push(l(P.spec)+'\n'+l(one?P.one:P.specT).replace('{r}',RES[o.fmt]).replace('{d}',o.dur).replace('{n}',SHOTS[o.dur]).replace('{a}',mute?'':l(P.aac)));
+  L.push(l(P.style)+'\n'+l(WD[o.w][1])+': '+l(WD[o.w][2])+(F?'':' '+l(P.styleG)));
+  L.push(l(P.beats)+'\n'+BN.map((n,i)=>sec(BT[i])+'–'+sec(BT[i+1])+l(U.sec)+' · '+l(n)+'. '+l((F?F.b:BG)[i])).join('\n'));
+  if(o.fx.length)L.push(l(P.fx)+'\n'+FXA.filter(f=>o.fx.includes(f[0])).map(f=>'• '+l(f[1])+': '+l(f[2])).join('\n')+'\n'+l(P.fxG));
+  const c=by(CM,o.cam);L.push(l(P.cam)+'\n'+l(c[1])+': '+l(c[2])+' '+l(o.cam==='still'?P.camS:P.camG));
+  const t=by(TR,o.tr);L.push(l(P.tr)+'\n'+l(t[1])+': '+l(t[2])+' '+l(one?P.trO:P.trG));
+  const x=by(TX,o.tx);L.push(l(P.tx)+'\n'+l(x[1])+': '+l(x[2]));
+  L.push(l(P.snd)+'\n'+l(snd[1])+': '+l(snd[2])+(F&&o.snd==='both'?'\n'+l(P.idea)+l(F.s):''));
+  L.push(l(P.ban)+'\n'+l(P.banT));
+  L.push(l(P.work)+'\n'+[l(P.w1)+(o.ask?l(P.wA):''),l(P.w2),l(P.w3),l(P.w4),l(P.w5)].map((s,i)=>(i+1)+'. '+s).join('\n'));
+  return L.join('\n\n')}
+const cur=()=>({...st,plot,ttl,film});
+const filmOpt=i=>{const f=FL[i];return{...def(),...f,w:f.w,plot:l(f.p),ttl:l(f.n),film:i,dur:15,fmt:'16:9',snd:'both',ask:true}};
+
+/* ----- сцена ----- */
+let gl2=false;
+function stage(){if(!gl2)return;Stage.set({look:WD[st.w][0],fx:new Set(st.fx),cam:st.cam,trans:st.tr,text:st.tx,title:ttl.trim()||l(FL[st.w].n),fmt:st.fmt,bare})}
+function caption(){const f=capK&&[...FXA,...CM,...TR,...TX].find(x=>x===capK);$('cap').innerHTML=f?`<b>${esc(l(f[1]))}.</b> ${esc(l(f[2])[0].toUpperCase()+l(f[2]).slice(1))}`:''}
+function chip(id,list,key,num){$(id).innerHTML=list.map(([k,n])=>`<button type="button" data-k="${k}">${esc(typeof n==='string'?n:l(n))}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=num?+b.dataset.k:b.dataset.k;const x=[...CM,...TR,...TX].find(q=>q[0]===st[key]&&({cam:CM,tr:TR,tx:TX}[key]||[]).includes(q));if(x)capK=x;
+    /* показуємо саме той момент, де видно зміну */
+    if(key==='tr')Stage.seek(.87);if(key==='tx')Stage.seek(.4);if(key==='cam')Stage.seek(.1);upd()}}
+function upd(save=true){
+  const on=(id,k)=>$(id).querySelectorAll('button').forEach(b=>{const v=b.dataset.k===String(k);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+  on('wd',st.w);on('cam',st.cam);on('tr',st.tr);on('tx',st.tx);on('fmt',st.fmt);on('dur',st.dur);on('snd',st.snd);
+  $('fx').querySelectorAll('button').forEach(b=>{const v=st.fx.includes(b.dataset.k);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+  $('many').textContent=st.fx.length>6?l(U.many):'';$('ask').checked=st.ask;
+  const[a,b]=st.fmt.split(':');$('scr').style.setProperty('--r',a/b);
+  $('bare').classList.toggle('on',bare);$('bare').setAttribute('aria-pressed',bare);
+  const t=build(cur());$('pr').textContent=t;$('cn').textContent=t.length+l(U.chars);
+  caption();stage();if(save)try{localStorage.setItem('mp-p2',JSON.stringify(st))}catch(e){}}
+function setPlay(p){if(gl2)Stage.play(p);$('play').textContent=l(p?U.pause:U.play)}
+let held=false;
+function onTime(u){if(!held)$('seek').value=Math.round(u*1000);let k=0;while(k<4&&u>=BT[k+1])k++;[...$('bt').children].forEach((b,i)=>b.classList.toggle('on',i===k))}
+$('seek').oninput=e=>{held=true;setPlay(false);Stage.seek(e.target.value/1000)};$('seek').onchange=()=>{held=false};
+$('bt').onclick=e=>{const b=e.target.closest('button');if(b){Stage.seek(BT[+b.dataset.k]+.015)}};
+$('play').onclick=()=>setPlay(!Stage.playing);
+$('bare').onclick=()=>{bare=!bare;upd(false)};
+$('fx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,h=st.fx.includes(k);st.fx=h?st.fx.filter(x=>x!==k):[...st.fx,k];if(!h)capK=by(FXA,k);bare=false;upd()};
+$('wd').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.w=+b.dataset.k;upd()};
+$('ask').onchange=e=>{st.ask=e.target.checked;upd()};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+$('rnd').onclick=()=>{st.w=(st.w+1+Math.floor(Math.random()*5))%6;const s=new Set(['par']);for(const g of FX)if(Math.random()<.85)s.add(pk(g[1])[0]);st.fx=[...s];st.cam=pk(CM)[0];st.tr=pk(TR)[0];st.tx=pk(TX.slice(0,5))[0];capK=by(CM,st.cam);bare=false;if(gl2)Stage.seek(.1);upd()};
+
+/* ----- сюжет: після копіювання новий текст замінює попередній ----- */
+let pick=false,stale='';const noTtl=()=>{ttl='';$('ttl').value=''};
+$('plot').oninput=e=>{if((used||stale)&&!e.target.value.includes((stale||plot).slice(0,12)))noTtl(); /* назва старого сюжету теж зникає */
+  used=pick=false;stale='';plot=e.target.value;film=-1;upd()};
+$('plot').onfocus=e=>{if(used){pick=true;e.target.select()}};
+$('plot').onclick=e=>{if(pick){pick=used=false;stale=plot;e.target.select()}};
+$('plot').onblur=()=>{pick=false};
+$('ttl').oninput=e=>{ttl=e.target.value;if(gl2&&!Stage.playing)Stage.seek(.8);upd()};
+function copy(t,b){const s=b.textContent,ok=()=>{b.textContent=l(U.copied);b.classList.add('ok');setTimeout(()=>{b.textContent=s;b.classList.remove('ok')},1500)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+$('copy').onclick=e=>{used=true;copy($('pr').textContent,e.currentTarget)};
+$('pr').addEventListener('copy',()=>{used=true});
+$('reset').onclick=()=>{st=def();plot=ttl='';film=-1;used=bare=false;capK=FXA[0];$('plot').value=$('ttl').value='';upd()};
+function openFilm(i){const f=filmOpt(i);for(const k in st)st[k]=Array.isArray(f[k])?[...f[k]]:f[k];plot=f.plot;ttl=f.ttl;film=i;used=true;bare=false;capK=FXA[0];$('plot').value=plot;$('ttl').value=ttl;if(gl2)Stage.seek(0);if(!rm)setPlay(true);upd()}
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.k;if(b.dataset.a==='c')return copy(build(filmOpt(i)),b);openFilm(i);$('desk').scrollIntoView({behavior:rm?'auto':'smooth'})};
+$('nx').onclick=e=>{const b=e.target.closest('button');if(b)copy(l(NX[+b.dataset.k][1]),b)};
+
+/* ----- диктування: розпізнавання, вбудоване в браузер ----- */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,mOn=false;
+const micUI=(m='')=>{$('micB').classList.toggle('rec',mOn);$('micB').setAttribute('aria-pressed',mOn);$('micB').querySelector('span').textContent=l(mOn?U.stop:U.mic);$('micM').textContent=m||(mOn?l(U.hear):'')};
+function listen(){let ml='';try{ml=localStorage.getItem('mp-mic')}catch(e){}const r=rec=new SRC(),from=Date.now();r.lang={uk:'uk-UA',ru:'ru-RU',en:'en-US'}[ml||lang]||'uk-UA';r.interimResults=true;r.continuous=!/Android/i.test(navigator.userAgent);
+  r.onresult=e=>{let live='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(!x.isFinal){live+=x[0].transcript;continue}let t=x[0].transcript.trim();if(!t)continue;const was=used?'':plot.trimEnd();if(used)noTtl();used=false;film=-1;if(!was||/[.!?…]$/.test(was))t=t[0].toUpperCase()+t.slice(1);plot=was?was+' '+t:t;$('plot').value=plot;upd()}if(rec===r)micUI(live)};
+  r.onerror=e=>{if(rec===r&&e.error!=='no-speech'&&e.error!=='aborted'){mOn=false;micUI(l(U.micE))}};
+  r.onend=()=>{if(rec===r&&mOn)setTimeout(()=>{if(mOn&&rec===r)listen()},Date.now()-from<1000?800:0)};
+  try{r.start()}catch(e){mOn=false;micUI(l(U.micE))}}
+if(!SRC)$('mic').hidden=true;
+$('micB').onclick=()=>{mOn=!mOn;if(mOn)listen();else try{rec.stop()}catch(e){}if(mOn||!$('micM').textContent)micUI();else micUI()};
+
+/* ----- мова й перший показ ----- */
+const post={};
+function posters(){document.querySelectorAll('canvas[data-p]').forEach(c=>{const p=post[c.dataset.p];if(p&&!c.dataset.ok){c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);c.dataset.ok=1}})}
+function all(){document.documentElement.lang=lang;document.title=l(U.doc);
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=l(U[e.dataset.i])});
+  $('plot').placeholder=l(U.plotPh);$('ttl').placeholder=l(U.titlePh);$('seek').setAttribute('aria-label',l(U.seek));$('cv').setAttribute('aria-label',l(U.note));$('nt').textContent=l(gl2?U.note:U.nogl);
+  $('bt').innerHTML=BN.map((n,i)=>`<button type="button" data-k="${i}" style="--f:${BT[i+1]-BT[i]}">${esc(l(n))}</button>`).join('');
+  $('wd').innerHTML=WD.map((w,i)=>`<button type="button" data-k="${i}"><canvas data-p="${w[0]}" width="16" height="9"></canvas><span>${esc(l(w[1]))}</span></button>`).join('');
+  $('fx').innerHTML=FX.map(g=>`<span>${esc(l(g[0]))}</span><div class="ch">${g[1].map(f=>`<button type="button" data-k="${f[0]}">${esc(l(f[1]))}</button>`).join('')}</div>`).join('');
+  chip('cam',CM,'cam');chip('tr',TR,'tr');chip('tx',TX,'tx');chip('snd',SN,'snd');chip('fmt',Object.keys(RES).map(k=>[k,k]),'fmt');chip('dur',DUR.map(d=>[d,d+l(U.sec)]),'dur',true);
+  $('fl').innerHTML=FL.map((f,i)=>`<article><button type="button" class="ps" data-k="${i}" data-a="o" aria-label="${esc(l(U.open)+': '+l(f.n))}"><canvas data-p="${WD[f.w][0]}" width="16" height="9"></canvas></button><h3>${esc(l(f.n))}</h3><p>${esc(l(f.p))}</p><div class="ac"><button type="button" class="go" data-k="${i}" data-a="o">${esc(l(U.open))}</button><button type="button" data-k="${i}" data-a="c">${esc(l(U.cp))}</button></div></article>`).join('');
+  $('nx').innerHTML=NX.map((n,i)=>`<article><h3>${esc(l(n[0]))}</h3><p>${esc(l(n[1]))}</p><button type="button" data-k="${i}">${esc(l(U.cp))}</button></article>`).join('');
+  $('src').innerHTML=SR_.map(s=>`<li>${esc(l(s[0]))} <a href="${s[2]}" target="_blank" rel="noopener">${esc(s[1])} ↗</a></li>`).join('');
+  $('lng').querySelectorAll('button').forEach(b=>{const on=b.dataset.l===lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(film>=0){plot=l(FL[film].p);ttl=l(FL[film].n);$('plot').value=plot;$('ttl').value=ttl}
+  posters();micUI();setPlay(gl2&&Stage.playing);upd(false)}
+$('lng').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mp-lang',lang)}catch(e){}all()};
+gl2=Stage.init($('cv'),onTime);
+if(gl2){Stage.onBusy(b=>$('scr').classList.toggle('wait',b));if(rm){Stage.play(false);Stage.seek(.66)}}
+else{$('play').disabled=$('bare').disabled=$('seek').disabled=true}
+all();
+if(gl2){new IntersectionObserver(e=>Stage.show(e[0].isIntersecting)).observe($('cv'));Stage.start();document.fonts?.load('800 60px Unbounded').then(()=>stage())}
+/* мініатюри світів домальовуємо по одній, коли браузер вільний */
+(function next(i){if(i>5){if(!gl2){const c=$('cv'),p=post[WD[st.w][0]];c.width=p.width;c.height=p.height;c.getContext('2d')?.drawImage(p,0,0)}return}const k=WD[i][0];post[k]=Stage.poster(k,640,360);posters();setTimeout(next,60,i+1)})(0);
+}
+</script>
+</body>
+</html>
