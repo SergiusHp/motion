@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Промпти 2.0</title>
+<meta name="claude:search" content="Вісім повних промптів для моушн-роликів із Claude: заставка, типографіка, графік, логотип, інтерфейс, анонс події, мапа, Shorts. Вписуєш свій текст, кольори й тривалість, бачиш живий перегляд по секундах і копіюєш готовий промпт. Три мови: українська, російська, англійська.">
+<meta name="theme-color" content="#0f2a33">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ff5b2e,#f04e22);--acc:#ffcf33;--deep:light-dark(#0f2a33,#08161b);--deep2:light-dark(#163a45,#0f242b);
+--bg:light-dark(#ffffff,#0c171b);--ink:light-dark(#0f2a33,#eef3f2);--mute:light-dark(#4f6670,#9db1b6);--line:light-dark(#e6ecee,#22363d);--soft:light-dark(#fff1e9,#1a1410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:Unbounded,Onest,sans-serif;line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,36px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+button{font:600 15px Onest,sans-serif;border:0;border-radius:14px;min-height:44px;padding:10px 18px;cursor:pointer;background:var(--deep2);color:#fff}
+:is(button,input,a,select):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{background:var(--deep);color:#fff}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:none;padding:10px max(5vw,16px)}
+nav a{text-decoration:none;font-weight:500;color:#cfe0e3;padding:10px 14px;border-radius:99px;background:#163a45}
+nav a:hover{color:#fff;background:#1f4552}
+.seg{flex:none;margin-left:auto;display:flex;gap:2px;background:#163a45;border-radius:99px;padding:3px}
+.seg button{min-height:38px;padding:6px 13px;border-radius:99px;background:none;color:#cfe0e3;font-size:14px}
+.seg button.on{background:var(--acc);color:#0f2a33}
+header{background:var(--sun);color:#fff}
+header p{margin:12px 0 0;max-width:44em;font-size:17px;color:#fff3ec}
+/* інструмент */
+.tool{background:var(--deep);color:#eef3f2}
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.tasks button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;border:1.5px solid #2a4751;background:none;line-height:1.25}
+.tasks small{flex:none;font-weight:500;font-size:13px;color:#9db1b6}
+.tasks button.on{background:var(--acc);border-color:var(--acc);color:#0f2a33}.tasks .on small{color:#0f2a33}
+@media(max-width:900px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#050d10;border-radius:22px;overflow:hidden;display:grid;place-items:center;height:clamp(220px,32vw,390px)}
+.stage svg{display:block;max-width:100%;max-height:100%;width:100%;height:100%}
+.play{display:flex;gap:12px;align-items:center;margin-top:14px}
+#pp{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:var(--acc);color:#0f2a33;display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.tl{flex:1}
+.beats{display:flex;gap:3px}
+.beats button{min-height:30px;padding:0;border-radius:7px;background:#1f4c5a;font-size:13px;font-weight:500}
+.beats button.on{background:var(--sun)}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0;height:24px}
+.now{margin:8px 0 0;min-height:3.1em;color:#cfe0e3;font-size:15px}
+.now b{color:var(--acc);font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields label{display:block;font-weight:600;font-size:14px}
+.fields .all{grid-column:1/-1}
+.fields input[type=text],select{display:block;width:100%;margin-top:6px;font:16px Onest,sans-serif;min-height:46px;padding:10px 14px;border-radius:14px;border:1.5px solid #2a4751;background:#163a45;color:#fff}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols label{display:flex;align-items:center;gap:8px;font-weight:500}
+.cols input{width:46px;height:46px;padding:0;border:2px solid #2a4751;border-radius:12px;background:none;cursor:pointer}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.out{background:#fff;color:#0f2a33;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+@media(min-width:901px){.out{position:sticky;top:16px}}
+.out .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.out .row>b{font-family:Unbounded;font-size:16px}
+.out .row div{display:flex;gap:8px}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:14.5px/1.6 Onest,sans-serif;max-height:min(70vh,640px);overflow:auto}
+.out mark{background:#ffe98f;color:inherit;border-radius:4px;padding:0 2px}
+#copy{background:var(--sun);min-width:130px}#reset{background:#eef3f2;color:#0f2a33}
+.out small{color:#4f6670;font-size:14px;border-top:1px solid #e6ecee;padding-top:12px}
+/* порівняння */
+.cmp{margin:26px 0 0;display:grid;gap:10px}
+.cmp div{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:16px}
+.cmp b{font-weight:700}.cmp s{color:var(--mute);text-decoration-thickness:1px}
+.cmp span{font-weight:500}
+@media(max-width:700px){.cmp div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.soft{background:var(--soft)}
+.src{margin:18px 0 0;padding-left:1.2em;max-width:60em}.src li{margin:0 0 10px}
+footer{background:var(--deep);color:#9db1b6;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="index.html" id="back" data-i="back"></a><a href="plugins.html" data-i="plug"></a><div class="seg" id="lng" role="group" aria-label="Мова / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></nav>
+<header class="band"><div class="w"><h1 data-i="h1"></h1><p data-i="lead"></p></div></header>
+<section class="band tool"><div class="w">
+<div class="tasks" id="tasks"></div>
+<div class="main">
+<div>
+<div class="stage" id="stage"></div>
+<div class="play"><button id="pp" type="button"></button><div class="tl"><div class="beats" id="beats"></div><input type="range" id="seek" min="0" max="1000" value="0"></div></div>
+<p class="now" id="now"></p>
+<div class="fields" id="fields"></div>
+</div>
+<div class="out"><div class="row"><b data-i="ready"></b><div><button id="reset" type="button" data-i="reset"></button><button id="copy" type="button" data-i="copy"></button></div></div><pre id="out" tabindex="0"></pre><small data-i="hint"></small></div>
+</div>
+</div></section>
+<section class="band"><div class="w"><h2 data-i="cmpH"></h2><div class="cmp" id="cmp"></div></div></section>
+<section class="band soft"><div class="w"><h2 data-i="srcH"></h2><ul class="src" id="src"></ul></div></section>
+<footer class="band"><div class="w" data-i="foot"></div></footer>
+<script>
+{
+/* ===== задачі: k, тривалість, межі, формати, кольори [фон, основний, акцент], початки кроків (частка ролика) ===== */
+const P=[
+{k:'title',d:6,m:[4,12],f:['16:9','9:16','1:1'],c:['#f4efe6','#17242b','#d1492e'],b:[0,.06,.3,.45,.85]},
+{k:'type',d:7,m:[5,15],f:['9:16','16:9','1:1'],c:['#1f35ff','#ffffff','#ffcf33'],b:[0,.22,.44,.66,.8]},
+{k:'chart',d:8,m:[6,15],f:['16:9','1:1','9:16'],c:['#ffffff','#5b7083','#ff5b2e'],b:[0,.1,.6,.75]},
+{k:'logo',d:5,m:[3,8],f:['16:9','1:1','9:16'],c:['#0f2a33','#ffffff','#ffcf33'],b:[0,.28,.48,.7]},
+{k:'ui',d:10,m:[8,20],f:['16:9','1:1'],c:['#e9edff','#1b2140','#4f46e5'],b:[0,.14,.4,.5,.78]},
+{k:'event',d:10,m:[8,20],f:['9:16','1:1','16:9'],c:['#7a1f3d','#fff3e0','#ffb52e'],b:[0,.18,.45,.65,.82]},
+{k:'map',d:10,m:[8,25],f:['16:9','1:1','9:16'],c:['#bfe0ea','#24414b','#e2452b'],b:[0,.14,.28,.72,.86]},
+{k:'short',d:30,m:[20,60],f:['9:16','16:9'],c:['#10243f','#ffffff','#4cc9f0'],b:[0,.14,.38,.62,.86]}
+];
+const SIZE={'16:9':[1920,1080],'9:16':[1080,1920],'1:1':[1080,1080]};
+
+/* ===== тексти ===== */
+const UI={
+uk:{back:'← Усі промпти',plug:'Плагіни',h1:'Промпти 2.0',lead:'Вісім повних промптів під конкретну задачу. Впиши свій текст і кольори, подивись, що відбувається на кожній секунді, і скопіюй готове.',ready:'Готовий промпт',reset:'Скинути',copy:'Копіювати',copied:'Скопійовано ✓',hint:'Жовтим виділено те, що ти можеш змінити в полях.',play:'Грати',pause:'Пауза',seek:'Час ролика',
+dur:'Тривалість, с',fmt:'Формат',snd:'Додати музику й звуки',sb:'Спершу показати розкадровку',cols:['Фон','Основний','Акцент'],
+cmpH:'Що змінилося порівняно зі звичайними промптами',srcH:'Звідки ці правила',foot:'Перегляд на сторінці показує схему руху. Готовий ролик Claude намалює детальніше.',
+L:{task:'Завдання',frame:'Кадр',text:'Текст дослівно',col:'Кольори',font:'Шрифт',tl:'Таймлайн',mv:'Рух',snd:'Звук',build:'Збірка',chk:'Перевірка',res:'Результат',first:'Спершу'},
+skill:'Використай скіл vizavi-motion (Vizavi Motion). Цей бриф точний: де він розходиться з правилами скілу, головний бриф.',
+safe:{'9:16':'Важливий текст тримай у середніх 70% висоти, бо зверху й знизу кнопки застосунку. Найдрібніший текст 48 px.',x:'Поля від краю не менше 5%. Найдрібніший текст 36 px.'},
+colT:(a,b,c)=>`фон ${a}, основний ${b}, акцент ${c}. Інші кольори бери лише як світліші або темніші відтінки цих трьох.`,
+font:'виразний гротеск з українськими літерами ґ, є, і, ї. Перевір, що кожна літера є у шрифті.',
+sndOn:'музика під настрій ролика й кілька точних ефектів на головних діях. Удар звуку збігається з кадром, де рух завершується.',sndOff:'без звуку. Ритм тримає сама анімація.',
+build:'один HTML-файл, де кожен кадр залежить лише від часу, а випадкові числа мають сталий seed. Кадри зніми через Playwright, відео склей через ffmpeg. Якщо чогось із цього немає на комп\'ютері, скажи одразу.',
+chk:(t,x)=>`до рендеру подивись кадри на ${t} с. ${x} Виправ знайдене, зроби рендер і переглянь готовий MP4 від початку до кінця.`,
+res:(w,h,s)=>`MP4 ${w}×${h}, 60 fps, H.264, yuv420p, ${s?'звук AAC':'без звуку'}, і вихідний HTML. Наприкінці напиши у 2–3 рядках, що виправив після перевірки.`,
+first:'покажи розкадровку: один рядок на кожен крок таймлайна й ескіз головного кадру. Дочекайся мого «ок», потім збирай.'},
+ru:{back:'← Все промпты',plug:'Плагины',h1:'Промпты 2.0',lead:'Восемь полных промптов под конкретную задачу. Впиши свой текст и цвета, посмотри, что происходит на каждой секунде, и скопируй готовое.',ready:'Готовый промпт',reset:'Сбросить',copy:'Копировать',copied:'Скопировано ✓',hint:'Жёлтым выделено то, что ты можешь изменить в полях.',play:'Играть',pause:'Пауза',seek:'Время ролика',
+dur:'Длительность, с',fmt:'Формат',snd:'Добавить музыку и звуки',sb:'Сначала показать раскадровку',cols:['Фон','Основной','Акцент'],
+cmpH:'Что изменилось по сравнению с обычными промптами',srcH:'Откуда эти правила',foot:'Просмотр на странице показывает схему движения. Готовый ролик Claude нарисует детальнее.',
+L:{task:'Задача',frame:'Кадр',text:'Текст дословно',col:'Цвета',font:'Шрифт',tl:'Таймлайн',mv:'Движение',snd:'Звук',build:'Сборка',chk:'Проверка',res:'Результат',first:'Сначала'},
+skill:'Используй скилл vizavi-motion (Vizavi Motion). Этот бриф точный: где он расходится с правилами скилла, главный бриф.',
+safe:{'9:16':'Важный текст держи в средних 70% высоты, потому что сверху и снизу кнопки приложения. Самый мелкий текст 48 px.',x:'Поля от края не меньше 5%. Самый мелкий текст 36 px.'},
+colT:(a,b,c)=>`фон ${a}, основной ${b}, акцент ${c}. Другие цвета бери только как более светлые или тёмные оттенки этих трёх.`,
+font:'выразительный гротеск с кириллицей. Проверь, что каждая буква есть в шрифте.',
+sndOn:'музыка под настроение ролика и несколько точных эффектов на главных действиях. Удар звука совпадает с кадром, где движение завершается.',sndOff:'без звука. Ритм держит сама анимация.',
+build:'один HTML-файл, где каждый кадр зависит только от времени, а случайные числа имеют постоянный seed. Кадры сними через Playwright, видео склей через ffmpeg. Если чего-то из этого нет на компьютере, скажи сразу.',
+chk:(t,x)=>`до рендера посмотри кадры на ${t} с. ${x} Исправь найденное, сделай рендер и посмотри готовый MP4 от начала до конца.`,
+res:(w,h,s)=>`MP4 ${w}×${h}, 60 fps, H.264, yuv420p, ${s?'звук AAC':'без звука'}, и исходный HTML. В конце напиши в 2–3 строках, что исправил после проверки.`,
+first:'покажи раскадровку: одна строка на каждый шаг таймлайна и эскиз главного кадра. Дождись моего «ок», потом собирай.'},
+en:{back:'← All prompts',plug:'Plugins',h1:'Prompts 2.0',lead:'Eight complete prompts, each for one job. Type in your text and colors, see what happens at every second, and copy the result.',ready:'Ready prompt',reset:'Reset',copy:'Copy',copied:'Copied ✓',hint:'Yellow marks the parts you can change in the fields.',play:'Play',pause:'Pause',seek:'Video time',
+dur:'Length, s',fmt:'Format',snd:'Add music and sound effects',sb:'Show a storyboard first',cols:['Background','Main','Accent'],
+cmpH:'What changed compared with the regular prompts',srcH:'Where these rules come from',foot:'The preview on this page shows the motion plan. Claude will draw the finished video in more detail.',
+L:{task:'Task',frame:'Frame',text:'Exact text',col:'Colors',font:'Font',tl:'Timeline',mv:'Motion',snd:'Sound',build:'Build',chk:'Check',res:'Output',first:'First'},
+skill:'Use the vizavi-motion skill (Vizavi Motion). This brief is exact: where it differs from the skill\'s rules, the brief wins.',
+safe:{'9:16':'Keep important text in the middle 70% of the height, because app buttons cover the top and bottom. Smallest text 48 px.',x:'Margins of at least 5% on every side. Smallest text 36 px.'},
+colT:(a,b,c)=>`background ${a}, main ${b}, accent ${c}. Any other color must be a lighter or darker shade of these three.`,
+font:'an expressive sans serif. Check that the font has every letter you need.',
+sndOn:'music that fits the mood, plus a few precise effects on the main actions. Each hit lands on the frame where the movement finishes.',sndOff:'none. The animation carries the rhythm.',
+build:'one HTML file where every frame depends only on time and random numbers use a fixed seed. Capture frames with Playwright and join them with ffmpeg. If either one is missing on this computer, tell me right away.',
+chk:(t,x)=>`before rendering, look at the frames at ${t} s. ${x} Fix what you find, render, then watch the finished MP4 from start to end.`,
+res:(w,h,s)=>`MP4 ${w}×${h}, 60 fps, H.264, yuv420p, ${s?'AAC audio':'no audio'}, plus the source HTML. At the end, tell me in 2–3 lines what you fixed after the check.`,
+first:'show me a storyboard: one line per timeline step and a sketch of the main frame. Wait for my OK, then build.'}};
+
+/* n назва, g завдання, f поля [підпис, приклад], b кроки, r рух, x на що дивитись */
+const X={
+uk:{
+title:{n:'Заставка',g:'титр на початок відео. Глядач має за дві секунди прочитати назву й відчути спокійний настрій.',f:[['Назва','Гори поруч'],['Підзаголовок','Випуск 1 · Стежка на Говерлу']],b:['порожній фон, ледь помітна фактура паперу','назва піднімається з-за невидимого краю, рядок за рядком','тонка лінія акцентного кольору прокреслюється під назвою зліва направо','з\'являється підзаголовок, далі все стоїть і читається','текст і лінія м\'яко згасають до чистого фону'],r:'повільне гальмування без відскоків. Поки текст читають, камера наближається не більше ніж на 3%.',x:'Лінія завершилась до паузи, підзаголовок не ближче ніж за висоту літери до лінії, останній кадр чистий.'},
+type:{n:'Кінетична фраза',g:'коротка фраза, де рух слів передає зміст. Дивляться з телефона, часто без звуку.',f:[['Перший удар','Менше слів'],['Другий удар','Більше руху'],['Третій удар','Починай зараз']],b:['перша фраза влітає знизу й різко зупиняється в центрі','друга фраза стає в центр, перша зменшується до 60% і зсувається вгору','третя фраза стає в центр, попередні піднімаються стосом','за третьою фразою проїжджає плашка акцентного кольору, текст на ній темнішає','усе стоїть нерухомо, фразу можна дочитати'],r:'удар за 0,2–0,3 с із невеликим перельотом. Між ударами повна зупинка, щоб око встигло прочитати.',x:'Найменший рядок читається на ширині телефона, рядки не торкаються, плашка закриває хвостики літер р, у, ф, щ.'},
+chart:{n:'Графік із цифрами',g:'стовпчастий графік, який показує одну думку: останнє значення найбільше.',f:[['Заголовок','Слухачі подкасту, тис.'],['Дані: підпис і число через кому','Січ 12, Лют 18, Бер 27, Кві 41']],b:['заголовок і базова лінія','стовпці ростуть по черзі, число над кожним рахує разом із висотою','останній стовпець забарвлюється в акцент, решта лишається спокійною','біля останнього стовпця з\'являється підпис ~, кадр стоїть до кінця'],r:'стовпці ростуть від лінії з плавним гальмуванням. Ширина цифр однакова, щоб числа не тремтіли.',x:'Висоти пропорційні числам, шкала починається з нуля, підпис не виходить за край. Жодної цифри понад дані.'},
+logo:{n:'Поява логотипа',g:'коротка поява логотипа для початку або кінця відео. Якщо я додав файл логотипа, використай його форму без змін.',f:[['Назва','Компас'],['Слоган','Знаходимо шлях'],['Що зображує знак','коло зі стрілкою компаса']],b:['контур знака прокреслюється однією лінією','рухома частина знака обертається, проскакує ціль і стає на місце','назва виїжджає з-під знака через маску','з\'являється слоган, фінальний кадр стоїть без руху'],r:'знак має вагу: швидкий старт, один переліт, заспокоєння. Назва рушає, коли знак майже зупинився.',x:'Останній кадр збігається з логотипом один в один, навколо є вільне поле, контур без розривів.'},
+ui:{n:'Демо інтерфейсу',g:'показати одну дію в застосунку від натискання до результату. Якщо я додав скріншот, відтвори його без вигаданих функцій.',f:[['Назва застосунку','Планер дня'],['Кнопка','Додати справу'],['Результат','Справу додано']],b:['вікно застосунку заходить у кадр із легким нахилом і вирівнюється','великий курсор плавною дугою йде до кнопки, камера наближається за ним','натискання: кнопка стискається до 95%, від курсора розходиться коло','новий рядок розсуває список і стає на місце, галочка домальовується','камера відходить, видно весь екран і повідомлення про результат'],r:'курсор рухається дугою й гальмує перед кнопкою. Сусідні елементи реагують із запізненням 0,05–0,1 с.',x:'Кінчик курсора влучає в кнопку, текст інтерфейсу читається в кожній паузі, стан змінюється після натискання.'},
+event:{n:'Анонс події',g:'запрошення на подію для сторіз. Після перегляду людина пам\'ятає, що, коли й де.',f:[['Подія','Осінній концерт'],['Дата й час','18 жовтня, 18:00'],['Місце','Міський парк']],b:['з темряви розгортаються промені світла','назва події стає в центр великими літерами, світло реагує на удар','дата й час з\'являються на плашці акцентного кольору','місце виїжджає під датою, з\'являється позначка мапи','усі три факти разом у кадрі, рухається лише світло'],r:'назва падає важко, дата клацає швидко, місце заходить спокійно. Три різні характери руху.',x:'Дата й місце написані точно як у брифі, усі три факти видно разом щонайменше 1,5 с.'},
+map:{n:'Маршрут на мапі',g:'показати шлях між двома точками, щоб глядач зрозумів напрямок і відстань.',f:[['Звідки','Київ'],['Куди','Львів'],['Підпис маршруту','540 км дорогою']],b:['мапа згори, камера повільно знижується','перша позначка падає на місце, поруч назва','лінія маршруту тягнеться до другої точки, камера йде за її кінцем','друга позначка падає, поруч назва','камера відходить, видно весь маршрут і підпис'],r:'лінія рушає повільно, розганяється посередині, гальмує біля цілі. Камера випереджає її на 5–10% кадру.',x:'Розташування точок відповідає справжній мапі, назви не перекривають лінію. Кордони й відстань бери з брифу або перевіреного джерела.'},
+short:{n:'Пояснення для Shorts',g:'пояснити одну думку людині, яка вперше чує про тему. Перші дві секунди мають зупинити гортання.',f:[['Питання','Чому небо блакитне?'],['Факт 1','У сонячному світлі є всі кольори'],['Факт 2','Повітря найбільше розсіює синій'],['Факт 3','Тому синє світло йде звідусіль'],['Фінал','Збережи, щоб не забути']],b:['питання заповнює кадр уже з першої секунди, великий рухомий образ теми','перший факт: одна проста схема, слова з\'являються в темпі мови','другий факт: та сама схема змінюється, нове видно одразу','третій факт: схема складається у відповідь на питання','відповідь одним кадром і заклик, кінець переходить у початок'],r:'одна сцена плавно перетворюється на наступну, спільний об\'єкт лишається в кадрі. Щось змінюється кожні 2–3 с.',x:'Питання читається з першого кадру, у сцені не більше 10 слів, схема правильно показує факт.'}},
+ru:{
+title:{n:'Заставка',g:'титр в начало видео. Зритель должен за две секунды прочитать название и почувствовать спокойное настроение.',f:[['Название','Горы рядом'],['Подзаголовок','Выпуск 1 · Тропа на Говерлу']],b:['пустой фон, едва заметная фактура бумаги','название поднимается из-за невидимого края, строка за строкой','тонкая линия акцентного цвета прочерчивается под названием слева направо','появляется подзаголовок, дальше всё стоит и читается','текст и линия мягко гаснут до чистого фона'],r:'медленное торможение без отскоков. Пока текст читают, камера приближается не больше чем на 3%.',x:'Линия закончилась до паузы, подзаголовок не ближе высоты буквы к линии, последний кадр чистый.'},
+type:{n:'Кинетическая фраза',g:'короткая фраза, где движение слов передаёт смысл. Смотрят с телефона, часто без звука.',f:[['Первый удар','Меньше слов'],['Второй удар','Больше движения'],['Третий удар','Начинай сейчас']],b:['первая фраза влетает снизу и резко останавливается в центре','вторая фраза встаёт в центр, первая уменьшается до 60% и сдвигается вверх','третья фраза встаёт в центр, предыдущие поднимаются стопкой','за третьей фразой проезжает плашка акцентного цвета, текст на ней темнеет','всё стоит неподвижно, фразу можно дочитать'],r:'удар за 0,2–0,3 с с небольшим перелётом. Между ударами полная остановка, чтобы глаз успел прочитать.',x:'Самая мелкая строка читается на ширине телефона, строки не касаются друг друга, плашка закрывает хвостики букв р, у, ф, щ.'},
+chart:{n:'График с цифрами',g:'столбчатый график, который показывает одну мысль: последнее значение самое большое.',f:[['Заголовок','Слушатели подкаста, тыс.'],['Данные: подпись и число через запятую','Янв 12, Фев 18, Мар 27, Апр 41']],b:['заголовок и базовая линия','столбцы растут по очереди, число над каждым считает вместе с высотой','последний столбец окрашивается в акцент, остальные остаются спокойными','у последнего столбца появляется подпись ~, кадр стоит до конца'],r:'столбцы растут от линии с плавным торможением. Ширина цифр одинаковая, чтобы числа не дрожали.',x:'Высоты пропорциональны числам, шкала начинается с нуля, подпись не выходит за край. Ни одной цифры сверх данных.'},
+logo:{n:'Появление логотипа',g:'короткое появление логотипа для начала или конца видео. Если я добавил файл логотипа, используй его форму без изменений.',f:[['Название','Компас'],['Слоган','Находим путь'],['Что изображает знак','круг со стрелкой компаса']],b:['контур знака прочерчивается одной линией','подвижная часть знака вращается, проскакивает цель и встаёт на место','название выезжает из-под знака через маску','появляется слоган, финальный кадр стоит без движения'],r:'у знака есть вес: быстрый старт, один перелёт, успокоение. Название трогается, когда знак почти остановился.',x:'Последний кадр совпадает с логотипом один в один, вокруг есть свободное поле, контур без разрывов.'},
+ui:{n:'Демо интерфейса',g:'показать одно действие в приложении от нажатия до результата. Если я добавил скриншот, воспроизведи его без выдуманных функций.',f:[['Название приложения','Планер дня'],['Кнопка','Добавить дело'],['Результат','Дело добавлено']],b:['окно приложения входит в кадр с лёгким наклоном и выравнивается','крупный курсор плавной дугой идёт к кнопке, камера приближается за ним','нажатие: кнопка сжимается до 95%, от курсора расходится круг','новая строка раздвигает список и встаёт на место, галочка дорисовывается','камера отходит, виден весь экран и сообщение о результате'],r:'курсор движется дугой и тормозит перед кнопкой. Соседние элементы реагируют с опозданием 0,05–0,1 с.',x:'Кончик курсора попадает в кнопку, текст интерфейса читается в каждой паузе, состояние меняется после нажатия.'},
+event:{n:'Анонс события',g:'приглашение на событие для сторис. После просмотра человек помнит, что, когда и где.',f:[['Событие','Осенний концерт'],['Дата и время','18 октября, 18:00'],['Место','Городской парк']],b:['из темноты разворачиваются лучи света','название события встаёт в центр крупными буквами, свет реагирует на удар','дата и время появляются на плашке акцентного цвета','место выезжает под датой, появляется метка карты','все три факта вместе в кадре, движется только свет'],r:'название падает тяжело, дата щёлкает быстро, место входит спокойно. Три разных характера движения.',x:'Дата и место написаны точно как в брифе, все три факта видны вместе не меньше 1,5 с.'},
+map:{n:'Маршрут на карте',g:'показать путь между двумя точками, чтобы зритель понял направление и расстояние.',f:[['Откуда','Киев'],['Куда','Львов'],['Подпись маршрута','540 км по дороге']],b:['карта сверху, камера медленно снижается','первая метка падает на место, рядом название','линия маршрута тянется ко второй точке, камера идёт за её концом','вторая метка падает, рядом название','камера отходит, виден весь маршрут и подпись'],r:'линия трогается медленно, разгоняется посередине, тормозит у цели. Камера опережает её на 5–10% кадра.',x:'Расположение точек соответствует настоящей карте, названия не перекрывают линию. Границы и расстояние бери из брифа или проверенного источника.'},
+short:{n:'Объяснение для Shorts',g:'объяснить одну мысль человеку, который впервые слышит о теме. Первые две секунды должны остановить пролистывание.',f:[['Вопрос','Почему небо голубое?'],['Факт 1','В солнечном свете есть все цвета'],['Факт 2','Воздух сильнее всего рассеивает синий'],['Факт 3','Поэтому синий свет идёт отовсюду'],['Финал','Сохрани, чтобы не забыть']],b:['вопрос заполняет кадр уже с первой секунды, крупный подвижный образ темы','первый факт: одна простая схема, слова появляются в темпе речи','второй факт: та же схема меняется, новое видно сразу','третий факт: схема складывается в ответ на вопрос','ответ одним кадром и призыв, конец переходит в начало'],r:'одна сцена плавно превращается в следующую, общий объект остаётся в кадре. Что-то меняется каждые 2–3 с.',x:'Вопрос читается с первого кадра, в сцене не больше 10 слов, схема верно показывает факт.'}},
+en:{
+title:{n:'Title card',g:'an opening title for a video. Within two seconds the viewer should read the name and feel a calm mood.',f:[['Title','Mountains nearby'],['Subtitle','Episode 1 · The Hoverla trail']],b:['empty background with a faint paper texture','the title rises from behind an invisible edge, line by line','a thin accent line draws under the title from left to right','the subtitle appears, then everything holds and stays readable','text and line fade softly to a clean background'],r:'slow braking, no bounce. While people read, the camera pushes in by 3% at most.',x:'The line finishes before the hold, the subtitle sits at least one letter height from the line, the last frame is clean.'},
+type:{n:'Kinetic phrase',g:'a short phrase where the movement of words carries the meaning. People watch on a phone, often with no sound.',f:[['First hit','Fewer words'],['Second hit','More motion'],['Third hit','Start now']],b:['the first phrase flies in from below and stops hard in the center','the second phrase takes the center, the first shrinks to 60% and moves up','the third phrase takes the center, the earlier ones stack above','an accent bar slides behind the third phrase and the text on it turns dark','everything holds still so the phrase can be read'],r:'each hit takes 0.2–0.3 s with a small overshoot. Full stop between hits so the eye can read.',x:'The smallest line reads at phone width, lines don\'t touch, the bar covers the tails of g, j, p, q and y.'},
+chart:{n:'Chart with numbers',g:'a bar chart that makes one point: the last value is the highest.',f:[['Title','Podcast listeners, thousands'],['Data: label and number, separated by commas','Jan 12, Feb 18, Mar 27, Apr 41']],b:['title and baseline','bars grow one after another, the number above each counts up with its height','the last bar turns to the accent color, the rest stay calm','the label ~ appears next to the last bar and the frame holds to the end'],r:'bars grow from the baseline with a soft stop. Digits share one width so the numbers don\'t jitter.',x:'Heights match the numbers, the scale starts at zero, the label stays inside the frame. No number beyond the data.'},
+logo:{n:'Logo reveal',g:'a short logo reveal for the start or end of a video. If I attached a logo file, use its shape unchanged.',f:[['Name','Compass'],['Tagline','We find the way'],['What the mark shows','a circle with a compass needle']],b:['the outline of the mark draws in one line','the moving part of the mark spins, overshoots and settles','the name slides out from the mark through a mask','the tagline appears and the final frame holds still'],r:'the mark has weight: fast start, one overshoot, then rest. The name starts when the mark has almost stopped.',x:'The last frame matches the logo exactly, there is clear space around it, the outline has no gaps.'},
+ui:{n:'Interface demo',g:'show one action in an app, from click to result. If I attached a screenshot, recreate it with no made-up features.',f:[['App name','Day planner'],['Button','Add a task'],['Result','Task added']],b:['the app window enters slightly tilted and straightens','a large cursor follows a smooth arc to the button, the camera moves in after it','click: the button shrinks to 95%, a ring spreads from the cursor','a new row pushes the list apart and settles, its check mark draws in','the camera pulls back to show the whole screen and the result message'],r:'the cursor moves in an arc and slows before the button. Neighboring elements react 0.05–0.1 s later.',x:'The cursor tip lands on the button, interface text reads at every pause, the state changes after the click.'},
+event:{n:'Event invite',g:'an invitation for stories. After watching, people remember what, when and where.',f:[['Event','Autumn concert'],['Date and time','October 18, 6 pm'],['Place','City park']],b:['rays of light open out of the dark','the event name lands in the center in large letters and the light reacts to the hit','date and time appear on an accent plate','the place slides in under the date with a map pin','all three facts are in frame together, only the light moves'],r:'the name lands heavy, the date snaps in fast, the place enters calmly. Three different characters of motion.',x:'Date and place match the brief exactly, all three facts are visible together for at least 1.5 s.'},
+map:{n:'Route on a map',g:'show the way between two points so the viewer gets the direction and the distance.',f:[['From','Kyiv'],['To','Lviv'],['Route label','540 km by road']],b:['the map from above, the camera slowly descends','the first pin drops into place with its name','the route line stretches to the second point and the camera follows its tip','the second pin drops with its name','the camera pulls back to show the whole route and its label'],r:'the line starts slowly, speeds up in the middle and brakes near the goal. The camera leads it by 5–10% of the frame.',x:'The points sit where they do on a real map, names don\'t cover the line. Take borders and distance from the brief or a trusted source.'},
+short:{n:'Explainer for Shorts',g:'explain one idea to someone new to the topic. The first two seconds have to stop the scroll.',f:[['Question','Why is the sky blue?'],['Fact 1','Sunlight holds every color'],['Fact 2','Air scatters blue the most'],['Fact 3','So blue light comes from everywhere'],['Ending','Save this for later']],b:['the question fills the frame from the first second with a large moving image of the topic','first fact: one simple diagram, words appear at speaking pace','second fact: the same diagram changes and the new part is clear at once','third fact: the diagram comes together as the answer','the answer in one frame plus the call to action, and the end loops into the start'],r:'each scene morphs into the next and a shared object stays in frame. Something changes every 2–3 s.',x:'The question reads from the first frame, each scene has 10 words at most, the diagram shows the fact correctly.'}}};
+
+const CMP={
+uk:[['Час','«Рух точний і плавний»','Кожен крок має свої секунди'],['Текст','«Виразна типографіка»','Точні слова в лапках'],['Колір','«Стримана палітра»','Три кольори з кодами'],['Кінець','Не сказано','Останній крок описано окремо'],['Збірка','«Віддай MP4»','Названо спосіб: HTML, Playwright, ffmpeg'],['Перевірка','«Переглянь і виправ»','Які кадри дивитись і які помилки шукати']],
+ru:[['Время','«Движение точное и плавное»','У каждого шага свои секунды'],['Текст','«Выразительная типографика»','Точные слова в кавычках'],['Цвет','«Сдержанная палитра»','Три цвета с кодами'],['Конец','Не сказано','Последний шаг описан отдельно'],['Сборка','«Отдай MP4»','Назван способ: HTML, Playwright, ffmpeg'],['Проверка','«Посмотри и исправь»','Какие кадры смотреть и какие ошибки искать']],
+en:[['Time','"Precise and smooth motion"','Every step has its own seconds'],['Text','"Expressive typography"','Exact words in quotes'],['Color','"A restrained palette"','Three colors with codes'],['Ending','Not mentioned','The last step is described'],['Build','"Deliver an MP4"','The method is named: HTML, Playwright, ffmpeg'],['Check','"Watch it and fix it"','Which frames to look at and which mistakes to look for']]};
+const CC='https://chatcut.io/blog/claude-motion-graphics',PM='https://toolfolio.com/articles/what-is-prompt-motion-how-to-use-the-free-claude-motion-prompt-library-step-by-step';
+const SRC={
+uk:[`<a href="${CC}">Тест ChatCut</a>: Claude отримав 16 промптів, 10 спрацювали з першого разу. У вдалих були формат, тривалість, коди кольорів, точний текст і кінець.`,`<a href="${PM}">Огляд бібліотеки Prompt Motion</a>: з 56 робіт, автори яких назвали спосіб, 23 зроблено як HTML, знятий браузером. Бібліотека радить називати спосіб у промпті, щоб результат можна було повторити.`,`Там само: половина промптів коротша за 26 слів. Для шоуріла, де тобі підійде будь-яка ідея, короткого досить. Ці вісім потрібні, коли важливі твій текст, дата чи цифри.`],
+ru:[`<a href="${CC}">Тест ChatCut</a>: Claude получил 16 промптов, 10 сработали с первого раза. В удачных были формат, длительность, коды цветов, точный текст и конец.`,`<a href="${PM}">Обзор библиотеки Prompt Motion</a>: из 56 работ, авторы которых назвали способ, 23 сделаны как HTML, снятый браузером. Библиотека советует называть способ в промпте, чтобы результат можно было повторить.`,`Там же: половина промптов короче 26 слов. Для шоурила, где тебе подойдёт любая идея, короткого хватит. Эти восемь нужны, когда важны твой текст, дата или цифры.`],
+en:[`<a href="${CC}">The ChatCut test</a>: Claude got 16 prompts and 10 worked the first time. Those ten named the format, length, color codes, exact text and ending.`,`<a href="${PM}">A review of the Prompt Motion library</a>: of 56 videos whose authors shared their method, 23 were HTML captured by a browser. The library suggests naming the method in the prompt so you can repeat the result.`,`Same source: half of the prompts are under 26 words. That's enough for a showreel where any idea will do. Use these eight when your text, date or numbers matter.`]};
+
+/* ===== стан ===== */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lang='uk';try{lang=localStorage.getItem('mp-lang')||'uk'}catch(e){}
+if(!UI[lang])lang='uk';
+let st=Object.assign({k:'title',snd:true,sb:false,o:{}},load('mp-pro',{}));
+if(!P.some(p=>p.k===st.k))st.k='title';
+const cur=()=>P.find(p=>p.k===st.k);
+const val=()=>{const p=cur(),o=st.o[p.k]||{},x=X[lang][p.k];
+  return {p,x,d:Math.min(p.m[1],Math.max(p.m[0],+o.d||p.d)),f:p.f.includes(o.f)?o.f:p.f[0],c:p.c.map((c,i)=>o.c?.[i]||c),v:x.f.map(([,d],i)=>o.v?.[i]??d)}};
+const set=(key,i,v)=>{const o=st.o[st.k]??={};if(i===null)o[key]=v;else(o[key]??={})[i]=v;save('mp-pro',JSON.stringify(st))};
+const num=n=>{const s=(Math.round(n*10)/10).toFixed(1);return lang==='en'?s:s.replace('.',',')};
+const data=s=>s.split(',').map(q=>q.trim().match(/^(.*?)\s*(\d+(?:\.\d+)?)$/)).filter(Boolean).slice(0,8).map(m=>[m[1]||'·',+m[2]]);
+const grow=r=>{const a=r.at(-2)?.[1],b=r.at(-1)?.[1];if(!a||b===undefined)return'';const g=Math.round((b/a-1)*100);return(g>0?'+':g<0?'−':'')+Math.abs(g)+'%'};
+
+/* ===== промпт; \u0001…\u0002 позначає змінне ===== */
+function prompt(){
+  const u=UI[lang],{p,x,d,f,c,v}=val(),[w,h]=SIZE[f],m=s=>'\u0001'+s+'\u0002',q=s=>lang==='en'?`"${m(s)}"`:`«${m(s)}»`;
+  const ends=p.b.slice(1).concat(1),t=p.b.map((b,i)=>[b*d,ends[i]*d]);
+  let txt,bt=x.b.slice();
+  if(p.k==='chart'){const r=data(v[1]),g=grow(r);txt=q(v[0])+'. '+r.map(([a,b])=>m(a+': '+b)).join(', ')+'.';
+    bt[3]=g?bt[3].replace('~',lang==='en'?`"${g}"`:`«${g}»`):bt[3].replace(' ~','')}
+  else if(p.k==='logo')txt=`${q(v[0])}, ${q(v[1])}. ${x.f[2][0]}: ${m(v[2])}.`;
+  else txt=v.filter(s=>s.trim()).map(q).join(', ')+'.';
+  return [u.skill,'',`${u.L.task}: ${x.g}`,...(st.sb?[`${u.L.first}: ${u.first}`]:[]),'',
+    `${u.L.frame}: ${m(w+'×'+h)}, 60 fps, ${m(d)} ${lang==='en'?'s':'с'}. ${u.safe[f]||u.safe.x}`,
+    `${u.L.text}: ${txt}`,`${u.L.col}: ${u.colT(...c.map(z=>m(z.toUpperCase())))}`,`${u.L.font}: ${u.font}`,'',
+    `${u.L.tl}:`,...t.map(([a,b],i)=>`${num(a)}–${num(b)} ${lang==='en'?'s':'с'}  ${bt[i]}`),'',
+    `${u.L.mv}: ${x.r}`,`${u.L.snd}: ${st.snd?u.sndOn:u.sndOff}`,'',
+    `${u.L.build}: ${u.build}`,`${u.L.chk}: ${u.chk(t.map(([a,b])=>num((a+b)/2)).join(lang==='en'?', ':'; '),x.x)}`,'',
+    `${u.L.res}: ${u.res(w,h,st.snd)}`].join('\n');
+}
+
+/* ===== перегляд: кадр залежить лише від частки часу u ===== */
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,back=x=>1+2.2*(x-1)**3+1.2*(x-1)**2;
+const at=(u,a,b,e=out)=>e(cl((u-a)/(b-a)));
+const FF="font-family=\"Unbounded,Onest,sans-serif\" font-weight=\"800\" text-anchor=\"middle\"";
+const FO="font-family=\"Onest,sans-serif\" font-weight=\"600\" text-anchor=\"middle\"";
+/* розбиває текст на рядки так, щоб він був якомога більшим і вмістився */
+function fit(s,mw,mf,ml,k=.78){
+  const ws=s.trim().split(/\s+/);let best={fs:0,l:['']};
+  for(let n=1;n<=Math.min(ml,ws.length);n++){
+    for(let lim=Math.ceil(s.length/n);lim<=s.length;lim++){
+      const l=[''];for(const w of ws){const a=l.at(-1);if(a&&(a+' '+w).length>lim)l.push(w);else l[l.length-1]=a?a+' '+w:w}
+      if(l.length<=n){const fs=Math.min(mf,mw/(Math.max(...l.map(z=>z.length),1)*k));if(fs>best.fs+.01)best={fs,l};break}}}
+  return best;
+}
+const tx=(x,y,f,fill,a='',lh=1.12)=>f.l.map((l,i)=>`<text x="${x}" y="${y+(i-(f.l.length-1)/2)*f.fs*lh+f.fs*.35}" font-size="${f.fs}" fill="${fill}" ${a}>${esc(l)}</text>`).join('');
+const g=(t,o,s)=>`<g transform="${t}" opacity="${o}">${s}</g>`;
+const about=(x,y,s,r=0)=>`translate(${x} ${y}) rotate(${r}) scale(${s}) translate(${-x} ${-y})`;
+const pin=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C-5-9-9-12-9-18a9 9 0 0 1 18 0c0 6-4 9-9 18z" fill="${c}"/><circle cy="-18" r="3.6" fill="#fff"/></g>`;
+const dark=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)<140};
+const on=h=>dark(h)?'#ffffff':'#0f2a33';
+const DRAW={
+title(u,W,H,c,v,b){const cx=W/2,cy=H*.46,f=fit(v[0],W*.84,W>H?34:30,3),hh=f.l.length*f.fs*1.12,o=1-at(u,b[4],.98,x=>x),ln=at(u,b[2],b[3],io),sf=fit(v[1],W*.8,W>H?11:10,2,.55);
+  return g(about(cx,cy,1+.03*u),o,f.l.map((l,i)=>{const y=cy+(i-(f.l.length-1)/2)*f.fs*1.12,p=at(u,b[1]+i*.05,b[1]+.18+i*.05);
+    return `<clipPath id="m${i}"><rect x="0" y="${y-f.fs*.62}" width="${W}" height="${f.fs*1.24}"/></clipPath><g clip-path="url(#m${i})">${tx(cx,y+(1-p)*f.fs*1.3,{fs:f.fs,l:[l]},c[1],FF)}</g>`}).join('')
+    +`<rect x="${cx-W*.17}" y="${cy+hh/2+8}" width="${W*.34*ln}" height="2.4" fill="${c[2]}"/>`+g(`translate(0 ${6*(1-at(u,b[3],b[3]+.1))})`,at(u,b[3],b[3]+.1),tx(cx,cy+hh/2+26,sf,c[1],FO)))},
+type(u,W,H,c,v,b){const cx=W/2,cy=H*.58,fs=v.slice(0,3).map(s=>fit(s,W*.86,W>H?38:34,W>H?1:2)),l=[0,1,2].map(i=>at(u,b[i],b[i]+.06,back)),sw=at(u,b[3],b[3]+.1,io);
+  return [0,1,2].map(i=>{if(u<b[i])return'';const f=fs[i],hh=q=>fs[q].l.length*fs[q].fs*1.12;let y=cy,s=1;
+    for(let j=i+1;j<3;j++)if(u>=b[j]){s*=1-.4*l[j]}
+    for(let j=i+1;j<3;j++)if(u>=b[j]){let sj=1;for(let k=j+1;k<3;k++)if(u>=b[k])sj*=1-.4*l[k];const si=j-1===i?s:(()=>{let z=1;for(let k=j;k<3;k++)if(u>=b[k])z*=1-.4*l[k];return z})();y-=(hh(j)*sj/2+hh(j-1)*si/2+6)*Math.min(1,l[j])}
+    y+=(1-l[i])*H*.5;const bar=i===2&&sw>0?`<rect x="${cx-W*.46}" y="${cy-hh(2)/2-4}" width="${W*.92*sw}" height="${hh(2)+8}" rx="6" fill="${c[2]}"/>`:'';
+    return bar+g(`translate(${cx} ${y}) scale(${s})`,1,tx(0,0,f,i===2&&sw>.5?on(c[2]):c[1],FF))}).join('')},
+chart(u,W,H,c,v,b){const r=data(v[1]),mx=Math.max(...r.map(z=>z[1]),1),n=r.length||1,x0=W*.1,x1=W*.9,y0=H*.84,top=H*.42,st=(x1-x0)/n,bw=st*.58,f=fit(v[0],W*.84,W>H?14:12,2,.78),hi=at(u,b[2],b[2]+.08);
+  let s=g('',at(u,0,.07),tx(W/2,H*.12,f,c[1],FF))+`<rect x="${x0}" y="${y0}" width="${(x1-x0)*at(u,0,.1,io)}" height="1.6" fill="${c[1]}"/>`;
+  r.forEach(([a,z],i)=>{const q=b[1]+i*(b[2]-b[1]-.14)/Math.max(1,n-1),p=at(u,q,q+.14),h=(y0-top)*z/mx*p,x=x0+st*i+st/2,last=i===n-1,t=Math.min(11,st*.34);
+    s+=`<rect x="${x-bw/2}" y="${y0-h}" width="${bw}" height="${h}" rx="2" fill="${c[1]}"/>`+(last?`<rect x="${x-bw/2}" y="${y0-h}" width="${bw}" height="${h}" rx="2" fill="${c[2]}" opacity="${hi}"/>`:'')
+    +g('',cl(p*3),tx(x,y0-h-t*.8,{fs:t,l:[String(Number.isInteger(z)?Math.round(z*p):(z*p).toFixed(1))]},last&&hi>.5?c[2]:c[1],FO))+tx(x,y0+t,{fs:t*.9,l:[a.slice(0,8)]},c[1],FO)});
+  const gr=grow(r);if(gr&&u>=b[3]){const x=x0+st*(n-1)+st/2,y=y0-(y0-top)*r.at(-1)[1]/mx,bx=x,by=y-31,p=at(u,b[3],b[3]+.07,back);s+=g(about(bx,by,p),1,`<rect x="${bx-24}" y="${by-10}" width="48" height="20" rx="10" fill="${c[2]}"/>`+tx(bx,by,{fs:11,l:[gr]},on(c[2]),FO))}
+  return s},
+logo(u,W,H,c,v,b){const cx=W/2,cy=H*.38,R=Math.min(W,H)*.17,d=at(u,0,b[1],io),p=cl((u-b[1]+.04)/(b[2]-b[1]+.12)),rot=45+(1-p)**2*-430*Math.cos(p*7),nm=at(u,b[2],b[2]+.16),f=fit(v[0],W*.8,30,1),ny=cy+R+30,sl=at(u,b[3],b[3]+.12);
+  return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c[1]}" stroke-width="${R*.16}" pathLength="1" stroke-dasharray="${d} 1" transform="rotate(-90 ${cx} ${cy})" opacity="${d>0?1:0}"/>`
+  +g(`translate(${cx} ${cy}) rotate(${rot}) scale(${at(u,b[1]-.04,b[1]+.06,back)})`,u>b[1]-.04?1:0,`<path d="M0 ${-R*.68}L${R*.2} 0L0 ${R*.68}L${-R*.2} 0Z" fill="${c[1]}"/><path d="M0 ${-R*.68}L${R*.2} 0H${-R*.2}Z" fill="${c[2]}"/>`)
+  +`<clipPath id="lg"><rect x="0" y="${ny-f.fs*.7}" width="${W}" height="${f.fs*1.4}"/></clipPath><g clip-path="url(#lg)">${tx(cx,ny-(1-nm)*f.fs*1.5,f,c[1],FF)}</g>`+g('',sl,tx(cx,ny+f.fs*.7+12,fit(v[1],W*.8,12,2,.55),c[2],FO))},
+ui(u,W,H,c,v,b){const cx=W/2,cy=H/2,e=at(u,0,b[1]),w=Math.min(W*.74,236),h=Math.min(H*.8,150),x=cx-w/2,y=cy-h/2,clk=at(u,b[2],b[2]+.03)-at(u,b[2]+.03,b[2]+.07),nw=at(u,b[3],b[3]+.1),ck=at(u,b[3]+.08,b[3]+.18),z=1+.32*(at(u,b[1],b[2],io)-at(u,b[4],b[4]+.12,io)),bx=x+w-50,by=y+h-21,rh=19;
+  const row=(yy,ww,ch,o)=>g('',o,`<rect x="${x+12}" y="${yy}" width="${w-24}" height="15" rx="5" fill="${c[0]}"/><circle cx="${x+22}" cy="${yy+7.5}" r="4" fill="none" stroke="${c[2]}" stroke-width="1.4"/><path d="M${x+20} ${yy+7.5}l1.600 1.800l3-3.400" fill="none" stroke="${c[2]}" stroke-width="1.500" pathLength="1" stroke-dasharray="${ch} 1" opacity="${ch?1:0}"/><rect x="${x+32}" y="${yy+5}" width="${ww}" height="5" rx="2.500" fill="${c[1]}" opacity=".45"/>`);
+  const p=at(u,b[1],b[2]-.02,io),x0=W*.98,y0=H*.98,mx=x0+(bx-x0)*p,my=y0+(by+2-y0)*p-Math.sin(p*Math.PI)*26,to=at(u,b[4]-.06,b[4]+.04,back);
+  return `<g transform="${about(bx-20*(1-0),by-18,z)}">`+g(`translate(0 ${(1-e)*H*.7}) ${about(cx,cy,1,-7*(1-e))}`,1,`<rect x="${x}" y="${y+5}" width="${w}" height="${h}" rx="12" fill="${c[1]}" opacity=".16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff"/>`
+    +tx(cx,y+16,fit(v[0],w*.7,11,1,.78),c[1],FF)+row(y+32+rh*nw,74,1,1)+row(y+32+rh+rh*nw,96,1,1)+(nw>0?g(about(cx,y+39,.8+.2*nw),nw,row(y+32,86,ck,1)):'')
+    +g(about(bx,by,1-.07*clk),1,`<rect x="${bx-38}" y="${by-11}" width="76" height="22" rx="8" fill="${c[2]}"/>`+tx(bx,by,fit(v[1],66,9,1,.56),on(c[2]),FO)))
+    +(u>b[2]&&u<b[2]+.1?`<circle cx="${bx}" cy="${by}" r="${6+26*at(u,b[2],b[2]+.1)}" fill="none" stroke="${c[2]}" stroke-width="2" opacity="${1-at(u,b[2],b[2]+.1)}"/>`:'')
+    +(u>b[1]-.05?`<g transform="translate(${mx} ${my}) scale(${1.15-.12*clk})"><path d="M0 0v17l4.500-4l3 7l3.200-1.400l-3-6.800h6z" fill="${c[1]}" stroke="#fff" stroke-width="1.300" stroke-linejoin="round"/></g>`:'')+'</g>'
+    +(u>b[4]-.06?g(`translate(0 ${26*(1-to)})`,cl(to),`<rect x="${x+12}" y="${by-10}" width="124" height="20" rx="10" fill="${c[1]}"/>`+tx(x+74,by,fit(v[2],108,10,1,.56),on(c[1]),FO)):'')},
+event(u,W,H,c,v,b){const cx=W/2,S=Math.max(W,H),a=at(u,0,b[1]),hit=at(u,b[1],b[1]+.06,back),k=Math.exp(-Math.max(0,u-b[1]-.04)*26)*(u>b[1]+.04?1:0),tall=H>W;let r='';
+  for(let i=0;i<12;i++)r+=`<path d="M0 0L${S} ${-S*.11}V${S*.11}Z" transform="rotate(${i*30+u*40})" fill="${c[2]}" opacity="${(.13+.2*k)*a}"/>`;
+  const f=fit(v[0],W*.86,tall?32:30,3),ty=H*(tall?.34:.3),dy=H*(tall?.58:.62),py=H*(tall?.7:.83),d=at(u,b[2],b[2]+.045,back),pl=at(u,b[3],b[3]+.14),df=fit(v[1],W*.72,tall?15:15,1,.62),dw=Math.min(W*.86,v[1].length*df.fs*.62+26),pf=fit(v[2],W*.7,14,1,.58),pw=v[2].length*pf.fs*.56;
+  return g(`translate(${cx} ${H*.42}) scale(${.3+.7*a})`,1,r)+(u>=b[1]?g(about(cx,ty,1.6-.6*hit),cl(hit*1.5),tx(cx,ty,f,c[1],FF)):'')
+  +(u>=b[2]?g(about(cx,dy,d,-5*(1-d)),1,`<rect x="${cx-dw/2}" y="${dy-df.fs*1.05}" width="${dw}" height="${df.fs*2.1}" rx="${df.fs*.6}" fill="${c[2]}"/>`+tx(cx,dy,df,on(c[2]),FO)):'')
+  +g(`translate(${-30*(1-pl)} 0)`,pl,tx(cx+8,py,pf,c[1],FO)+pin(cx-pw/2-6,py+7,.8,c[2]))},
+map(u,W,H,c,v,b){const K=Math.min(W/320,H/180),cx=W/2,cy=H/2,sp=W<H?.62:1,A=[cx+92*sp,cy-12],B=[cx-96*sp,cy+14],M1=[cx+40*sp,cy-58],M2=[cx-30*sp,cy+62],p=at(u,b[2],b[3],io),bz=t=>[0,1].map(i=>(1-t)**3*A[i]+3*(1-t)**2*t*M1[i]+3*(1-t)*t*t*M2[i]+t**3*B[i]),
+  foc=bz(p),zi=at(u,0,b[1],io)*(1-at(u,b[4],b[4]+.12,io)),z=1+.55*zi,fx=cx+(foc[0]-cx)*zi*.8,fy=cy+(foc[1]-cy)*zi*.8,d1=at(u,b[1],b[1]+.07,back),d2=at(u,b[3],b[3]+.07,back);let gr='';
+  for(let i=-3;i<=3;i++)gr+=`<path d="M${cx+i*W*.2} ${-H*.2}Q${cx+i*W*.23} ${cy} ${cx+i*W*.2} ${H*1.2}M${-W*.2} ${cy+i*H*.2}Q${cx} ${cy+i*H*.2+10} ${W*1.2} ${cy+i*H*.2}" fill="none" stroke="#fff" stroke-width=".7" opacity=".5"/>`;
+  const land=`M${cx-150*sp} ${cy-20}Q${cx-140*sp} ${cy-70} ${cx-70*sp} ${cy-62}T${cx+30*sp} ${cy-76}T${cx+140*sp} ${cy-46}Q${cx+168*sp} ${cy+6} ${cx+118*sp} ${cy+40}T${cx+20*sp} ${cy+66}T${cx-90*sp} ${cy+62}Q${cx-160*sp} ${cy+40} ${cx-150*sp} ${cy-20}Z`;
+  const lab=(q,s,o,dy)=>g('',o,tx(q[0],q[1]+dy,fit(s,90,12,1,.78),c[1],FF+` stroke="#fff6e6" stroke-width="3" paint-order="stroke"`)),cap=at(u,b[4]+.04,b[4]+.12,back);
+  return `<g transform="translate(${cx} ${cy}) scale(${z}) translate(${-fx} ${-fy})">${gr}<path d="${land}" fill="#fff6e6" stroke="${c[1]}" stroke-opacity=".35" stroke-width="1.200"/><path d="M${cx+10*sp} ${cy-74}Q${cx+34*sp} ${cy-30} ${cx+6*sp} ${cy}T${cx+26*sp} ${cy+62}" fill="none" stroke="${c[0]}" stroke-width="5"/>`
+  +`<path d="M${A}C${M1} ${M2} ${B}" fill="none" stroke="${c[2]}" stroke-width="3.400" stroke-linecap="round" pathLength="1" stroke-dasharray="${p} 1" opacity="${p?1:0}"/>${p&&p<1?`<circle cx="${foc[0]}" cy="${foc[1]}" r="4.600" fill="${c[2]}" stroke="#fff" stroke-width="1.500"/>`:''}`
+  +(u>=b[1]?g(`translate(0 ${-60*(1-d1)})`,cl(d1*2),pin(...A,.95,c[2]))+lab(A,v[0],cl(d1),12):'')+(u>=b[3]?g(`translate(0 ${-60*(1-d2)})`,cl(d2*2),pin(...B,.95,c[2]))+lab(B,v[1],cl(d2),12):'')+'</g>'
+  +(u>b[4]+.04?g(about(cx,H*.9,cap),1,`<rect x="${cx-70}" y="${H*.9-11}" width="140" height="22" rx="11" fill="${c[1]}"/>`+tx(cx,H*.9,fit(v[2],124,11,1,.56),on(c[1]),FO)):'')},
+short(u,W,H,c,v,b){const cx=W/2,tall=H>W,i=Math.max(0,b.findLastIndex(q=>u>=q)),e=(b[i+1]??1),q=(u-b[i])/(e-b[i]),iy=H*(tall?.31:.36),ty=H*(tall?.67:.8),R=Math.min(W,H)*(tall?.22:.18),o=i?at(q,0,.12):1,col=['#ff5b5b','#ffa53d','#ffe04a','#5fd068','#4cc9f0','#7b6cff'];let s='';
+  const sun=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${u*200})">${[...Array(8)].map((_,k)=>`<rect x="${-r*.07}" y="${-r*1.45}" width="${r*.14}" height="${r*.3}" rx="${r*.07}" fill="#ffcf33" transform="rotate(${k*45})"/>`).join('')}<circle r="${r}" fill="#ffcf33"/></g>`;
+  const m=i?at(q,0,.2,io):0;
+  if(i===0)s+=sun(cx,iy,R*.62);
+  if(i===1)s+=sun(cx-R*1.1*m,iy,R*(.62-.22*m))+col.map((z,k)=>`<path d="M${cx-R*.5} ${iy}L${cx-R*.5+R*1.9*at(q,.15+k*.04,.45+k*.04)} ${iy+(k-2.5)*R*.3*at(q,.15+k*.04,.45+k*.04)}" stroke="${z}" stroke-width="${R*.1}" stroke-linecap="round" opacity="${q>.15+k*.04?1:0}"/>`).join('');
+  if(i===2||i===3){for(let k=0;k<26;k++){const a=k*2.4,rr=R*1.35*Math.sqrt((k+.5)/26),sp=i===2?at(q,.15+k*.012,.5+k*.012):1,w=1+.12*Math.sin(u*60+k);s+=`<circle cx="${cx+Math.cos(a)*rr*sp*w}" cy="${iy+Math.sin(a)*rr*sp*w}" r="${R*.085}" fill="${c[2]}" opacity="${sp?.95:0}"/>`}
+    if(i===2)s+=sun(cx-R*1.1*(1-m*.0)*(1-at(q,.1,.4)),iy,R*.4*(1-at(q,.1,.5)));
+    if(i===3)s+=`<circle cx="${cx}" cy="${iy}" r="${R*1.5*at(q,.15,.6,io)}" fill="${c[2]}" opacity=".55"/>`+sun(cx,iy,R*.34*at(q,.4,.65,back))}
+  if(i===4)s+=`<circle cx="${cx}" cy="${iy}" r="${R*1.5}" fill="${c[2]}" opacity="${.55*(1-at(q,.6,1))}"/>`+sun(cx,iy,R*(.34+.28*at(q,0,.8,io)));
+  const f=fit(v[i]||'',W*.86,i===0?(tall?30:26):(tall?21:20),tall?4:2,.78),ws=f.l.map(l=>l.split(' '));let n=0;const tot=ws.flat().length;
+  s+=ws.map((l,r)=>{const y=ty+(r-(ws.length-1)/2)*f.fs*1.15+f.fs*.35;return`<text x="${cx}" y="${y}" font-size="${f.fs}" ${FF}>${l.map((w,k)=>{const p=i===0?1:at(q,.1+.4*n++/tot,.16+.4*n/tot);return`<tspan fill="${c[1]}" fill-opacity="${p}">${esc(w)}${k<l.length-1?' ':''}</tspan>`}).join('')}</text>`}).join('');
+  for(let k=0;k<5;k++)s+=`<rect x="${W*.07+k*W*.174}" y="${H*(tall?.07:.05)}" width="${W*.16}" height="3" rx="1.500" fill="${c[1]}" opacity=".25"/><rect x="${W*.07+k*W*.174}" y="${H*(tall?.07:.05)}" width="${W*.16*(k<i?1:k===i?q:0)}" height="3" rx="1.500" fill="${c[1]}"/>`;
+  return g('',o,s)}
+};
+const VB={'16:9':[320,180],'9:16':[180,320],'1:1':[220,220]};
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=rm?.8:0,playing=!rm,last=0,shown=-1,seen=true;
+const ICO={p:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>',s:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.500h4.500v15H6zM13.500 4.500H18v15h-4.500z"/></svg>'};
+let V=val();
+function frame(){
+  const {p,c,v,f,d,x}=V,[W,H]=VB[f],u=Math.min(t,.9999),i=Math.max(0,p.b.findLastIndex(b=>u>=b));
+  $('stage').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.n)}"><clipPath id="fr"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#fr)"><rect width="${W}" height="${H}" fill="${c[0]}"/>${DRAW[p.k](u,W,H,c,v,p.b)}</g></svg>`;
+  $('seek').value=Math.round(t*1000);$('seek').setAttribute('aria-valuetext',num(t*d)+' '+(lang==='en'?'s':'с'));
+  if(i!==shown){shown=i;[...$('beats').children].forEach((b,k)=>b.classList.toggle('on',k===i));
+    const e=p.b[i+1]??1,g=p.k==='chart'?grow(data(v[1])):'';$('now').innerHTML=`<b>${num(p.b[i]*d)}–${num(e*d)} ${lang==='en'?'s':'с'}</b> ${esc(x.b[i].replace(g?'~':' ~',g))}`}
+}
+function tick(n){const dt=Math.min(100,n-last);last=n;if(playing&&seen&&!document.hidden){t+=dt/1000/V.d;if(t>=1)t=0;frame()}requestAnimationFrame(tick)}
+const btn=()=>{$('pp').innerHTML=playing?ICO.s:ICO.p;$('pp').setAttribute('aria-label',UI[lang][playing?'pause':'play'])};
+function text(){V=val();shown=-1;const s=prompt();$('out').innerHTML=esc(s).replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>').replace(/^([^:\n]{2,16}):/gm,'<b>$1:</b>');frame()}
+function beats(){const {p,d}=val(),e=p.b.slice(1).concat(1);$('beats').innerHTML=p.b.map((b,i)=>`<button type="button" data-b="${b}" style="flex:${e[i]-b}" aria-label="${num(b*d)}">${num(b*d)}</button>`).join('')}
+function fields(){
+  const u=UI[lang],{p,x,d,f,c,v}=val();
+  $('fields').innerHTML=x.f.map(([n],i)=>`<label class="${p.k==='short'||(x.f.length%2&&i===x.f.length-1)?'all':''}">${esc(n)}<input type="text" id="v${i}" data-v="${i}" maxlength="${p.k==='chart'&&i?120:60}" value="${esc(v[i])}"></label>`).join('')
+  +`<label>${u.dur}: <output id="dv">${d}</output><input type="range" id="dur" min="${p.m[0]}" max="${p.m[1]}" value="${d}"></label><label>${u.fmt}<select id="fmt">${p.f.map(z=>`<option${z===f?' selected':''}>${z}</option>`).join('')}</select></label>`
+  +`<div class="all cols">${c.map((z,i)=>`<label><input type="color" id="c${i}" data-c="${i}" value="${z}">${u.cols[i]}</label>`).join('')}</div>`
+  +`<label class="chk"><input type="checkbox" id="snd"${st.snd?' checked':''}>${u.snd}</label><label class="chk"><input type="checkbox" id="sb"${st.sb?' checked':''}>${u.sb}</label>`;
+}
+function tasks(){$('tasks').innerHTML=P.map(p=>`<button type="button" data-k="${p.k}" class="${p.k===st.k?'on':''}" aria-pressed="${p.k===st.k}">${esc(X[lang][p.k].n)}<small>${p.d} ${lang==='en'?'s':'с'}</small></button>`).join('')}
+function all(){
+  const u=UI[lang];document.documentElement.lang=lang;document.title=u.h1;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=u[e.dataset.i]);
+  $('seek').setAttribute('aria-label',u.seek);
+  $('lng').querySelectorAll('button').forEach(b=>{const o=b.dataset.l===lang;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+  $('cmp').innerHTML=CMP[lang].map(([a,b,c])=>`<div><b>${a}</b><s>${b}</s><span>${c}</span></div>`).join('');
+  $('src').innerHTML=SRC[lang].map(z=>`<li>${z}</li>`).join('').replace(/<a /g,'<a target="_blank" rel="noopener" ');
+  tasks();beats();fields();btn();text();
+}
+$('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;save('mp-lang',lang);all()});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.k=b.dataset.k;save('mp-pro',JSON.stringify(st));t=rm?.8:0;tasks();beats();fields();text();$('out').scrollTop=0;$('tasks').querySelector('.on').focus()});
+$('fields').addEventListener('input',e=>{const x=e.target;
+  if(x.dataset.v)set('v',x.dataset.v,x.value);else if(x.dataset.c)set('c',x.dataset.c,x.value);
+  else if(x.id==='dur'){set('d',null,+x.value);$('dv').textContent=x.value;beats()}else if(x.id==='fmt')set('f',null,x.value);
+  else{st[x.id]=x.checked;save('mp-pro',JSON.stringify(st))}
+  text()});
+$('beats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=+b.dataset.b;frame()}});
+$('seek').addEventListener('input',e=>{playing=false;btn();t=e.target.value/1000;frame()});
+$('pp').addEventListener('click',()=>{playing=!playing;btn()});
+$('reset').addEventListener('click',()=>{delete st.o[st.k];save('mp-pro',JSON.stringify(st));beats();fields();text()});
+let ct;$('copy').addEventListener('click',()=>{const s=prompt().replace(/[\u0001\u0002]/g,''),b=$('copy'),ok=()=>{b.textContent=UI[lang].copied;clearTimeout(ct);ct=setTimeout(()=>b.textContent=UI[lang].copy,1500)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{if(document.execCommand('copy'))ok()}catch(e){}a.remove()};
+  try{navigator.clipboard.writeText(s).then(ok,fb)}catch(e){fb()}});
+/* на комп'ютері головна сторінка зветься motion-prompts.html, на сайті index.html */
+if(location.protocol==='file:')$('back').href='motion-prompts.html';
+const vis=new IntersectionObserver(e=>{seen=e[0].isIntersecting});vis.observe($('stage'));
+all();requestAnimationFrame(n=>{last=n;tick(n)});
+}
+</script>
+</body>
+</html>

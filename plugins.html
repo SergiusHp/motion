@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Що встановити</title>
+<meta name="theme-color" content="#0f2a33">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ff5b2e,#f04e22);--acc:#ffcf33;--deep:light-dark(#0f2a33,#08161b);--deep2:light-dark(#163a45,#1b3c47);
+--bg:light-dark(#ffffff,#0c171b);--ink:light-dark(#0f2a33,#eef3f2);--mute:light-dark(#4f6670,#9db1b6);--line:light-dark(#dfe7ea,#22363d);--soft:light-dark(#fff1e9,#1a1410);--code:light-dark(#eef3f4,#13252b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.1;margin:0;font-weight:800}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,36px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+button{font:600 15px Onest,sans-serif;border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer;background:var(--deep2);color:#fff}
+:is(button,a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{background:var(--deep);color:#fff}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:none;padding:10px max(5vw,16px)}
+nav a{text-decoration:none;font-weight:500;color:#cfe0e3;padding:10px 14px;border-radius:99px;background:#163a45}
+nav a:hover{color:#fff;background:#1f4552}
+.seg{margin-left:auto;display:flex;gap:2px;background:#163a45;border-radius:99px;padding:3px}
+.seg button{min-height:38px;padding:6px 13px;border-radius:99px;background:none;color:#cfe0e3;font-size:14px}
+.seg button.on{background:var(--acc);color:#0f2a33}
+header{background:var(--sun);color:#fff}
+header p{margin-top:12px;max-width:44em;font-size:17px;color:#fff3ec}
+.start{background:var(--deep);color:#eef3f2}
+.start p{margin-top:10px;max-width:46em;color:#cfe0e3}
+.start ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.start li{background:#163a45;border-radius:18px;padding:18px}
+.start li a{font:800 17px/1.25 Unbounded,sans-serif;color:var(--acc);text-decoration:none}
+.start li a:hover{text-decoration:underline}
+.start li p{margin-top:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px clamp(20px,4vw,56px);padding:24px 0;border-top:1px solid var(--line)}
+.grp{margin-top:20px}
+.gn{margin-top:10px;max-width:50em;color:var(--mute)}
+.it h3 a{text-decoration:none}.it h3 a:hover{text-decoration:underline}
+.it p{margin-top:8px}
+.it .s{color:var(--mute);font-size:15px}
+.how b{display:block;font-size:14px;margin-bottom:6px}
+.cmd{display:flex;gap:8px;align-items:center;background:var(--code);border-radius:14px;padding:8px 8px 8px 14px}
+.cmd code{flex:1;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.cmd button{flex:none}
+.how ol{margin:0;padding-left:1.3em}.how li{margin-bottom:4px}
+.how ol+.cmd{margin-top:8px}
+.how p{font-size:15px}
+.soft{background:var(--soft)}
+dl{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px 28px}
+dt{font-weight:700}dd{margin:0;max-width:46em}
+dd .cmd{margin-top:8px;max-width:560px;background:var(--bg)}
+.src{margin:16px 0 0;padding-left:1.2em;max-width:60em}.src li{margin-bottom:8px}
+footer{background:var(--deep);color:#9db1b6;font-size:14px}
+@media(max-width:760px){.start ol,.it,dl{grid-template-columns:minmax(0,1fr)}dl{gap:4px}dd{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a href="index.html" id="back" data-i="back"></a><a href="prompts-2.html" data-i="p2"></a><div class="seg" id="lng" role="group" aria-label="Мова / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div></nav>
+<header class="band"><div class="w"><h1 data-i="h1"></h1><p data-i="lead"></p></div></header>
+<section class="band start"><div class="w"><h2 data-i="stH"></h2><p data-i="stP"></p><ol id="start"></ol></div></section>
+<main id="list"></main>
+<section class="band soft"><div class="w"><h2 data-i="howH"></h2><dl id="how"></dl></div></section>
+<section class="band"><div class="w"><h2 data-i="srcH"></h2><ul class="src" id="src"></ul></div></section>
+<footer class="band"><div class="w" data-i="foot"></div></footer>
+<script>
+{
+const MAIN=location.protocol==='file:'?'motion-prompts.html':'index.html';
+const ZIP='https://vizavi.academy/lesson-motion/downloads/vizavi_motion-v1.6.1.zip';
+/* k ключ, n назва, u офіційна сторінка, w куди вставляти, c що копіювати */
+const G=[
+['design',[
+ {k:'fd',n:'Frontend Design',u:'https://claude.com/marketplace/plugins/frontend-design',w:'cc',c:'/plugin install frontend-design@claude-plugins-official'},
+ {k:'imp',n:'Impeccable',u:'https://impeccable.style/',w:'term',c:'npx impeccable install'},
+ {k:'fig',n:'Figma',u:'https://claude.com/marketplace/plugins/figma',w:'cc',c:'/plugin install figma@claude-plugins-official'}]],
+['motion',[
+ {k:'viz',n:'vizavi-motion',u:'https://vizavi.academy/lesson-motion/',w:'zip'},
+ {k:'hf',n:'HyperFrames',u:'https://claude.com/marketplace/plugins/hyperframes',w:'cc',c:'/plugin install hyperframes@claude-plugins-official'},
+ {k:'rem',n:'Remotion',u:'https://github.com/remotion-dev/skills',w:'term',c:'npx skills add remotion-dev/skills'}]],
+['sound',[
+ {k:'el',n:'ElevenLabs',u:'https://elevenlabs.io/docs/eleven-api/resources/mcp-server',w:'url',c:'https://api.elevenlabs.io/v1/mcp'},
+ {k:'spl',n:'Splice',u:'https://claude.com/marketplace/connectors/splice',w:'dir'}]],
+['3d',[
+ {k:'bl',n:'Blender',u:'https://academy.claude.com/tutorials/using-the-blender-connector-in-claude',w:'bl'},
+ {k:'three',n:'Three.js',u:'https://github.com/cloudai-x/threejs-skills',w:'term',c:'npx skills add cloudai-x/threejs-skills'}]]
+];
+const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const R='https://www.reddit.com/r/';
+const U={
+uk:{back:'← Усі промпти',p2:'Промпти 2.0',h1:'Що встановити',lead:'Десять доповнень до Claude для дизайну, руху, звуку й 3D. Їх відібрано за порадами на Reddit, обговоренням на Blender Artists і кількістю встановлень. Дані за грудень 2026.',
+stH:'Почни з трьох',stP:'Цього досить для ролика з музикою. Решту став, коли знадобиться: кожне доповнення додає інструкцій, які Claude читає, а це токени.',
+st:[['viz','веде ролик від ідеї до готового MP4'],['hf','перетворює анімацію на відео'],['el','додає голос, ефекти й музику']],
+copy:'Копіювати',copied:'Є ✓',
+w:{cc:'Встав у Claude Code',term:'Встав у термінал',zip:'Завантаж і додай у Claude',url:'Додай як власний конектор',dir:'Додай з каталогу',bl:'Три кроки'},
+steps:{zip:[a(ZIP,'Завантаж архів скілу'),'У Claude відкрий Customize, далі Skills','Натисни Add, потім Upload skill і вибери архів'],url:['Відкрий Settings, далі Connectors','Натисни Add custom connector і встав адресу','Увійди у свій акаунт ElevenLabs'],dir:['Відкрий Settings, далі Connectors','Знайди Splice і додай його','Увійди у свій акаунт Splice'],bl:['У застосунку Claude відкрий конектори й додай Blender',`Відкрий ${a('https://www.blender.org/lab/mcp-server/','сторінку доповнення')} і двічі перетягни посилання встановлення у вікно Blender`,'У Blender відкрий Edit, Preferences, Add-ons, знайди BlenderMCP і запусти сервер']},
+g:{design:['Дизайн','Вигляд сторінок, титрів і макетів.'],motion:['Рух і відео','HyperFrames і Remotion роблять одну роботу, тож вибери щось одне.'],sound:['Звук','Звуки, які Claude синтезує кодом, часто звучать штучно, на це скаржаться в кількох гілках. Якщо не хочеш нічого ставити, візьми записи з Freesound чи Pixabay, перевір ліцензію і попроси Claude поставити їх на потрібні кадри.'],'3d':['3D',`Готові моделі є в розділі <a href="${MAIN}#resources">«Ресурси»</a>.`]},
+t:{fd:['Допомагає Claude обрати шрифти, кольори й композицію, щоб сторінка не виглядала шаблонною.','Понад 1,1 млн встановлень, перше місце серед дизайн-плагінів каталогу. На Reddit його радять, хоча дехто пише про нерівний результат.','Від Anthropic.'],
+imp:['Перевіряє і доводить готовий дизайн: ієрархію, відступи, контраст, рух.','Його хвалять у r/UXDesign і r/ClaudeDesign. Там же нагадують: скіл не замінить власного смаку.','Безкоштовно. Потрібен Node.js.'],
+fig:['Читає твої макети: розміри, стилі, компоненти. Корисний, коли анімуєш готовий дизайн.','Офіційний плагін Figma, понад 167 тис. встановлень.','Потрібен акаунт Figma.'],
+viz:['Веде ролик від ідеї й розкадровки до перевіреного відео. Усі промпти цього сайту розраховані на нього.','Скіл з відкритого уроку Vizavi Academy, версія 1.6.1.','Працює і в чаті, і в Claude Code. Відео в MP4 надійніше робити в Claude Code.'],
+hf:['Перетворює HTML-анімацію на MP4. Має готові скіли для титрів, графіків і роликів під музику.','На Reddit пишуть, що почати легше, ніж з Remotion. Скаржаться на довгий рендер і витрату токенів.','Безкоштовно, відкритий код. Потрібні Node.js і FFmpeg.'],
+rem:['Збирає відео з React-коду. Зручно, коли треба вкоротити одну сцену на кілька кадрів і не зачепити інші.','На Reddit його обирають за точний контроль. Скіл має понад 1 млн встановлень.','Безкоштовно для команд до трьох людей, більшим компаніям потрібна ліцензія.'],
+el:['Створює озвучення, звукові ефекти й музику за описом.','У гілці r/ClaudeGameDev про звук його радить найпопулярніша відповідь. Музику там частіше роблять у Suno.','Списує кредити ElevenLabs. Версія з каталогу Claude музику не створює, тому додай саме цю адресу.'],
+spl:['Шукає готові семпли за описом і складає їх у набори.','Офіційний конектор Splice, у каталозі з квітня 2026.','Потрібен акаунт Splice. Умови завантаження перевір у своєму тарифі.'],
+bl:['Читає і змінює відкриту сцену Blender: об\'єкти, матеріали, вузли, анімацію.','Зробили самі розробники Blender. На Reddit його радять для роботи зі сценами, але розташування об\'єктів треба перевіряти оком. На Blender Artists думки про ШІ розділилися.','Безкоштовно. Потрібні Claude Desktop і Blender 4.2 або новіший.'],
+three:['Навчає Claude робити 3D у браузері: світло, матеріали, шейдери, анімацію моделей.','Понад 44 тис. встановлень. На Reddit пишуть, що код сцен виходить добре, а моделі й текстури краще брати готові.','Потрібен Node.js. Скіл робить незалежний автор.']},
+howH:'Куди вставляти',how:[['Команда /plugin','Відкрий Claude Code у терміналі та встав її в поле вводу. У застосунку Claude натисни «+» біля поля вводу на вкладці Code, вибери Add plugins і знайди назву.'],['Команда npx','Встав у звичайний термінал. Спершу постав '+a('https://nodejs.org/','Node.js')+'.'],['Каталог не знайдено','Виконай цю команду й повтори встановлення.','/plugin marketplace add anthropics/claude-plugins-official'],['Перевір, що працює','Почни новий чат і встав запитання.','Які скіли, плагіни й конектори для моушну, звуку та 3D тобі зараз доступні? Перелічи їх і скажи, чого бракує для ролика з музикою. Нічого не встановлюй.'],['Безпека','Плагін може запускати команди на твоєму комп\'ютері. Став лише те, чим справді користуватимешся, і тільки з офіційних сторінок.']],
+srcH:'Джерела',foot:'Кількість встановлень і умови змінюються. Перед покупкою перевір їх на сторінці автора.'},
+ru:{back:'← Все промпты',p2:'Промпты 2.0',h1:'Что установить',lead:'Десять дополнений к Claude для дизайна, движения, звука и 3D. Они отобраны по советам на Reddit, обсуждению на Blender Artists и количеству установок. Данные за декабрь 2026.',
+stH:'Начни с трёх',stP:'Этого хватит для ролика с музыкой. Остальное ставь, когда понадобится: каждое дополнение добавляет инструкций, которые Claude читает, а это токены.',
+st:[['viz','ведёт ролик от идеи до готового MP4'],['hf','превращает анимацию в видео'],['el','добавляет голос, эффекты и музыку']],
+copy:'Копировать',copied:'Есть ✓',
+w:{cc:'Вставь в Claude Code',term:'Вставь в терминал',zip:'Скачай и добавь в Claude',url:'Добавь как свой коннектор',dir:'Добавь из каталога',bl:'Три шага'},
+steps:{zip:[a(ZIP,'Скачай архив скилла'),'В Claude открой Customize, затем Skills','Нажми Add, потом Upload skill и выбери архив'],url:['Открой Settings, затем Connectors','Нажми Add custom connector и вставь адрес','Войди в свой аккаунт ElevenLabs'],dir:['Открой Settings, затем Connectors','Найди Splice и добавь его','Войди в свой аккаунт Splice'],bl:['В приложении Claude открой коннекторы и добавь Blender',`Открой ${a('https://www.blender.org/lab/mcp-server/','страницу дополнения')} и дважды перетащи ссылку установки в окно Blender`,'В Blender открой Edit, Preferences, Add-ons, найди BlenderMCP и запусти сервер']},
+g:{design:['Дизайн','Вид страниц, титров и макетов.'],motion:['Движение и видео','HyperFrames и Remotion делают одну работу, поэтому выбери что-то одно.'],sound:['Звук','Звуки, которые Claude синтезирует кодом, часто звучат искусственно, на это жалуются в нескольких ветках. Если не хочешь ничего ставить, возьми записи с Freesound или Pixabay, проверь лицензию и попроси Claude поставить их на нужные кадры.'],'3d':['3D',`Готовые модели есть в разделе <a href="${MAIN}#resources">«Ресурсы»</a>.`]},
+t:{fd:['Помогает Claude выбрать шрифты, цвета и композицию, чтобы страница не выглядела шаблонной.','Больше 1,1 млн установок, первое место среди дизайн-плагинов каталога. На Reddit его советуют, хотя некоторые пишут о неровном результате.','От Anthropic.'],
+imp:['Проверяет и доводит готовый дизайн: иерархию, отступы, контраст, движение.','Его хвалят в r/UXDesign и r/ClaudeDesign. Там же напоминают: скилл не заменит собственного вкуса.','Бесплатно. Нужен Node.js.'],
+fig:['Читает твои макеты: размеры, стили, компоненты. Полезен, когда анимируешь готовый дизайн.','Официальный плагин Figma, больше 167 тыс. установок.','Нужен аккаунт Figma.'],
+viz:['Ведёт ролик от идеи и раскадровки до проверенного видео. Все промпты этого сайта рассчитаны на него.','Скилл из открытого урока Vizavi Academy, версия 1.6.1.','Работает и в чате, и в Claude Code. Видео в MP4 надёжнее делать в Claude Code.'],
+hf:['Превращает HTML-анимацию в MP4. Есть готовые скиллы для титров, графиков и роликов под музыку.','На Reddit пишут, что начать легче, чем с Remotion. Жалуются на долгий рендер и расход токенов.','Бесплатно, открытый код. Нужны Node.js и FFmpeg.'],
+rem:['Собирает видео из React-кода. Удобно, когда нужно укоротить одну сцену на несколько кадров и не задеть остальные.','На Reddit его выбирают за точный контроль. У скилла больше 1 млн установок.','Бесплатно для команд до трёх человек, более крупным компаниям нужна лицензия.'],
+el:['Создаёт озвучку, звуковые эффекты и музыку по описанию.','В ветке r/ClaudeGameDev о звуке его советует самый популярный ответ. Музыку там чаще делают в Suno.','Списывает кредиты ElevenLabs. Версия из каталога Claude музыку не создаёт, поэтому добавь именно этот адрес.'],
+spl:['Ищет готовые сэмплы по описанию и складывает их в наборы.','Официальный коннектор Splice, в каталоге с апреля 2026.','Нужен аккаунт Splice. Условия скачивания проверь в своём тарифе.'],
+bl:['Читает и меняет открытую сцену Blender: объекты, материалы, узлы, анимацию.','Сделали сами разработчики Blender. На Reddit его советуют для работы со сценами, но расположение объектов нужно проверять глазами. На Blender Artists мнения об ИИ разделились.','Бесплатно. Нужны Claude Desktop и Blender 4.2 или новее.'],
+three:['Учит Claude делать 3D в браузере: свет, материалы, шейдеры, анимацию моделей.','Больше 44 тыс. установок. На Reddit пишут, что код сцен выходит хорошо, а модели и текстуры лучше брать готовые.','Нужен Node.js. Скилл делает независимый автор.']},
+howH:'Куда вставлять',how:[['Команда /plugin','Открой Claude Code в терминале и вставь её в поле ввода. В приложении Claude нажми «+» рядом с полем ввода на вкладке Code, выбери Add plugins и найди название.'],['Команда npx','Вставь в обычный терминал. Сначала установи '+a('https://nodejs.org/','Node.js')+'.'],['Каталог не найден','Выполни эту команду и повтори установку.','/plugin marketplace add anthropics/claude-plugins-official'],['Проверь, что работает','Начни новый чат и вставь вопрос.','Какие скиллы, плагины и коннекторы для моушна, звука и 3D тебе сейчас доступны? Перечисли их и скажи, чего не хватает для ролика с музыкой. Ничего не устанавливай.'],['Безопасность','Плагин может запускать команды на твоём компьютере. Ставь только то, чем правда будешь пользоваться, и только с официальных страниц.']],
+srcH:'Источники',foot:'Количество установок и условия меняются. Перед покупкой проверь их на странице автора.'},
+en:{back:'← All prompts',p2:'Prompts 2.0',h1:'What to install',lead:'Ten add-ons that help Claude with design, motion, sound and 3D. They were picked from advice on Reddit, a long thread on Blender Artists, and install counts. Data from December 2026.',
+stH:'Start with three',stP:'These are enough for a video with music. Add the rest when you need them: every add-on gives Claude more instructions to read, and that costs tokens.',
+st:[['viz','takes a video from idea to finished MP4'],['hf','turns the animation into a video'],['el','adds voice, effects and music']],
+copy:'Copy',copied:'Done ✓',
+w:{cc:'Paste into Claude Code',term:'Paste into a terminal',zip:'Download and add to Claude',url:'Add as a custom connector',dir:'Add from the directory',bl:'Three steps'},
+steps:{zip:[a(ZIP,'Download the skill archive'),'In Claude, open Customize, then Skills','Click Add, then Upload skill, and choose the archive'],url:['Open Settings, then Connectors','Click Add custom connector and paste the address','Sign in to your ElevenLabs account'],dir:['Open Settings, then Connectors','Find Splice and add it','Sign in to your Splice account'],bl:['In the Claude desktop app, open connectors and add Blender',`Open the ${a('https://www.blender.org/lab/mcp-server/','add-on page')} and drag its install link into the Blender window twice`,'In Blender, open Edit, Preferences, Add-ons, find BlenderMCP and start the server']},
+g:{design:['Design','How pages, titles and mockups look.'],motion:['Motion and video','HyperFrames and Remotion do the same job, so pick one.'],sound:['Sound','Sounds that Claude builds in code often come out fake, and several threads complain about it. If you don\'t want to install anything, take recordings from Freesound or Pixabay, check the license, and ask Claude to place them on the right frames.'],'3d':['3D',`You can find ready-made models under <a href="${MAIN}#resources">Resources</a>.`]},
+t:{fd:['Helps Claude choose fonts, colors and layout so a page doesn\'t look like a template.','Over 1.1 million installs, the most of any design plugin in the directory. Reddit users recommend it, though some report mixed results.','Made by Anthropic.'],
+imp:['Reviews and polishes a finished design: hierarchy, spacing, contrast, motion.','People praise it in r/UXDesign and r/ClaudeDesign. The same threads point out that a skill won\'t replace your own taste.','Free. Needs Node.js.'],
+fig:['Reads your mockups: sizes, styles, components. Useful when you animate an existing design.','Figma\'s official plugin, over 167,000 installs.','Needs a Figma account.'],
+viz:['Takes a video from idea and storyboard to a checked export. Every prompt on this site is written for it.','A skill from a free Vizavi Academy lesson, version 1.6.1.','Works in chat and in Claude Code. For MP4 files, Claude Code is the safer choice.'],
+hf:['Turns HTML animation into MP4. Comes with skills for titles, charts and videos cut to music.','Reddit users say it\'s easier to start with than Remotion. They complain about slow renders and token use.','Free and open source. Needs Node.js and FFmpeg.'],
+rem:['Builds video from React code. Handy when you need to trim one scene by a few frames and leave the rest alone.','Reddit users pick it for precise control. The skill has over a million installs.','Free for teams of up to three people. Larger companies need a license.'],
+el:['Creates voiceovers, sound effects and music from a description.','The top answer in an r/ClaudeGameDev thread about sound recommends it for effects. For music, people there lean toward Suno.','Uses your ElevenLabs credits. The version in Claude\'s directory can\'t make music, so add this address instead.'],
+spl:['Finds ready-made samples from a description and groups them into stacks.','Splice\'s official connector, in the directory since April 2026.','Needs a Splice account. Check your plan for download terms.'],
+bl:['Reads and changes your open Blender scene: objects, materials, nodes, animation.','Built by the Blender developers. Reddit recommends it for scene work, but check object placement by eye. Opinions about AI on Blender Artists are split.','Free. Needs Claude Desktop and Blender 4.2 or later.'],
+three:['Teaches Claude to make 3D in the browser: light, materials, shaders, model animation.','Over 44,000 installs. Reddit users say the scene code comes out well, but models and textures are better taken ready-made.','Needs Node.js. The skill is by an independent author.']},
+howH:'Where to paste it',how:[['A /plugin command','Open Claude Code in a terminal and paste it into the prompt. In the Claude app, click + next to the prompt box on the Code tab, choose Add plugins and find the name.'],['An npx command','Paste it into a regular terminal. Install '+a('https://nodejs.org/','Node.js')+' first.'],['Marketplace not found','Run this command and try the install again.','/plugin marketplace add anthropics/claude-plugins-official'],['Check that it works','Start a new chat and paste this question.','Which skills, plugins and connectors for motion, sound and 3D do you have right now? List them and tell me what\'s missing for a video with music. Don\'t install anything.'],['Safety','A plugin can run commands on your computer. Install only what you\'ll really use, and only from official pages.']],
+srcH:'Sources',foot:'Install counts and terms change. Check the author\'s page before you pay for anything.'}};
+const SRC=[
+['r/UXDesign: Best UX/UI skill for Claude Code',R+'UXDesign/comments/1syaen1/best_uxuiskill_for_claude_code_impeccable_vs_uxui/'],
+['r/ClaudeDesign: Best Claude Frontend/Design/UX-UI Skill Set',R+'ClaudeDesign/comments/1wvfgec/best_claude_frontenddesignuxui_skill_set/'],
+['r/ClaudeAI: Claude Motion vs Remotion vs HyperFrames',R+'ClaudeAI/comments/1x7i3cc/claude_motion_vs_remotion_vs_hyperframes/'],
+['r/ClaudeGameDev: How are you guys making music and SFX',R+'ClaudeGameDev/comments/1xaynjs/how_are_you_guys_making_music_and_sfx_for_your/'],
+['r/ClaudeAI: How to make Claude produce or source the right SFX',R+'ClaudeAI/comments/1xr9vi4/how_to_make_claude_produce_or_source_the_right/'],
+['r/ClaudeAI: Can Claude actually build 3D scenes',R+'ClaudeAI/comments/1ubm6m5/can_claude_actually_build_3d_scenes_in_spline/'],
+['Blender Artists: Anthropic partners with Blender','https://blenderartists.org/t/from-blender-mcp-to-3d-agent-anthropic-partners-with-blender-claude-ai-connector-now-official/1639106'],
+['Claude Marketplace','https://claude.com/marketplace'],['skills.sh','https://www.skills.sh/']];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lang='uk';try{lang=localStorage.getItem('mp-lang')||'uk'}catch(e){}
+if(!U[lang])lang='uk';
+const cmd=c=>`<div class="cmd"><code>${esc(c)}</code><button type="button" data-c="${esc(c)}">${U[lang].copy}</button></div>`;
+function all(){
+  const u=U[lang];document.documentElement.lang=lang;document.title=u.h1;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=u[e.dataset.i]);
+  $('lng').querySelectorAll('button').forEach(b=>{const o=b.dataset.l===lang;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+  const name=k=>G.flatMap(g=>g[1]).find(x=>x.k===k).n;
+  $('start').innerHTML=u.st.map(([k,t])=>`<li><a href="#${k}">${name(k)}</a><p>${t}</p></li>`).join('');
+  $('list').innerHTML=G.map(([k,l])=>`<section class="band" id="g-${k}"><div class="w"><h2>${u.g[k][0]}</h2><p class="gn">${u.g[k][1]}</p><div class="grp">${l.map(x=>{const [d,s,p]=u.t[x.k],st=u.steps[x.w];
+    return `<article class="it" id="${x.k}"><div><h3>${a(x.u,x.n)}</h3><p>${d}</p><p class="s">${s}</p></div><div class="how"><b>${u.w[x.w]}</b>${st?`<ol>${st.map(z=>`<li>${z}</li>`).join('')}</ol>`:''}${x.c?cmd(x.c):''}<p>${p}</p></div></article>`}).join('')}</div></div></section>`).join('');
+  $('how').innerHTML=u.how.map(([t,d,c])=>`<dt>${t}</dt><dd>${d}${c?cmd(c):''}</dd>`).join('');
+  $('src').innerHTML=SRC.map(([t,h])=>`<li>${a(h,t)}</li>`).join('');
+}
+$('lng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mp-lang',lang)}catch(e){}all()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const s=b.dataset.c,ok=()=>{b.textContent=U[lang].copied;setTimeout(()=>b.textContent=U[lang].copy,1500)};
+  const fb=()=>{const x=document.createElement('textarea');x.value=s;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{if(document.execCommand('copy'))ok()}catch(e){}x.remove()};
+  try{navigator.clipboard.writeText(s).then(ok,fb)}catch(e){fb()}});
+$('back').href=MAIN;
+all();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>
