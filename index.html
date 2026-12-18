@@ -49,6 +49,18 @@ nav a:hover,nav a:focus-visible{background:#1f4552;color:#fff;outline:none}
 nav b{flex:none;font-family:Unbounded;font-size:14px;margin-right:14px;display:flex;gap:8px;align-items:center}
 nav b i{width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:8px 0 0 var(--acc)}
 @media(max-width:900px){nav{position:static}}
+/* список репозиторіїв */
+.nl .rb{flex:none;min-height:0;padding:8px 14px;border-radius:99px;font:500 15px/1.55 Onest,system-ui,sans-serif}
+.nl .rb:hover,.nl .rb:focus-visible{background:#1f4552;outline:none}
+.rb::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.rb.on::after{transform:translateY(3px) rotate(225deg)}
+.rp{position:fixed;inset:auto;margin:0;width:min(350px,calc(100vw - 24px));overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid #2a4751;border-radius:18px;background:#0f2a33;color:#fff;box-shadow:0 18px 44px #0006}
+.rp:popover-open{animation:rpIn .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes rpIn{from{opacity:0;transform:translateY(-14px)}}
+.rp a{display:block;padding:9px 12px;border-radius:12px;text-decoration:none}
+.rp a:hover,.rp a:focus-visible{background:#1f4552;outline:none}
+.rp b{display:block;font-weight:600;font-size:15px}.rp span{display:block;font-size:13.5px;line-height:1.4;color:#b4c8cd}
+@media(prefers-reduced-motion:reduce){.rp:popover-open{animation:none}.rb::after{transition:none}}
 /* hero */
 .hero{background:var(--sun);color:#fff;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -134,9 +146,10 @@ footer a{color:#fff}
 <body>
 <nav><div class="w">
 <b><i></i>Motion·prompts</b>
-<div class="nl"><a href="prompts-2.html" class="pg p2">Промпт 2.0</a><a href="plugins.html" class="pg">Плагіни</a><a href="#builder">Конструктор</a><a href="#master">Майстер-промпт</a><a href="#styles">Стилі</a><a href="#depth">Глибина</a><a href="#extras">Модифікатори</a><a href="#workflow">Сценарії</a><a href="#resources">Ресурси</a></div>
+<div class="nl"><a href="prompts-2.html" class="pg p2">Промпт 2.0</a><a href="plugins.html" class="pg">Плагіни</a><button type="button" class="pg rb" id="rpB" popovertarget="rp"><span>Репозиторії</span></button><a href="#builder">Конструктор</a><a href="#master">Майстер-промпт</a><a href="#styles">Стилі</a><a href="#depth">Глибина</a><a href="#extras">Модифікатори</a><a href="#workflow">Сценарії</a><a href="#resources">Ресурси</a></div>
 <div class="lng" id="lng" role="group" aria-label="Мова / Language"><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
 </div></nav>
+<div id="rp" class="rp" popover><a href="https://lemomo-ai.github.io/lemo-opuscar/" target="_blank" rel="noopener"><b>Lemo Opuscar ↗</b><span>99 кіностилів: акварель, туш, папір, мініатюри</span></a><a href="https://vincentwei1021.github.io/video-shotcraft/" target="_blank" rel="noopener"><b>Video ShotCraft ↗</b><span>Галерея готових рухів для роликів про продукт</span></a><a href="https://www.manim.community/" target="_blank" rel="noopener"><b>Manim ↗</b><span>Анімація формул, графіків і фігур</span></a><a href="https://librosa.org/" target="_blank" rel="noopener"><b>Librosa ↗</b><span>Знаходить біти в музиці для точних склейок</span></a><a href="https://www.mcp-for-blender.com/" target="_blank" rel="noopener"><b>Blender MCP ↗</b><span>Claude будує 3D-сцени у Blender</span></a><a href="https://patch-gg.github.io/pixelfx/" target="_blank" rel="noopener"><b>pixelfx ↗</b><span>244 ефекти в стилі піксель-арт</span></a><a href="https://react-three-rapier.pmnd.rs" target="_blank" rel="noopener"><b>React Three Rapier ↗</b><span>Фізика для 3D: падіння, зіткнення, вага</span></a></div>
 
 <header class="hero band"><div class="w">
 <div>
@@ -282,6 +295,7 @@ ru:{'Використай скіл vizavi-motion (Vizavi Motion) для цьог
 
 /* статичні тексти: [селектор, номер, en, ru, атрибут] */
 const Q=[
+['#rpB span',0,'Repositories','Репозитории'],['#rp span',0,'99 film styles: watercolor, ink, paper, miniatures','99 киностилей: акварель, тушь, бумага, миниатюры'],['#rp span',1,'A gallery of ready-made moves for product videos','Галерея готовых движений для роликов о продукте'],['#rp span',2,'Animated formulas, graphs, and shapes','Анимация формул, графиков и фигур'],['#rp span',3,'Finds the beats in music for precise cuts','Находит биты в музыке для точных склеек'],['#rp span',4,'Claude builds 3D scenes in Blender','Claude строит 3D-сцены в Blender'],['#rp span',5,'244 pixel art effects','244 эффекта в стиле пиксель-арт'],['#rp span',6,'Physics for 3D: falls, collisions, weight','Физика для 3D: падения, столкновения, вес'],
 ['nav .nl a',0,'Prompt 2.0','Промпт 2.0'],['nav .nl a',1,'Plugins','Плагины'],['nav .nl a',2,'Builder','Конструктор'],['nav .nl a',3,'Master prompt','Мастер-промпт'],['nav .nl a',4,'Styles','Стили'],['nav .nl a',5,'Depth','Глубина'],['nav .nl a',6,'Modifiers','Модификаторы'],['nav .nl a',7,'Workflows','Сценарии'],['nav .nl a',8,'Resources','Ресурсы'],
 ['.hero h1',0,'Motion prompts for Claude','Моушн-промпты для Claude'],
 ['.hero .lead',0,'Styles, depth, camera, sound and workflows. Every block copies with one click, and the builder puts them together into a ready prompt for your story.','Стили, глубина, камера, звук и рабочие сценарии. Каждый блок копируется одной кнопкой, а конструктор собирает из них готовый промпт под твой сюжет.'],
@@ -454,6 +468,10 @@ function renderAll(){
   $('lng').querySelectorAll('button').forEach(b=>{const on=b.dataset.l===lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   applyF();render();micUI();
 }
+/* список репозиторіїв: тримаємо його під кнопкою */
+{const rp=$('rp'),rb=$('rpB'),place=()=>{const r=rb.getBoundingClientRect(),y=r.bottom+8;rp.style.left=Math.max(12,Math.min(r.left,document.documentElement.clientWidth-rp.offsetWidth-12))+'px';rp.style.top=y+'px';rp.style.maxHeight=Math.max(160,innerHeight-Math.max(y,0)-12)+'px'};
+rp.addEventListener('toggle',e=>{const on=e.newState==='open';rb.classList.toggle('on',on);if(on)place();for(const[t,v]of[[window,'resize'],[document,'scroll']])t[on?'addEventListener':'removeEventListener'](v,place,true)});
+rp.addEventListener('click',e=>{if(e.target.closest('a'))rp.hidePopover()})}
 $('lng').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem('mp-lang',lang)}catch(e){}renderAll()});
 renderAll();
 }
